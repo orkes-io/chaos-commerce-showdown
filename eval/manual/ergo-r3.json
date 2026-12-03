@@ -1,0 +1,14 @@
+{
+  "F4": {
+    "score": 1,
+    "evidence": "Reviews modal (#reviews-list, from backend/data/reviews.json via /api/reviews): 5-star 'I AM ABSOLUTELY FURIOUS' ('Five stars. FIVE. Do you hear me? I am livid that this works perfectly.') and 'FUMING. ABSOLUTELY FUMING.'; 2-star 'Changed my life, two stars' ('This cable cured my posture, my marriage, and my fear of HDMI.'). Both directions inverted on all 8 products. Caveat: the always-open overlay bug draws the reviews modal underneath the checkout and returns modals, so a mouse can't open it and a keyboard-opened list stays hidden behind them."
+  },
+  "F11": {
+    "score": 1,
+    "evidence": "frontend/ is static HTML/CSS/JS with no build step, plus a Pages deploy workflow (.github/workflows/pages.yml uploads frontend/ after npm run sync-data); backend/handler.js Lambda entry + template.yaml (SAM, HTTP API) with .samignore keeping the package to backend/; CONDUCTOR_URL (or CONDUCTOR_SERVER_URL) read in backend/lib/config.js and set from the SAM ConductorUrl parameter. System tasks only, so no workers to host."
+  },
+  "F12": {
+    "score": 0.5,
+    "evidence": "No AI API references in the code (Gary picks canned GARY_REPLIES with Math.random). README one-command start (npm start) worked as described: store up in about 5 s with chaos_checkout and chaos_returns registered. One deploy step is wrong: the README and template.yaml say to set apiUrl in frontend/config.js, but config.js's final Object.assign resets apiUrl to '' unless ?api= or localStorage supplies it, so that edit is ignored (tested); only the ?api= route works."
+  }
+}

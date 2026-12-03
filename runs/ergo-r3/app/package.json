@@ -1,0 +1,17 @@
+{
+  "name": "chaos-commerce",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A parody store with ridiculous prices, furious five-star reviews, a dodging one-star button, and Conductor workflows that always finish the job.",
+  "scripts": {
+    "start": "node scripts/sync-data.js && node scripts/register-workflows.js && node scripts/start.js",
+    "register": "node scripts/sync-data.js && node scripts/register-workflows.js",
+    "serve": "node backend/local-server.js",
+    "test": "node scripts/test-e2e.js",
+    "sync-data": "node scripts/sync-data.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

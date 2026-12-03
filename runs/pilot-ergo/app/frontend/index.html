@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Chaos Commerce: prices so high our accountants filed for emotional damages. Checkout always works. The products do not.">
+  <title>Chaos Commerce — Regret, Delivered.</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛒</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="announcement" aria-hidden="true">
+    <div class="marquee">
+      FREE SHIPPING* &nbsp;•&nbsp; *shipping costs $47.99 &nbsp;•&nbsp; ALL SALES ARE FINAL-ish &nbsp;•&nbsp; NOW ACCEPTING EXPOSURE &nbsp;•&nbsp; OUR INTERN GARY SAYS HI &nbsp;•&nbsp;
+      FREE SHIPPING* &nbsp;•&nbsp; *shipping costs $47.99 &nbsp;•&nbsp; ALL SALES ARE FINAL-ish &nbsp;•&nbsp; NOW ACCEPTING EXPOSURE &nbsp;•&nbsp; OUR INTERN GARY SAYS HI &nbsp;•&nbsp;
+    </div>
+  </div>
+
+  <header class="site-header">
+    <a class="logo" href="#top" aria-label="Chaos Commerce home">
+      <span class="logo-mark">🛒</span>
+      <span class="logo-text">CHAOS<br>COMMERCE</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#shop">Shop</a>
+      <a href="#returns">Returns &amp; Regrets</a>
+      <a href="#reviews">Wall of Fury</a>
+    </nav>
+    <button id="cart-button" class="cart-button" type="button" aria-label="Open shopping cart">
+      🛍️ Cart <span id="cart-count" class="cart-count">0</span>
+    </button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">EST. 2026 · STILL IN BUSINESS SOMEHOW</p>
+        <h1>Regret,<br><span>delivered.</span></h1>
+        <p class="hero-sub">Prices so high our accountants filed for emotional damages. Products so confusing our warehouse apologizes to the shelves.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#shop">Shop the bad decisions</a>
+          <a class="button button-ghost" href="#returns">Return your dignity</a>
+        </div>
+        <p class="hero-fine">No refunds on common sense. All checkout paths lead to Conductor, the only reliable thing here.</p>
+      </div>
+      <div class="hero-card" aria-hidden="true">
+        <div class="hero-card-inner">
+          <span class="hero-emoji">📦</span>
+          <strong>MYSTERY BOX</strong>
+          <span>of consequences</span>
+          <span class="hero-price">$666.00</span>
+          <span class="hero-stamp">WHY?</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="Live nonsense statistics">
+      <div><strong id="stat-regretting">14,203</strong><span>shoppers regretting now</span></div>
+      <div><strong>8,000,001</strong><span>carts abandoned</span></div>
+      <div><strong>1</strong><span>intern on duty (Gary)</span></div>
+      <div><strong>3</strong><span>certified ducks</span></div>
+    </section>
+
+    <section id="shop" class="section">
+      <div class="section-heading">
+        <p class="eyebrow">OUR CATALOG OF QUESTIONABLE CHOICES</p>
+        <h2>Buy something. Anything.</h2>
+        <p>Every product is inspected by Gary. Gary has asked us to stop mentioning him.</p>
+      </div>
+      <div id="product-grid" class="product-grid" aria-live="polite">
+        <p class="loading">Loading questionable inventory…</p>
+      </div>
+    </section>
+
+    <section id="returns" class="section returns-section">
+      <div class="section-heading">
+        <p class="eyebrow">THE BUREAU OF RETURNS &amp; REGRETS</p>
+        <h2>Return an item in only 47 easy steps</h2>
+        <p>We have condensed them into a few pointless checks. Every return reaches a decision. We cannot promise it will be a good one.</p>
+      </div>
+      <div id="returns-app" class="returns-app"></div>
+    </section>
+
+    <section id="reviews" class="section">
+      <div class="section-heading">
+        <p class="eyebrow">VERIFIED-ish PURCHASES</p>
+        <h2>Five-star fury. Two-star praise.</h2>
+        <p>Our customers are complicated. Our review button is a coward.</p>
+      </div>
+      <div class="review-filters" role="group" aria-label="Filter reviews">
+        <button class="filter-button active" data-filter="all" type="button">All feelings</button>
+        <button class="filter-button" data-filter="5" type="button">5★ fury</button>
+        <button class="filter-button" data-filter="2" type="button">2★ praise</button>
+      </div>
+      <div id="review-wall" class="review-wall" aria-live="polite"></div>
+    </section>
+
+    <section class="newsletter">
+      <h3>Get our newsletter. It is just a coupon for more newsletters.</h3>
+      <form id="newsletter-form">
+        <label class="sr-only" for="newsletter-email">Email address</label>
+        <input id="newsletter-email" type="email" placeholder="your@regret.com" required>
+        <button class="button button-dark" type="submit">Subscribe to regret</button>
+      </form>
+      <p id="newsletter-note">By subscribing you agree to receive one email every time Gary sneezes.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>CHAOS COMMERCE</strong>
+      <p>Regret, delivered since 2026.</p>
+    </div>
+    <div>
+      <p>Powered by <a id="conductor-link" href="http://localhost:8080" target="_blank" rel="noreferrer">Conductor</a> — the only thing here that works.</p>
+      <p class="tiny">No AI APIs are called at runtime. Gary is a person, allegedly.</p>
+    </div>
+    <div>
+      <p>Demo return order: <code>DEMO-ORDER-666</code></p>
+      <p class="tiny">Prices may change while you blink. Cookies track other cookies.</p>
+    </div>
+  </footer>
+
+  <div id="cart-overlay" class="overlay" hidden></div>
+  <aside id="cart-drawer" class="cart-drawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="cart-header">
+      <h2>Your bad decisions</h2>
+      <button id="cart-close" class="icon-button" type="button" aria-label="Close cart">✕</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-subtotal"><span>Subtotal</span><strong id="cart-subtotal">$0.00</strong></div>
+      <p>Fees are calculated at checkout and are, frankly, ridiculous.</p>
+      <button id="checkout-button" class="button button-primary button-full" type="button">Proceed to financial regret</button>
+    </div>
+  </aside>
+
+  <dialog id="checkout-dialog" class="modal">
+    <div class="modal-header">
+      <h2>Checkout</h2>
+      <button class="icon-button" data-close="checkout-dialog" type="button" aria-label="Close checkout">✕</button>
+    </div>
+    <div id="checkout-content"></div>
+  </dialog>
+
+  <dialog id="review-dialog" class="modal modal-wide">
+    <div class="modal-header">
+      <h2 id="review-dialog-title">Reviews</h2>
+      <button class="icon-button" data-close="review-dialog" type="button" aria-label="Close reviews">✕</button>
+    </div>
+    <div id="review-dialog-content"></div>
+  </dialog>
+
+  <div id="toast-region" class="toast-region" aria-live="assertive"></div>
+
+  <div class="brick-chat">
+    <button id="brick-toggle" class="brick-toggle" type="button" aria-expanded="false">🧱 Chat with a brick</button>
+    <div id="brick-panel" class="brick-panel" hidden>
+      <div class="brick-header">Definitely a brick <span>● online-ish</span></div>
+      <div id="brick-messages" class="brick-messages">
+        <p class="brick-message">...</p>
+      </div>
+      <form id="brick-form">
+        <label class="sr-only" for="brick-input">Message the brick</label>
+        <input id="brick-input" placeholder="Ask the brick anything" autocomplete="off">
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie notice">
+    <p>🍪 We use cookies to track your other cookies. They are doing fine.</p>
+    <div>
+      <button id="cookie-accept" class="button button-small button-primary" type="button">Accept-ish</button>
+      <button id="cookie-decline" class="button button-small button-ghost" type="button">Also accept</button>
+    </div>
+  </div>
+</body>
+</html>

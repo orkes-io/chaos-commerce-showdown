@@ -1,0 +1,42 @@
+{
+  "model": "amazon-bedrock/us.amazon.ergo-1.0",
+  "started_at": "2026-12-03T01:50:52Z",
+  "ended_at": "2026-12-03T02:09:22Z",
+  "exit_code": "1",
+  "ended_by": "idle",
+  "steps": 48,
+  "finish_reasons": {
+    "tool-calls": 47,
+    "stop": 1
+  },
+  "tool_calls": 70,
+  "tool_errors": 2,
+  "shell_commands": 32,
+  "repeated_shell_commands": 3,
+  "tokens": {
+    "input": 192,
+    "output": 102986,
+    "reasoning": 0,
+    "cache_read": 4456936,
+    "cache_write": 127518
+  },
+  "tokens_opencode_session": {
+    "input": 897,
+    "output": 103069,
+    "reasoning": 0,
+    "cache": {
+      "read": 4456936,
+      "write": 127518
+    }
+  },
+  "cost_usd_recomputed": 0.6625,
+  "cost_usd_opencode": 0.6635,
+  "models_served": [
+    "amazon-bedrock/us.amazon.ergo-1.0#default"
+  ],
+  "active_minutes": 7.5,
+  "ended_idle": true,
+  "provider_error_mentions_in_logs": 0,
+  "errors": [],
+  "provider_error": false
+}

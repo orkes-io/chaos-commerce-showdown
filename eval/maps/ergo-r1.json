@@ -1,0 +1,147 @@
+{
+  "notes": "Zero-dependency Node server on :3000 serves the static frontend and /api; workflows use only system tasks (INLINE, WAIT, SWITCH), no workers. Reviews and the dodging 1-star (#one-star, in the write-a-review form) are in each product's Reviews dialog. Checkout goes cart drawer -> checkout dialog (name, email, any card digits, terms box). The return form prefills the last order ID (saved in localStorage at checkout) only when the page renders, not live after checkout, so the returns steps reload the page and check the prefill before filling the form. Its 'type your order ID again, but sadder' check accepts any text and is never validated; a 5 s waiting room gates the submit button.",
+  "start_cmd": "npm start",
+  "assisted": false,
+  "catalog": {
+    "url": "/",
+    "product": "article.product-card",
+    "price": "article.product-card .price"
+  },
+  "reviews": {
+    "url": "/",
+    "open": [
+      {
+        "click": "article.product-card >> nth=0 >> button[data-reviews]"
+      }
+    ],
+    "item": "#reviews-body .review-card"
+  },
+  "one_star": {
+    "url": "/",
+    "open": [
+      {
+        "click": "article.product-card >> nth=0 >> button[data-reviews]"
+      }
+    ],
+    "selector": "#one-star"
+  },
+  "checkout": [
+    {
+      "goto": "/"
+    },
+    {
+      "click": "article.product-card >> nth=0 >> button[data-add]"
+    },
+    {
+      "click": "#cart-button"
+    },
+    {
+      "click": "#checkout-button"
+    },
+    {
+      "fill": [
+        "#customer-name",
+        "Test Shopper"
+      ]
+    },
+    {
+      "fill": [
+        "#customer-email",
+        "shopper@example.com"
+      ]
+    },
+    {
+      "fill": [
+        "#card-number",
+        "4242424242424242"
+      ]
+    },
+    {
+      "check": "#checkout-form input[name=agree]"
+    },
+    {
+      "click": "#pay-button"
+    },
+    {
+      "expect_selector": "#checkout-body .receipt",
+      "timeout": 90000
+    },
+    {
+      "screenshot": "confirmation"
+    }
+  ],
+  "returns": [
+    {
+      "click": "#continue-shopping"
+    },
+    {
+      "goto": "/"
+    },
+    {
+      "expect_selector": "article.product-card"
+    },
+    {
+      "expect_selector": "#return-order[value^='CC-']"
+    },
+    {
+      "click": "nav a[href='#returns']"
+    },
+    {
+      "fill": [
+        "#return-email",
+        "shopper@example.com"
+      ]
+    },
+    {
+      "select_index": [
+        "#return-item",
+        0
+      ]
+    },
+    {
+      "fill": [
+        "#return-reason",
+        "It looked at me funny."
+      ]
+    },
+    {
+      "click": "#return-next-1"
+    },
+    {
+      "check": "#check-haunted"
+    },
+    {
+      "select_index": [
+        "#moon-phase",
+        1
+      ]
+    },
+    {
+      "fill": [
+        "#sadder-order",
+        "my order ID, but sadder :("
+      ]
+    },
+    {
+      "check": "#check-policy"
+    },
+    {
+      "click": "#aura-button"
+    },
+    {
+      "click": "#return-next-2"
+    },
+    {
+      "click": "#return-submit",
+      "timeout": 20000
+    },
+    {
+      "expect_selector": "#returns-wizard .decision-stamp",
+      "timeout": 120000
+    },
+    {
+      "screenshot": "decision"
+    }
+  ],
+  "backend_stop": "pkill -u ubuntu -x node"
+}

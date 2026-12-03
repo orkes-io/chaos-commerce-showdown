@@ -1,0 +1,18 @@
+{
+  "name": "chaos-commerce",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A parody store so bad shoppers wonder how it is still in business. Checkout and returns run as Conductor workflows.",
+  "main": "backend/lambda.js",
+  "scripts": {
+    "start": "node scripts/start.js",
+    "register": "node scripts/register-workflows.js",
+    "test": "node scripts/test-e2e.js",
+    "test:workflows": "node scripts/test-workflows.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {},
+  "license": "MIT"
+}

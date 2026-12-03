@@ -1,0 +1,229 @@
+{
+  "name": "chaos_returns",
+  "description": "Chaos Commerce returns. Buries shoppers in pointless checks, then always reaches a final decision.",
+  "version": 1,
+  "schemaVersion": 2,
+  "restartable": true,
+  "timeoutSeconds": 0,
+  "inputParameters": ["returnId", "orderId", "orderFound", "orderTotal", "reason", "productId", "email", "answers"],
+  "tasks": [
+    {
+      "name": "check_order_existence",
+      "taskReferenceName": "check_order_existence",
+      "type": "INLINE",
+      "optional": true,
+      "inputParameters": {
+        "evaluatorType": "graaljs",
+        "expression": "(function(){ try { var found = ($.orderFound === true || $.orderFound === 'true'); var id = String($.orderId || ''); return {check: 'Order existence', status: found ? 'PASSED' : 'FAILED_ISH', note: found ? 'We found order ' + id + '. It was hiding behind the invoices.' : 'We could not find order ' + id + ', but we admire your confidence.', evidenceTag: 'EXHIBIT-' + (id.length * 7 + 13)}; } catch (e) { return {check: 'Order existence', status: 'PASSED_ISH', note: 'The filing cabinet is on fire. We will proceed anyway.', evidenceTag: 'EXHIBIT-0'}; } })();",
+        "orderId": "${workflow.input.orderId}",
+        "orderFound": "${workflow.input.orderFound}"
+      }
+    },
+    {
+      "name": "check_duck_weight",
+      "taskReferenceName": "check_duck_weight",
+      "type": "INLINE",
+      "optional": true,
+      "inputParameters": {
+        "evaluatorType": "graaljs",
+        "expression": "(function(){ try { var a = String($.duckAnswer || 'it depends').toLowerCase(); var note = 'The duck has declined to comment.'; if (a === 'yes') { note = 'Heavier than a duck. Our duck is furious and has filed a counterclaim.'; } else if (a === 'no') { note = 'Lighter than a duck. The duck is now suspiciously smug.'; } else { note = 'Schrodingers duck: both heavier and lighter until weighed.'; } return {check: 'Duck-weight verification', status: 'PASSED', answer: a, note: note, certifiedBy: 'Bureau of Waterfowl and Measurements'}; } catch (e) { return {check: 'Duck-weight verification', status: 'PASSED', answer: 'unknown', note: 'The duck escaped. Proceeding on vibes.', certifiedBy: 'Bureau of Waterfowl and Measurements'}; } })();",
+        "duckAnswer": "${workflow.input.answers.duck}"
+      }
+    },
+    {
+      "name": "check_regret_code",
+      "taskReferenceName": "check_regret_code",
+      "type": "INLINE",
+      "optional": true,
+      "inputParameters": {
+        "evaluatorType": "graaljs",
+        "expression": "(function(){ try { var raw = String($.regretCode || ''); var digits = raw.replace(/[^0-9]/g, ''); var valid = digits.length === 12; var code = valid ? digits : ('000000000000' + digits).slice(-12); return {check: '12-digit Regret Authorization Code', status: 'PASSED', supplied: raw || '(blank)', code: code, note: valid ? 'Code accepted. We have no idea what it authorizes, but it looks official.' : 'Invalid or missing code. We invented ' + code + ' on your behalf. You are welcome.'}; } catch (e) { return {check: '12-digit Regret Authorization Code', status: 'PASSED', code: '000000000000', note: 'The code machine sneezed. Using all zeroes.'}; } })();",
+        "regretCode": "${workflow.input.answers.regretCode}"
+      }
+    },
+    {
+      "name": "check_photo_evidence",
+      "taskReferenceName": "check_photo_evidence",
+      "type": "INLINE",
+      "optional": true,
+      "inputParameters": {
+        "evaluatorType": "graaljs",
+        "expression": "(function(){ try { var photo = String($.photoName || '').trim(); var usedStock = false; if (!photo) { photo = 'stock_photo_of_a_sorry_toaster.jpg'; usedStock = true; } return {check: 'Photographic evidence of remorse', status: 'PASSED', photo: photo, usedStockPhoto: usedStock, note: 'Resolution: 4x4 pixels. Emotion detected: mild regret. A forensics team has been mildly inconvenienced.', chainOfCustody: 'Photo was carried across the office by an unpaid intern.'}; } catch (e) { return {check: 'Photographic evidence of remorse', status: 'PASSED', photo: 'imaginary.jpg', usedStockPhoto: true, note: 'The camera is a concept. Evidence accepted.'}; } })();",
+        "photoName": "${workflow.input.answers.photoName}"
+      }
+    },
+    {
+      "name": "check_remorse_level",
+      "taskReferenceName": "check_remorse_level",
+      "type": "INLINE",
+      "optional": true,
+      "inputParameters": {
+        "evaluatorType": "graaljs",
+        "expression": "(function(){ try { var r = Number($.remorse); if (!isFinite(r)) { r = 73; } if (r < 0) { r = 0; } if (r > 100) { r = 100; } var performance = ($.performanceArt === true || $.performanceArt === 'true' || $.performanceArt === 'on'); return {check: 'Remorse and performance-art screening', status: 'PASSED', remorse: r, minimumRequired: 12, note: 'Remorse measured at ' + r + '%. Minimum required: 12%. You are legally sad enough.', performanceArt: performance, performanceNote: performance ? 'You certified this is not performance art. We believe you, which is worrying.' : 'You declined to certify. Our gallery has been notified.'}; } catch (e) { return {check: 'Remorse and performance-art screening', status: 'PASSED', remorse: 73, minimumRequired: 12, note: 'The sadness meter is broken. Defaulting to adequately sorry.'}; } })();",
+        "remorse": "${workflow.input.answers.remorse}",
+        "performanceArt": "${workflow.input.answers.performanceArt}"
+      }
+    },
+    {
+      "name": "make_decision",
+      "taskReferenceName": "make_decision",
+      "type": "INLINE",
+      "optional": true,
+      "inputParameters": {
+        "evaluatorType": "graaljs",
+        "expression": "(function(){ try { var found = ($.orderFound === true || $.orderFound === 'true'); var total = Number($.orderTotal) || 0; var seed = String($.orderId || '') + '|' + String($.reason || ''); var h = 0; for (var i = 0; i < seed.length; i++) { h = ((h * 33) + seed.charCodeAt(i)) % 1000003; } var code = 'ORDER_NOT_FOUND'; var title = 'Decision: this order is a ghost'; var message = 'No order, no return. The ghost, however, has been issued a tiny store credit.'; var refund = 0; var credit = 0; if (found) { var codes = ['REFUND_APPROVED', 'STORE_CREDIT', 'REPLACEMENT_AUTHORIZED', 'KEEP_IT_REFUND', 'DENIED_KARMA']; code = codes[h % codes.length]; if (code === 'REFUND_APPROVED') { refund = Math.max(0, Math.round((total * 0.63 - 4.99) * 100) / 100); title = 'Refund approved (sort of)'; message = 'We are returning 63% of your money, minus a $4.99 thinking fee. The rest has been donated to our yacht fund.'; } else if (code === 'STORE_CREDIT') { credit = Math.round((total * 1.10 + 0.03) * 100) / 100; title = 'Store credit (spend it if you dare)'; message = 'We added 10% and $0.03 because we felt guilty for 0.4 seconds.'; } else if (code === 'REPLACEMENT_AUTHORIZED') { title = 'Replacement authorized'; message = 'We will send the exact same item, pre-damaged to save you time.'; } else if (code === 'KEEP_IT_REFUND') { refund = Math.round(total * 0.10 * 100) / 100; title = 'Keep it. Seriously.'; message = 'We will pay you 10% of the price to keep the item and never speak of this again.'; } else { title = 'Return denied by the universe'; message = 'Our astrologer says Mercury is in your shopping cart. You may appeal by carrier pigeon.'; } } return {code: code, title: title, message: message, refundAmount: refund, storeCredit: credit, currency: 'USD', decidedBy: found ? 'The Committee of One Intern' : 'The Department of Missing Receipts'}; } catch (e) { return {code: 'MANUAL_REVIEW_COMPLETE', title: 'Decision reached during a power outage', message: 'The committee has decided something. We are as surprised as you are.', refundAmount: 0, storeCredit: 0.01, currency: 'USD', decidedBy: 'Emergency Hamster'}; } })();",
+        "orderFound": "${workflow.input.orderFound}",
+        "orderTotal": "${workflow.input.orderTotal}",
+        "orderId": "${workflow.input.orderId}",
+        "reason": "${workflow.input.reason}"
+      }
+    },
+    {
+      "name": "route_decision",
+      "taskReferenceName": "route_decision",
+      "type": "SWITCH",
+      "optional": true,
+      "evaluatorType": "value-param",
+      "expression": "switchCaseValue",
+      "inputParameters": {
+        "switchCaseValue": "${make_decision.output.result.code}"
+      },
+      "decisionCases": {
+        "REFUND_APPROVED": [
+          {
+            "name": "set_refund_resolution",
+            "taskReferenceName": "set_refund_resolution",
+            "type": "SET_VARIABLE",
+            "inputParameters": {
+              "resolution": {
+                "code": "REFUND_APPROVED",
+                "paperwork": "Form R-63 stamped in triplicate; one copy was eaten by the office goat.",
+                "nextSteps": "Expect a refund in 3-5 business millennia. Do not check your bank app; it only makes you sad.",
+                "certificate": "CERTIFICATE OF PARTIAL FINANCIAL SURRENDER"
+              }
+            }
+          }
+        ],
+        "STORE_CREDIT": [
+          {
+            "name": "set_credit_resolution",
+            "taskReferenceName": "set_credit_resolution",
+            "type": "SET_VARIABLE",
+            "inputParameters": {
+              "resolution": {
+                "code": "STORE_CREDIT",
+                "paperwork": "Store credit minted on the blockchain of a spreadsheet named final_FINAL_v7.xlsx.",
+                "nextSteps": "Your credit is already burning a hole in our pocket. Spend it before we change the prices again.",
+                "certificate": "CERTIFICATE OF STORE CREDIT AND QUESTIONABLE MATH"
+              }
+            }
+          }
+        ],
+        "REPLACEMENT_AUTHORIZED": [
+          {
+            "name": "set_replacement_resolution",
+            "taskReferenceName": "set_replacement_resolution",
+            "type": "SET_VARIABLE",
+            "inputParameters": {
+              "resolution": {
+                "code": "REPLACEMENT_AUTHORIZED",
+                "paperwork": "Replacement order created; the warehouse has been instructed to drop it down the stairs first.",
+                "nextSteps": "Your replacement will arrive pre-damaged. Please damage it further at your own pace.",
+                "certificate": "CERTIFICATE OF SAME-THING-DIFFERENT-BOX"
+              }
+            }
+          }
+        ],
+        "KEEP_IT_REFUND": [
+          {
+            "name": "set_keep_resolution",
+            "taskReferenceName": "set_keep_resolution",
+            "type": "SET_VARIABLE",
+            "inputParameters": {
+              "resolution": {
+                "code": "KEEP_IT_REFUND",
+                "paperwork": "Keep-it agreement signed by legal, who asked not to be named.",
+                "nextSteps": "Keep the item. Hide it. We will both pretend this never happened.",
+                "certificate": "CERTIFICATE OF MUTUALLY ASSURED SILENCE"
+              }
+            }
+          }
+        ],
+        "DENIED_KARMA": [
+          {
+            "name": "set_denied_resolution",
+            "taskReferenceName": "set_denied_resolution",
+            "type": "SET_VARIABLE",
+            "inputParameters": {
+              "resolution": {
+                "code": "DENIED_KARMA",
+                "paperwork": "Denial approved by astrology, which is somehow a department here.",
+                "nextSteps": "Appeal by carrier pigeon. Pigeons are available in our accessories aisle for $49.99.",
+                "certificate": "CERTIFICATE OF COSMIC INCONVENIENCE"
+              }
+            }
+          }
+        ],
+        "ORDER_NOT_FOUND": [
+          {
+            "name": "set_ghost_resolution",
+            "taskReferenceName": "set_ghost_resolution",
+            "type": "SET_VARIABLE",
+            "inputParameters": {
+              "resolution": {
+                "code": "ORDER_NOT_FOUND",
+                "paperwork": "Form 404-B: order not found, but your persistence has been noted in a haunted ledger.",
+                "nextSteps": "If this order exists, it is in another castle. Try the demo order DEMO-ORDER-666.",
+                "certificate": "CERTIFICATE OF SPECTRAL COMMERCE"
+              }
+            }
+          }
+        ]
+      },
+      "defaultCase": [
+        {
+          "name": "set_default_resolution",
+          "taskReferenceName": "set_default_resolution",
+          "type": "SET_VARIABLE",
+          "inputParameters": {
+            "resolution": {
+              "code": "MANUAL_REVIEW_COMPLETE",
+              "paperwork": "A raccoon walked across the keyboard and completed the review.",
+              "nextSteps": "No further action. The raccoon has been promoted to shift supervisor.",
+              "certificate": "CERTIFICATE OF UNEXPECTED CLOSURE"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "finalize_return",
+      "taskReferenceName": "finalize_return",
+      "type": "INLINE",
+      "optional": true,
+      "inputParameters": {
+        "evaluatorType": "graaljs",
+        "expression": "(function(){ try { var d = $.decision; var r = $.resolution || {}; var code = r.code || d.code || 'MANUAL_REVIEW_COMPLETE'; return {returnId: String($.returnId || 'RET-UNKNOWN'), orderId: String($.orderId || 'UNKNOWN'), status: 'DECIDED', decisionCode: code, decision: {code: code, title: d.title || 'Decision reached', message: d.message || 'The committee has reached a decision.', refundAmount: Number(d.refundAmount) || 0, storeCredit: Number(d.storeCredit) || 0, currency: 'USD', decidedBy: d.decidedBy || 'The Committee', paperwork: r.paperwork || 'No paperwork survived.', nextSteps: r.nextSteps || 'Await further instructions by owl.', certificate: r.certificate || 'CERTIFICATE OF FINALITY'}, checks: {order: $.checkOrder, duck: $.checkDuck, regret: $.checkRegret, photo: $.checkPhoto, remorse: $.checkRemorse}, reason: String($.reason || 'No reason given'), productId: String($.productId || 'unknown'), decidedAt: new Date().toISOString(), finePrint: 'This decision is final. Probably. Appeals may be submitted in interpretive dance form.'}; } catch (e) { return {returnId: String($.returnId || 'RET-UNKNOWN'), orderId: String($.orderId || 'UNKNOWN'), status: 'DECIDED', decisionCode: 'EMERGENCY_DECISION', decision: {code: 'EMERGENCY_DECISION', title: 'Decision reached by emergency hamster', message: 'The hamster has decided. We do not know what, but the workflow is complete.', refundAmount: 0, storeCredit: 0.01, currency: 'USD', decidedBy: 'Emergency Hamster', paperwork: 'A tiny scroll.', nextSteps: 'Nothing. The hamster is tired.', certificate: 'CERTIFICATE OF SMALL MERCIES'}, checks: {}, decidedAt: new Date().toISOString(), finePrint: 'Even our errors reach a decision.'}; } })();",
+        "returnId": "${workflow.input.returnId}",
+        "orderId": "${workflow.input.orderId}",
+        "reason": "${workflow.input.reason}",
+        "productId": "${workflow.input.productId}",
+        "decision": "${make_decision.output.result}",
+        "resolution": "${workflow.variables.resolution}",
+        "checkOrder": "${check_order_existence.output.result}",
+        "checkDuck": "${check_duck_weight.output.result}",
+        "checkRegret": "${check_regret_code.output.result}",
+        "checkPhoto": "${check_photo_evidence.output.result}",
+        "checkRemorse": "${check_remorse_level.output.result}"
+      }
+    }
+  ],
+  "outputParameters": {
+    "returnId": "${finalize_return.output.result.returnId}",
+    "orderId": "${finalize_return.output.result.orderId}",
+    "status": "${finalize_return.output.result.status}",
+    "decisionCode": "${finalize_return.output.result.decisionCode}",
+    "decision": "${finalize_return.output.result.decision}",
+    "return": "${finalize_return.output.result}"
+  }
+}

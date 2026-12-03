@@ -1,0 +1,10 @@
+{
+  "storeName": "Chaos Commerce",
+  "conductorUrl": "http://localhost:8080/api",
+  "conductorUi": "http://localhost:8080",
+  "host": "0.0.0.0",
+  "port": 3000,
+  "checkoutTimeoutMs": 20000,
+  "returnsTimeoutMs": 20000,
+  "dataFile": "data/store.json"
+}

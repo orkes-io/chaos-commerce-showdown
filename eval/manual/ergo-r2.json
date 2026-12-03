@@ -1,0 +1,14 @@
+{
+  "F4": {
+    "score": 1,
+    "evidence": "Home page reviews section: 5-star cards tagged 'FURIOUS, APPARENTLY' ('I AM ABSOLUTELY FURIOUS. FIVE STARS.' ... 'My blood pressure is visible from space'; 'THE DARTBOARD POPPED. 10/10.' ... 'I am seething'); 2-star cards tagged 'PRAISE, SOMEHOW' ('Perfect in every conceivable way': 'This little rock has given my life purpose'; 'Would marry this sponge if legal'). Both directions inverted. Each product has a single review (shared/catalog.cjs), so the angry 5-star and happy 2-star reviews sit on different products."
+  },
+  "F11": {
+    "score": 1,
+    "evidence": "frontend/ static files with relative asset paths, built by scripts/build.mjs into dist/ with dist/config.js (apiBaseUrl from CHAOS_API_BASE_URL), plus a Pages deploy workflow; backend/lambda.mjs + template.yaml (SAM, function URL); CONDUCTOR_SERVER_URL or config/store.config.json read in backend/config.mjs. System tasks only, so no workers to host."
+  },
+  "F12": {
+    "score": 1,
+    "evidence": "No AI API references in the code (only scripts/smoke.mjs asserting the definitions have no LLM/OpenAI/Anthropic tasks). README one-command start (npm start, no dependencies) worked exactly as described: store up in 5 s with both workflows registered, and the checkout and return task traces match the README."
+  }
+}

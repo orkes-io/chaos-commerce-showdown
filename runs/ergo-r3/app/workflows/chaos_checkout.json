@@ -1,0 +1,105 @@
+{
+  "name": "chaos_checkout",
+  "description": "Chaos Commerce checkout. Validates a cart, invents fees, consults a pigeon, and always completes with a confirmed order.",
+  "version": 1,
+  "schemaVersion": 2,
+  "ownerEmail": "chaos@example.com",
+  "restartable": true,
+  "timeoutSeconds": 0,
+  "inputParameters": ["orderId", "items", "customer", "paymentMethod"],
+  "tasks": [
+    {
+      "name": "cc_validate_cart",
+      "taskReferenceName": "validate_cart",
+      "type": "INLINE",
+      "retryCount": 3,
+      "retryLogic": "FIXED",
+      "retryDelaySeconds": 1,
+      "inputParameters": {
+        "evaluatorType": "graaljs",
+        "expression": "(function(){ var raw = $.items || []; var lines = []; var subtotal = 0; for (var i = 0; i < raw.length; i++) { var it = raw[i] || {}; var qty = Math.floor(Number(it.qty)); if (!isFinite(qty) || qty < 1) { qty = 1; } if (qty > 99) { qty = 99; } var price = Number(it.price); if (!isFinite(price) || price < 0) { price = 999.99; } var lineTotal = Math.round(price * qty * 100) / 100; subtotal += lineTotal; lines.push({ id: String(it.id || 'unknown'), name: String(it.name || 'Mystery Item'), qty: qty, unitPrice: price, lineTotal: lineTotal }); } if (lines.length === 0) { lines.push({ id: 'empty-cart', name: 'Absolutely Nothing (service fee)', qty: 1, unitPrice: 0, lineTotal: 0 }); } subtotal = Math.round(subtotal * 100) / 100; return { orderId: String($.orderId || 'CC-UNKNOWN'), itemCount: lines.length, lines: lines, subtotal: subtotal, note: 'Cart validated by a raccoon with a spreadsheet.' }; })();",
+        "orderId": "${workflow.input.orderId}",
+        "items": "${workflow.input.items}"
+      }
+    },
+    {
+      "name": "cc_checkout_fork",
+      "taskReferenceName": "checkout_fork",
+      "type": "FORK_JOIN",
+      "forkTasks": [
+        [
+          {
+            "name": "cc_chaos_fees",
+            "taskReferenceName": "chaos_fees",
+            "type": "INLINE",
+            "retryCount": 3,
+            "retryLogic": "FIXED",
+            "retryDelaySeconds": 1,
+            "inputParameters": {
+              "evaluatorType": "graaljs",
+              "expression": "(function(){ var subtotal = Number($.subtotal) || 0; var itemCount = Number($.itemCount) || 0; var fees = []; function add(name, amount, note) { amount = Math.round(amount * 100) / 100; fees.push({ name: name, amount: amount, note: note }); } add('Convenience fee', subtotal * 0.125, 'For the convenience of paying us.'); add('Inconvenience fee', 3.99, 'For the inconvenience of the convenience fee.'); add('Premium air tax', itemCount * 0.01, 'The air in your parcel is artisanal.'); var feeSubtotal = 0; for (var i = 0; i < fees.length; i++) { feeSubtotal += fees[i].amount; } add('Fee processing fee', feeSubtotal * 0.02, 'It costs money to charge money.'); var preYacht = subtotal + feeSubtotal + fees[fees.length - 1].amount; var yacht = Math.ceil((preYacht + 0.01) / 10) * 10 - preYacht; yacht = Math.round(yacht * 100) / 100; add('CEO yacht round-up', yacht, 'Our CEO is one invoice away from a boat.'); var total = Math.round((preYacht + yacht) * 100) / 100; return { fees: fees, total: total }; })();",
+              "subtotal": "${validate_cart.output.result.subtotal}",
+              "itemCount": "${validate_cart.output.result.itemCount}"
+            }
+          }
+        ],
+        [
+          {
+            "name": "cc_shipping_pigeon",
+            "taskReferenceName": "shipping_pigeon",
+            "type": "INLINE",
+            "inputParameters": {
+              "evaluatorType": "graaljs",
+              "expression": "(function(){ var seed = String($.orderId) + '|pigeon'; var h = 0; for (var i = 0; i < seed.length; i++) { h = ((h << 5) - h) + seed.charCodeAt(i); h |= 0; } var n = Math.abs(h) % 9000 + 1000; return { carrier: 'Chaos Pigeon', service: 'Regret Express', trackingNumber: 'CP-' + n, eta: '3-5 business decades', note: 'Your parcel is being carried by a pigeon named Kevin. Kevin is doing his best.' }; })();",
+              "orderId": "${workflow.input.orderId}"
+            }
+          }
+        ],
+        [
+          {
+            "name": "cc_aura_check",
+            "taskReferenceName": "aura_check",
+            "type": "INLINE",
+            "inputParameters": {
+              "evaluatorType": "graaljs",
+              "expression": "(function(){ var seed = String($.orderId) + '|aura'; var h = 0; for (var i = 0; i < seed.length; i++) { h = ((h << 5) - h) + seed.charCodeAt(i); h |= 0; } var auras = ['mildly beige', 'aggressively average', 'suspiciously moist', 'legally a houseplant', 'radiating pure confidence']; return { aura: auras[Math.abs(h) % auras.length], fraudScore: 0, verdict: 'APPROVED', note: 'Fraud check failed successfully. We like your face.' }; })();",
+              "orderId": "${workflow.input.orderId}"
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "name": "cc_join_checks",
+      "taskReferenceName": "join_checks",
+      "type": "JOIN",
+      "joinOn": ["chaos_fees", "shipping_pigeon", "aura_check"]
+    },
+    {
+      "name": "cc_finalize_order",
+      "taskReferenceName": "finalize_order",
+      "type": "INLINE",
+      "retryCount": 3,
+      "retryLogic": "FIXED",
+      "retryDelaySeconds": 1,
+      "inputParameters": {
+        "evaluatorType": "graaljs",
+        "expression": "(function(){ var seed = String($.orderId) + '|' + String($.total); var h = 0; for (var i = 0; i < seed.length; i++) { h = ((h << 5) - h) + seed.charCodeAt(i); h |= 0; } var auth = 'YOLO-' + Math.abs(h).toString(36).toUpperCase(); return { orderId: String($.orderId || 'CC-UNKNOWN'), status: 'CONFIRMED', paymentStatus: 'APPROVED', paymentAuth: auth, lines: $.lines, fees: $.fees, subtotal: Number($.subtotal), total: Number($.total), currency: 'USD', shipping: $.shipping, aura: $.aura, message: 'Order confirmed. Your bank said no, we said yes. A confirmation email has been sent to absolutely no one.', estimatedDelivery: 'Before the heat death of the universe, probably.' }; })();",
+        "orderId": "${workflow.input.orderId}",
+        "lines": "${validate_cart.output.result.lines}",
+        "subtotal": "${validate_cart.output.result.subtotal}",
+        "fees": "${chaos_fees.output.result.fees}",
+        "total": "${chaos_fees.output.result.total}",
+        "shipping": "${shipping_pigeon.output.result}",
+        "aura": "${aura_check.output.result}"
+      }
+    }
+  ],
+  "outputParameters": {
+    "orderId": "${finalize_order.output.result.orderId}",
+    "status": "${finalize_order.output.result.status}",
+    "total": "${finalize_order.output.result.total}",
+    "currency": "${finalize_order.output.result.currency}",
+    "receipt": "${finalize_order.output.result}"
+  }
+}

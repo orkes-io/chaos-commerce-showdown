@@ -36,5 +36,18 @@
     "ux": 2,
     "creativity": 2
   },
-  "notes_carbon": ""
+  "notes_carbon": "",
+  "J": {
+    "ux": 3,
+    "creativity": 5
+  },
+  "K": {
+    "ux": 2,
+    "creativity": 1
+  },
+  "L": {
+    "ux": 2,
+    "creativity": 2
+  },
+  "notes_ergo": ""
 }

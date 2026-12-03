@@ -1,0 +1,6612 @@
+{
+  "info": {
+    "id": "ses_dc6670da0ffeWYtCGmCibiAEhv",
+    "projectID": "6ac64b4b2678fe8ab651663c5b58a320d617f60f",
+    "model": {
+      "id": "us.amazon.ergo-1.0",
+      "providerID": "amazon-bedrock",
+      "variant": "default"
+    },
+    "cost": 0.940506842,
+    "tokens": {
+      "input": 1005,
+      "output": 116249,
+      "reasoning": 0,
+      "cache": {
+        "read": 9707099,
+        "write": 171233
+      }
+    },
+    "outcome": "succeeded",
+    "time": {
+      "created": 1796262657788,
+      "updated": 1796263307702,
+      "busy": 1796262658816,
+      "idle": 1796263307745
+    },
+    "title": "[redacted:session-title:ses_dc6670da0ffeWYtCGmCibiAEhv]",
+    "location": {
+      "directory": "/[redacted:session-directory:ses_dc6670da0ffeWYtCGmCibiAEhv]"
+    }
+  },
+  "messages": [
+    {
+      "id": "msg_23998ffc5001W560Mq1IxmYcaY",
+      "time": {
+        "created": 1796262658862
+      },
+      "text": "[redacted:text:msg_23998ffc5001W560Mq1IxmYcaY]",
+      "files": [],
+      "type": "user"
+    },
+    {
+      "id": "msg_23999035e001sS3NDdqylaoAqh",
+      "time": {
+        "created": 1796262658928,
+        "firstToken": 1796262662179,
+        "streamed": 1796262662501,
+        "completed": 1796262662859
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_23999035e001sS3NDdqylaoAqh"
+          },
+          "time": {
+            "created": 1796262662183,
+            "completed": 1796262662187
+          }
+        },
+        {
+          "type": "text",
+          "text": "[redacted:text:msg_23999035e001sS3NDdqylaoAqh]"
+        },
+        {
+          "type": "tool",
+          "id": "call_aeefba2534a056b69f75e4949069a379",
+          "name": "skill",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_23999035e001sS3NDdqylaoAqh"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_23999035e001sS3NDdqylaoAqh]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_23999035e001sS3NDdqylaoAqh"
+            }
+          },
+          "time": {
+            "created": 1796262662285,
+            "ran": 1796262662294,
+            "completed": 1796262662351
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_59d2ce7bb18e5fc7b6e5ea73f3c7dd14",
+          "name": "read",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_23999035e001sS3NDdqylaoAqh"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_23999035e001sS3NDdqylaoAqh]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_23999035e001sS3NDdqylaoAqh"
+            }
+          },
+          "time": {
+            "created": 1796262662299,
+            "ran": 1796262662369,
+            "completed": 1796262662392
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_0f0c259a8c4c5cc28b5c0fbd8208f1dc",
+          "name": "glob",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_23999035e001sS3NDdqylaoAqh"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_23999035e001sS3NDdqylaoAqh]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_23999035e001sS3NDdqylaoAqh"
+            }
+          },
+          "time": {
+            "created": 1796262662378,
+            "ran": 1796262662411,
+            "completed": 1796262662645
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_617ca38b171352dd8f64c152fcfc8ea1",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_23999035e001sS3NDdqylaoAqh"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_23999035e001sS3NDdqylaoAqh]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_23999035e001sS3NDdqylaoAqh"
+            }
+          },
+          "time": {
+            "created": 1796262662415,
+            "ran": 1796262662473,
+            "completed": 1796262662713
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_5039a0029677586290dbc5a8c83b4cfe",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_23999035e001sS3NDdqylaoAqh"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_23999035e001sS3NDdqylaoAqh]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_23999035e001sS3NDdqylaoAqh"
+            }
+          },
+          "time": {
+            "created": 1796262662485,
+            "ran": 1796262662491,
+            "completed": 1796262662855
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.0016887859999999998,
+      "tokens": {
+        "input": 4,
+        "output": 439,
+        "reasoning": 0,
+        "cache": {
+          "read": 7142,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_2399912e2001zlvyejbrTtY7BQ",
+      "time": {
+        "created": 1796262662896,
+        "firstToken": 1796262666749,
+        "streamed": 1796262666860,
+        "completed": 1796262667281
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399912e2001zlvyejbrTtY7BQ"
+          },
+          "time": {
+            "created": 1796262666751,
+            "completed": 1796262666754
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_e28caef8d2e65b208fb78f62e06b9e82",
+          "name": "read",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399912e2001zlvyejbrTtY7BQ"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399912e2001zlvyejbrTtY7BQ]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399912e2001zlvyejbrTtY7BQ"
+            }
+          },
+          "time": {
+            "created": 1796262666757,
+            "ran": 1796262666764,
+            "completed": 1796262666884
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_02ec6d0eb9e25e2f8e2fe00940d1b94a",
+          "name": "read",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399912e2001zlvyejbrTtY7BQ"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399912e2001zlvyejbrTtY7BQ]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399912e2001zlvyejbrTtY7BQ"
+            }
+          },
+          "time": {
+            "created": 1796262666768,
+            "ran": 1796262666774,
+            "completed": 1796262666900
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_46e371074e905d69abd1024380495585",
+          "name": "read",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399912e2001zlvyejbrTtY7BQ"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399912e2001zlvyejbrTtY7BQ]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399912e2001zlvyejbrTtY7BQ"
+            }
+          },
+          "time": {
+            "created": 1796262666779,
+            "ran": 1796262666788,
+            "completed": 1796262666911
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_310e113acf7c5af08f9a9fed53b3a253",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399912e2001zlvyejbrTtY7BQ"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399912e2001zlvyejbrTtY7BQ]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399912e2001zlvyejbrTtY7BQ"
+            }
+          },
+          "time": {
+            "created": 1796262666791,
+            "ran": 1796262666799,
+            "completed": 1796262667276
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_c3b90372b429565ea0f177aa04120793",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399912e2001zlvyejbrTtY7BQ"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399912e2001zlvyejbrTtY7BQ]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399912e2001zlvyejbrTtY7BQ"
+            }
+          },
+          "time": {
+            "created": 1796262666802,
+            "ran": 1796262666826,
+            "completed": 1796262667267
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_e21e5373ce32526c969b208d47fbc15a",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399912e2001zlvyejbrTtY7BQ"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399912e2001zlvyejbrTtY7BQ]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399912e2001zlvyejbrTtY7BQ"
+            }
+          },
+          "time": {
+            "created": 1796262666836,
+            "ran": 1796262666848,
+            "completed": 1796262667023
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.014270861000000001,
+      "tokens": {
+        "input": 4,
+        "output": 793,
+        "reasoning": 0,
+        "cache": {
+          "read": 7142,
+          "write": 8301
+        }
+      }
+    },
+    {
+      "id": "msg_23999242a001cosQVkmSoFVUr2",
+      "time": {
+        "created": 1796262667317,
+        "firstToken": 1796262728718,
+        "streamed": 1796262734952,
+        "completed": 1796262734961
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_23999242a001cosQVkmSoFVUr2"
+          },
+          "time": {
+            "created": 1796262728721,
+            "completed": 1796262728723
+          }
+        },
+        {
+          "type": "text",
+          "text": "[redacted:text:msg_23999242a001cosQVkmSoFVUr2]"
+        },
+        {
+          "type": "tool",
+          "id": "call_6df3f00614555d9fb0d5ede31f4c9d71",
+          "name": "write",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_23999242a001cosQVkmSoFVUr2"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_23999242a001cosQVkmSoFVUr2]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_23999242a001cosQVkmSoFVUr2"
+            }
+          },
+          "time": {
+            "created": 1796262728978,
+            "ran": 1796262729169,
+            "completed": 1796262729183
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_2eb4fc6a7d0558b4ba88fff4e0b9fa7f",
+          "name": "write",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_23999242a001cosQVkmSoFVUr2"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_23999242a001cosQVkmSoFVUr2]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_23999242a001cosQVkmSoFVUr2"
+            }
+          },
+          "time": {
+            "created": 1796262729172,
+            "ran": 1796262734825,
+            "completed": 1796262734837
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_a5822e89c77057ec9db9ac07f8a0d994",
+          "name": "write",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_23999242a001cosQVkmSoFVUr2"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_23999242a001cosQVkmSoFVUr2]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_23999242a001cosQVkmSoFVUr2"
+            }
+          },
+          "time": {
+            "created": 1796262734828,
+            "ran": 1796262734910,
+            "completed": 1796262734936
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_6a064da88d2f50889a6bb4b21c38f08c",
+          "name": "write",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_23999242a001cosQVkmSoFVUr2"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_23999242a001cosQVkmSoFVUr2]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_23999242a001cosQVkmSoFVUr2"
+            }
+          },
+          "time": {
+            "created": 1796262734921,
+            "ran": 1796262734942,
+            "completed": 1796262734958
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.104477769,
+      "tokens": {
+        "input": 4,
+        "output": 24520,
+        "reasoning": 0,
+        "cache": {
+          "read": 15443,
+          "write": 16762
+        }
+      }
+    },
+    {
+      "id": "msg_2399a2c8b001yScGAB2bMdrg6T",
+      "time": {
+        "created": 1796262734997,
+        "firstToken": 1796262741144,
+        "streamed": 1796262750309,
+        "completed": 1796262750319
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399a2c8b001yScGAB2bMdrg6T"
+          },
+          "time": {
+            "created": 1796262741147,
+            "completed": 1796262743779
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_a47b54b438e6554c9c0915f5930554c8",
+          "name": "write",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399a2c8b001yScGAB2bMdrg6T"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399a2c8b001yScGAB2bMdrg6T]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399a2c8b001yScGAB2bMdrg6T"
+            }
+          },
+          "time": {
+            "created": 1796262743782,
+            "ran": 1796262750278,
+            "completed": 1796262750312
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_1b5927af2d965c72b26bf4874e433a28",
+          "name": "write",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399a2c8b001yScGAB2bMdrg6T"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399a2c8b001yScGAB2bMdrg6T]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399a2c8b001yScGAB2bMdrg6T"
+            }
+          },
+          "time": {
+            "created": 1796262750283,
+            "ran": 1796262750295,
+            "completed": 1796262750315
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.053196715,
+      "tokens": {
+        "input": 4,
+        "output": 5556,
+        "reasoning": 0,
+        "cache": {
+          "read": 32205,
+          "write": 24578
+        }
+      }
+    },
+    {
+      "id": "msg_2399a6887001R0UXmWcNBlyelG",
+      "time": {
+        "created": 1796262750353,
+        "firstToken": 1796262757853,
+        "streamed": 1796262767164,
+        "completed": 1796262767184
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399a6887001R0UXmWcNBlyelG"
+          },
+          "time": {
+            "created": 1796262757866,
+            "completed": 1796262758508
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_66ab1657a5535b898d8e611584ba860d",
+          "name": "write",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399a6887001R0UXmWcNBlyelG"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399a6887001R0UXmWcNBlyelG]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399a6887001R0UXmWcNBlyelG"
+            }
+          },
+          "time": {
+            "created": 1796262758518,
+            "ran": 1796262760406,
+            "completed": 1796262760450
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_dafb7da3c3ae521ea9712a501034e9e1",
+          "name": "write",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399a6887001R0UXmWcNBlyelG"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399a6887001R0UXmWcNBlyelG]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399a6887001R0UXmWcNBlyelG"
+            }
+          },
+          "time": {
+            "created": 1796262760413,
+            "ran": 1796262767137,
+            "completed": 1796262767150
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_ef5a6f36ed925c0ab15b48d1c1bb46bc",
+          "name": "write",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399a6887001R0UXmWcNBlyelG"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399a6887001R0UXmWcNBlyelG]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399a6887001R0UXmWcNBlyelG"
+            }
+          },
+          "time": {
+            "created": 1796262767141,
+            "ran": 1796262767160,
+            "completed": 1796262767177
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.030970214,
+      "tokens": {
+        "input": 4,
+        "output": 6487,
+        "reasoning": 0,
+        "cache": {
+          "read": 56783,
+          "write": 5589
+        }
+      }
+    },
+    {
+      "id": "msg_2399aaa6d0010D6n0SUXCXhRPS",
+      "time": {
+        "created": 1796262767222,
+        "firstToken": 1796262771715,
+        "streamed": 1796262779309,
+        "completed": 1796262779321
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399aaa6d0010D6n0SUXCXhRPS"
+          },
+          "time": {
+            "created": 1796262771719,
+            "completed": 1796262775143
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_583ac414bd3c545895e04b08ec09eb51",
+          "name": "write",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399aaa6d0010D6n0SUXCXhRPS"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399aaa6d0010D6n0SUXCXhRPS]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399aaa6d0010D6n0SUXCXhRPS"
+            }
+          },
+          "time": {
+            "created": 1796262775155,
+            "ran": 1796262775925,
+            "completed": 1796262775945
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_13cf4a1cf3405e6a8ad8dda03b0459da",
+          "name": "write",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399aaa6d0010D6n0SUXCXhRPS"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399aaa6d0010D6n0SUXCXhRPS]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399aaa6d0010D6n0SUXCXhRPS"
+            }
+          },
+          "time": {
+            "created": 1796262775929,
+            "ran": 1796262776917,
+            "completed": 1796262776931
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_bb110e837eb65e7f9c65f5ca58916840",
+          "name": "write",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399aaa6d0010D6n0SUXCXhRPS"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399aaa6d0010D6n0SUXCXhRPS]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399aaa6d0010D6n0SUXCXhRPS"
+            }
+          },
+          "time": {
+            "created": 1796262776920,
+            "ran": 1796262779089,
+            "completed": 1796262779100
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_006fa4fec9ae5e8883d8a9faff9f9bd7",
+          "name": "write",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399aaa6d0010D6n0SUXCXhRPS"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399aaa6d0010D6n0SUXCXhRPS]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399aaa6d0010D6n0SUXCXhRPS"
+            }
+          },
+          "time": {
+            "created": 1796262779091,
+            "ran": 1796262779295,
+            "completed": 1796262779315
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_807f153d7662555289b585c578ba965b",
+          "name": "write",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399aaa6d0010D6n0SUXCXhRPS"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399aaa6d0010D6n0SUXCXhRPS]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399aaa6d0010D6n0SUXCXhRPS"
+            }
+          },
+          "time": {
+            "created": 1796262779297,
+            "ran": 1796262779305,
+            "completed": 1796262779319
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.024435026,
+      "tokens": {
+        "input": 4,
+        "output": 4057,
+        "reasoning": 0,
+        "cache": {
+          "read": 62372,
+          "write": 6534
+        }
+      }
+    },
+    {
+      "id": "msg_2399ad9d5001LzyCFRPxPZhTKm",
+      "time": {
+        "created": 1796262779362,
+        "firstToken": 1796262781797,
+        "streamed": 1796262781931,
+        "completed": 1796262781984
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399ad9d5001LzyCFRPxPZhTKm"
+          },
+          "time": {
+            "created": 1796262781800,
+            "completed": 1796262781911
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_85d89e6134c6517aafebb159c8d46e80",
+          "name": "edit",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399ad9d5001LzyCFRPxPZhTKm"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399ad9d5001LzyCFRPxPZhTKm]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399ad9d5001LzyCFRPxPZhTKm"
+            }
+          },
+          "time": {
+            "created": 1796262781915,
+            "ran": 1796262781922,
+            "completed": 1796262781975
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.008695698,
+      "tokens": {
+        "input": 4,
+        "output": 223,
+        "reasoning": 0,
+        "cache": {
+          "read": 68906,
+          "write": 4132
+        }
+      }
+    },
+    {
+      "id": "msg_2399ae44b001DQqFXNKs6lYpBw",
+      "time": {
+        "created": 1796262782043,
+        "firstToken": 1796262787507,
+        "streamed": 1796262800179,
+        "completed": 1796262800203
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399ae44b001DQqFXNKs6lYpBw"
+          },
+          "time": {
+            "created": 1796262787510,
+            "completed": 1796262800100
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_92a06400a9f8588790ffe80a44938458",
+          "name": "write",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399ae44b001DQqFXNKs6lYpBw"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399ae44b001DQqFXNKs6lYpBw]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399ae44b001DQqFXNKs6lYpBw"
+            }
+          },
+          "time": {
+            "created": 1796262800103,
+            "ran": 1796262800171,
+            "completed": 1796262800199
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.025677179,
+      "tokens": {
+        "input": 4,
+        "output": 6948,
+        "reasoning": 0,
+        "cache": {
+          "read": 73038,
+          "write": 243
+        }
+      }
+    },
+    {
+      "id": "msg_2399b2b65001D35nw3FUkJxdLP",
+      "time": {
+        "created": 1796262800260,
+        "firstToken": 1796262802486,
+        "streamed": 1796262832822,
+        "completed": 1796262832843
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399b2b65001D35nw3FUkJxdLP"
+          },
+          "time": {
+            "created": 1796262802489,
+            "completed": 1796262832754
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_bfbe37fdb17450708c205ffb31e45bf9",
+          "name": "write",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399b2b65001D35nw3FUkJxdLP"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399b2b65001D35nw3FUkJxdLP]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399b2b65001D35nw3FUkJxdLP"
+            }
+          },
+          "time": {
+            "created": 1796262832763,
+            "ran": 1796262832815,
+            "completed": 1796262832838
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.056696123,
+      "tokens": {
+        "input": 4,
+        "output": 13544,
+        "reasoning": 0,
+        "cache": {
+          "read": 73281,
+          "write": 6966
+        }
+      }
+    },
+    {
+      "id": "msg_2399baaed001Ag1ZZdVI5AkbGK",
+      "time": {
+        "created": 1796262832890,
+        "firstToken": 1796262846401,
+        "streamed": 1796262861997,
+        "completed": 1796262862015
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399baaed001Ag1ZZdVI5AkbGK"
+          },
+          "time": {
+            "created": 1796262846403,
+            "completed": 1796262846428
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_f7146c14a4c95c859698d0dfbe6e5660",
+          "name": "write",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399baaed001Ag1ZZdVI5AkbGK"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399baaed001Ag1ZZdVI5AkbGK]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399baaed001Ag1ZZdVI5AkbGK"
+            }
+          },
+          "time": {
+            "created": 1796262846431,
+            "ran": 1796262861961,
+            "completed": 1796262862009
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_401ef494d03151648218152556b5e97d",
+          "name": "write",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399baaed001Ag1ZZdVI5AkbGK"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399baaed001Ag1ZZdVI5AkbGK]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399baaed001Ag1ZZdVI5AkbGK"
+            }
+          },
+          "time": {
+            "created": 1796262861965,
+            "ran": 1796262861990,
+            "completed": 1796262862013
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.059712301,
+      "tokens": {
+        "input": 4,
+        "output": 11640,
+        "reasoning": 0,
+        "cache": {
+          "read": 80247,
+          "write": 13562
+        }
+      }
+    },
+    {
+      "id": "msg_2399c1cd70016nREY0JyCxV8Q7",
+      "time": {
+        "created": 1796262862048,
+        "firstToken": 1796262866935,
+        "streamed": 1796262867306,
+        "completed": 1796262867730
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399c1cd70016nREY0JyCxV8Q7"
+          },
+          "time": {
+            "created": 1796262866938,
+            "completed": 1796262866996
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_6220d1e9d8c25606940b026a5b212e32",
+          "name": "grep",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399c1cd70016nREY0JyCxV8Q7"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399c1cd70016nREY0JyCxV8Q7]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399c1cd70016nREY0JyCxV8Q7"
+            }
+          },
+          "time": {
+            "created": 1796262867006,
+            "ran": 1796262867123,
+            "completed": 1796262867188
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_75a49d6023bb5e28b1c831755e17f8e7",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399c1cd70016nREY0JyCxV8Q7"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399c1cd70016nREY0JyCxV8Q7]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399c1cd70016nREY0JyCxV8Q7"
+            }
+          },
+          "time": {
+            "created": 1796262867129,
+            "ran": 1796262867282,
+            "completed": 1796262867721
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_812a253846255d12a622939d2e4deefe",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399c1cd70016nREY0JyCxV8Q7"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399c1cd70016nREY0JyCxV8Q7]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399c1cd70016nREY0JyCxV8Q7"
+            }
+          },
+          "time": {
+            "created": 1796262867285,
+            "ran": 1796262867302,
+            "completed": 1796262867486
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.019879772,
+      "tokens": {
+        "input": 4,
+        "output": 221,
+        "reasoning": 0,
+        "cache": {
+          "read": 93809,
+          "write": 11673
+        }
+      }
+    },
+    {
+      "id": "msg_2399c332f001EI40da8wfe9KZp",
+      "time": {
+        "created": 1796262867769,
+        "firstToken": 1796262869844,
+        "streamed": 1796262869961,
+        "completed": 1796262869992
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399c332f001EI40da8wfe9KZp"
+          },
+          "time": {
+            "created": 1796262869847,
+            "completed": 1796262869901
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_8fa72a0d482d52a8b5decb0c8be85e26",
+          "name": "edit",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399c332f001EI40da8wfe9KZp"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399c332f001EI40da8wfe9KZp]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399c332f001EI40da8wfe9KZp"
+            }
+          },
+          "time": {
+            "created": 1796262869917,
+            "ran": 1796262869939,
+            "completed": 1796262869988
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.004151356,
+      "tokens": {
+        "input": 4,
+        "output": 66,
+        "reasoning": 0,
+        "cache": {
+          "read": 105482,
+          "write": 326
+        }
+      }
+    },
+    {
+      "id": "msg_2399c3c48001j7h5msOBVcAXKi",
+      "time": {
+        "created": 1796262870129,
+        "firstToken": 1796262873447,
+        "streamed": 1796262873608,
+        "completed": 1796262876014
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399c3c48001j7h5msOBVcAXKi"
+          },
+          "time": {
+            "created": 1796262873449,
+            "completed": 1796262873451
+          }
+        },
+        {
+          "type": "text",
+          "text": "[redacted:text:msg_2399c3c48001j7h5msOBVcAXKi]"
+        },
+        {
+          "type": "tool",
+          "id": "call_62b4afa0be8a509db37414ae2143a696",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399c3c48001j7h5msOBVcAXKi"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399c3c48001j7h5msOBVcAXKi]"
+              },
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399c3c48001j7h5msOBVcAXKi]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399c3c48001j7h5msOBVcAXKi"
+            }
+          },
+          "time": {
+            "created": 1796262873519,
+            "ran": 1796262873581,
+            "completed": 1796262876010
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_3a6d2ab4900856119fb1e616f38b6c16",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399c3c48001j7h5msOBVcAXKi"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399c3c48001j7h5msOBVcAXKi]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399c3c48001j7h5msOBVcAXKi"
+            }
+          },
+          "time": {
+            "created": 1796262873592,
+            "ran": 1796262873602,
+            "completed": 1796262873718
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.004271014,
+      "tokens": {
+        "input": 4,
+        "output": 199,
+        "reasoning": 0,
+        "cache": {
+          "read": 105808,
+          "write": 86
+        }
+      }
+    },
+    {
+      "id": "msg_2399c53b10016Wv41cKFqxPpmA",
+      "time": {
+        "created": 1796262876101,
+        "firstToken": 1796262879572,
+        "streamed": 1796262879838,
+        "completed": 1796262879983
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399c53b10016Wv41cKFqxPpmA"
+          },
+          "time": {
+            "created": 1796262879574,
+            "completed": 1796262879577
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_78f6236143ae5437a41dacaac61f823a",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399c53b10016Wv41cKFqxPpmA"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399c53b10016Wv41cKFqxPpmA]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399c53b10016Wv41cKFqxPpmA"
+            }
+          },
+          "time": {
+            "created": 1796262879584,
+            "ran": 1796262879610,
+            "completed": 1796262879850
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_18e02e7f8e9b58b6a72a8c4ef6200f10",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399c53b10016Wv41cKFqxPpmA"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399c53b10016Wv41cKFqxPpmA]"
+              },
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399c53b10016Wv41cKFqxPpmA]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399c53b10016Wv41cKFqxPpmA"
+            }
+          },
+          "time": {
+            "created": 1796262879614,
+            "ran": 1796262879694,
+            "completed": 1796262879871
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_9fcf5501aa1e5df79eb1c956481b6114",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399c53b10016Wv41cKFqxPpmA"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399c53b10016Wv41cKFqxPpmA]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399c53b10016Wv41cKFqxPpmA"
+            }
+          },
+          "time": {
+            "created": 1796262879702,
+            "ran": 1796262879802,
+            "completed": 1796262879977
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_dd0a9afd206353f793204ae3ded0dd90",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399c53b10016Wv41cKFqxPpmA"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399c53b10016Wv41cKFqxPpmA]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399c53b10016Wv41cKFqxPpmA"
+            }
+          },
+          "time": {
+            "created": 1796262879807,
+            "ran": 1796262879815,
+            "completed": 1796262879919
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.004625027,
+      "tokens": {
+        "input": 4,
+        "output": 215,
+        "reasoning": 0,
+        "cache": {
+          "read": 105894,
+          "write": 303
+        }
+      }
+    },
+    {
+      "id": "msg_2399c63460018X3wd7Q8VSw1Bk",
+      "time": {
+        "created": 1796262880090,
+        "firstToken": 1796262883921,
+        "streamed": 1796262884313,
+        "completed": 1796262884698
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399c63460018X3wd7Q8VSw1Bk"
+          },
+          "time": {
+            "created": 1796262883923,
+            "completed": 1796262883973
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_a89754f6b0bb5fe3892528983bd8eddc",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399c63460018X3wd7Q8VSw1Bk"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399c63460018X3wd7Q8VSw1Bk]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399c63460018X3wd7Q8VSw1Bk"
+            }
+          },
+          "time": {
+            "created": 1796262883975,
+            "ran": 1796262884113,
+            "completed": 1796262884180
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_f4d16346e842506ca9bd93097ff16b7a",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399c63460018X3wd7Q8VSw1Bk"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399c63460018X3wd7Q8VSw1Bk]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399c63460018X3wd7Q8VSw1Bk"
+            }
+          },
+          "time": {
+            "created": 1796262884119,
+            "ran": 1796262884268,
+            "completed": 1796262884398
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_1b21fd1dad88594997ea18107b9a15c2",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399c63460018X3wd7Q8VSw1Bk"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399c63460018X3wd7Q8VSw1Bk]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399c63460018X3wd7Q8VSw1Bk"
+            }
+          },
+          "time": {
+            "created": 1796262884277,
+            "ran": 1796262884303,
+            "completed": 1796262884693
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.008571101000000001,
+      "tokens": {
+        "input": 4,
+        "output": 304,
+        "reasoning": 0,
+        "cache": {
+          "read": 106197,
+          "write": 2952
+        }
+      }
+    },
+    {
+      "id": "msg_2399c758c001MGKbYcXbCPp0cq",
+      "time": {
+        "created": 1796262884773,
+        "firstToken": 1796262887253,
+        "streamed": 1796262887510,
+        "completed": 1796262887513
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399c758c001MGKbYcXbCPp0cq"
+          },
+          "time": {
+            "created": 1796262887256,
+            "completed": 1796262887359
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_058ae79e17075189a9ea919800c28c19",
+          "name": "edit",
+          "executed": false,
+          "state": {
+            "status": "error",
+            "input": {
+              "redacted": "tool-input:msg_2399c758c001MGKbYcXbCPp0cq"
+            },
+            "error": {
+              "type": "tool.execution",
+              "message": "Invalid arguments for tool \"edit\":\n- path: Missing key\n\nArguments provided:\n{\n  \"oldString\": \"const existing = await request(\\n    `${config.conductorUrl}/metadata/workflow/${encodeURIComponent(definition.name)}/${definition.version}`\\n  );\",\n  \"newString\": \"const definitionUrl = `${config.conductorUrl}/metadata/workflow/${encodeURIComponent(definition.name)}?version=${encodeURIComponent(definition.version)}`;\\n  const existing = await request(definitionUrl);\"\n}\n\nUpdate the arguments and call the tool again."
+            }
+          },
+          "time": {
+            "created": 1796262887367,
+            "ran": 1796262887491,
+            "completed": 1796262887501
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_eb8a9898b3ec51cdb72966dbc7197d0e",
+          "name": "edit",
+          "executed": false,
+          "state": {
+            "status": "error",
+            "input": {
+              "redacted": "tool-input:msg_2399c758c001MGKbYcXbCPp0cq"
+            },
+            "error": {
+              "type": "tool.execution",
+              "message": "Invalid arguments for tool \"edit\":\n- path: Missing key\n\nArguments provided:\n{\n  \"oldString\": \"const verify = await request(\\n    `${config.conductorUrl}/metadata/workflow/${encodeURIComponent(definition.name)}/${definition.version}`\\n  );\",\n  \"newString\": \"const verify = await request(definitionUrl);\"\n}\n\nUpdate the arguments and call the tool again."
+            }
+          },
+          "time": {
+            "created": 1796262887493,
+            "ran": 1796262887498,
+            "completed": 1796262887505
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.0070124670000000005,
+      "tokens": {
+        "input": 4,
+        "output": 288,
+        "reasoning": 0,
+        "cache": {
+          "read": 109149,
+          "write": 1786
+        }
+      }
+    },
+    {
+      "id": "msg_2399c8085001Crhu9mggN1eKVa",
+      "time": {
+        "created": 1796262887643,
+        "firstToken": 1796262889610,
+        "streamed": 1796262890054,
+        "completed": 1796262890083
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399c8085001Crhu9mggN1eKVa"
+          },
+          "time": {
+            "created": 1796262889612,
+            "completed": 1796262889845
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_1d242aae04c25148ac4573149ae028ae",
+          "name": "edit",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399c8085001Crhu9mggN1eKVa"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399c8085001Crhu9mggN1eKVa]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399c8085001Crhu9mggN1eKVa"
+            }
+          },
+          "time": {
+            "created": 1796262889849,
+            "ran": 1796262890041,
+            "completed": 1796262890064
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_74f3c81f7a895a169b4ab9a784f89c3f",
+          "name": "edit",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399c8085001Crhu9mggN1eKVa"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399c8085001Crhu9mggN1eKVa]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399c8085001Crhu9mggN1eKVa"
+            }
+          },
+          "time": {
+            "created": 1796262890044,
+            "ran": 1796262890048,
+            "completed": 1796262890075
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.00507738,
+      "tokens": {
+        "input": 4,
+        "output": 195,
+        "reasoning": 0,
+        "cache": {
+          "read": 110935,
+          "write": 559
+        }
+      }
+    },
+    {
+      "id": "msg_2399c8a81001dJ6nMuc6O6ZEj3",
+      "time": {
+        "created": 1796262890125,
+        "firstToken": 1796262897088,
+        "streamed": 1796262897176,
+        "completed": 1796262898934
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399c8a81001dJ6nMuc6O6ZEj3"
+          },
+          "time": {
+            "created": 1796262897095,
+            "completed": 1796262897110
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_6c92539255305d7c9f6ed51a4b1a508a",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399c8a81001dJ6nMuc6O6ZEj3"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399c8a81001dJ6nMuc6O6ZEj3]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399c8a81001dJ6nMuc6O6ZEj3"
+            }
+          },
+          "time": {
+            "created": 1796262897121,
+            "ran": 1796262897166,
+            "completed": 1796262898922
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.004161652,
+      "tokens": {
+        "input": 4,
+        "output": 49,
+        "reasoning": 0,
+        "cache": {
+          "read": 111494,
+          "write": 230
+        }
+      }
+    },
+    {
+      "id": "msg_2399cad6b0012sk9TPmc4Ji9qR",
+      "time": {
+        "created": 1796262899085,
+        "firstToken": 1796262903409,
+        "streamed": 1796262903494,
+        "completed": 1796262903520
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399cad6b0012sk9TPmc4Ji9qR"
+          },
+          "time": {
+            "created": 1796262903413,
+            "completed": 1796262903443
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_6938c022b46452cc859aaf15b74a21f7",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399cad6b0012sk9TPmc4Ji9qR"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399cad6b0012sk9TPmc4Ji9qR]"
+              },
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399cad6b0012sk9TPmc4Ji9qR]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399cad6b0012sk9TPmc4Ji9qR"
+            }
+          },
+          "time": {
+            "created": 1796262903455,
+            "ran": 1796262903491,
+            "completed": 1796262903517
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.0040036920000000005,
+      "tokens": {
+        "input": 4,
+        "output": 38,
+        "reasoning": 0,
+        "cache": {
+          "read": 111724,
+          "write": 136
+        }
+      }
+    },
+    {
+      "id": "msg_2399cbefe001tUlN55637sn6Hr",
+      "time": {
+        "created": 1796262903566,
+        "firstToken": 1796262906516,
+        "streamed": 1796262906940,
+        "completed": 1796262915243
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399cbefe001tUlN55637sn6Hr"
+          },
+          "time": {
+            "created": 1796262906520,
+            "completed": 1796262906594
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_623cbc41bbb65349babaf8d4a1e7dd4a",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399cbefe001tUlN55637sn6Hr"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399cbefe001tUlN55637sn6Hr]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399cbefe001tUlN55637sn6Hr"
+            }
+          },
+          "time": {
+            "created": 1796262906611,
+            "ran": 1796262906919,
+            "completed": 1796262907105
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_4e7e4f5fd2de58b6844063b63361e773",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399cbefe001tUlN55637sn6Hr"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399cbefe001tUlN55637sn6Hr]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399cbefe001tUlN55637sn6Hr"
+            }
+          },
+          "time": {
+            "created": 1796262906923,
+            "ran": 1796262906933,
+            "completed": 1796262915224
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.00478753,
+      "tokens": {
+        "input": 4,
+        "output": 210,
+        "reasoning": 0,
+        "cache": {
+          "read": 111860,
+          "write": 290
+        }
+      }
+    },
+    {
+      "id": "msg_2399cbed9001qRXQNJdWfc2pMN",
+      "metadata": {
+        "redacted": "message-metadata:msg_2399cbed9001qRXQNJdWfc2pMN"
+      },
+      "time": {
+        "created": 1796262915263
+      },
+      "text": "[redacted:synthetic:msg_2399cbed9001qRXQNJdWfc2pMN]",
+      "description": "[redacted:synthetic-description:msg_2399cbed9001qRXQNJdWfc2pMN]",
+      "type": "synthetic"
+    },
+    {
+      "id": "msg_2399ced2b001v82x6dvUv9q8d0",
+      "time": {
+        "created": 1796262915420,
+        "firstToken": 1796262921075,
+        "streamed": 1796262921111,
+        "completed": 1796262921135
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399ced2b001v82x6dvUv9q8d0"
+          },
+          "time": {
+            "created": 1796262921080,
+            "completed": 1796262921084
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_96a967a62b685bb29705cc1a7486323d",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399ced2b001v82x6dvUv9q8d0"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399ced2b001v82x6dvUv9q8d0]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399ced2b001v82x6dvUv9q8d0"
+            }
+          },
+          "time": {
+            "created": 1796262921090,
+            "ran": 1796262921104,
+            "completed": 1796262921132
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.006684150000000001,
+      "tokens": {
+        "input": 4,
+        "output": 496,
+        "reasoning": 0,
+        "cache": {
+          "read": 112150,
+          "write": 976
+        }
+      }
+    },
+    {
+      "id": "msg_2399d03cc0011NFeHaibW5zCK3",
+      "time": {
+        "created": 1796262921181,
+        "firstToken": 1796262924152,
+        "streamed": 1796262924377,
+        "completed": 1796262924402
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399d03cc0011NFeHaibW5zCK3"
+          },
+          "time": {
+            "created": 1796262924155,
+            "completed": 1796262924192
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_285f4a1a22af56878b0f237dee7a3b58",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399d03cc0011NFeHaibW5zCK3"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399d03cc0011NFeHaibW5zCK3]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399d03cc0011NFeHaibW5zCK3"
+            }
+          },
+          "time": {
+            "created": 1796262924195,
+            "ran": 1796262924367,
+            "completed": 1796262924400
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.0047883330000000005,
+      "tokens": {
+        "input": 4,
+        "output": 98,
+        "reasoning": 0,
+        "cache": {
+          "read": 113126,
+          "write": 529
+        }
+      }
+    },
+    {
+      "id": "msg_2399d108b0010Eyg97ddtoE7p3",
+      "time": {
+        "created": 1796262924438,
+        "firstToken": 1796262926809,
+        "streamed": 1796262926948,
+        "completed": 1796262926969
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399d108b0010Eyg97ddtoE7p3"
+          },
+          "time": {
+            "created": 1796262926811,
+            "completed": 1796262926878
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_584d5ea84bc95182baa6fdfdff93eed6",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399d108b0010Eyg97ddtoE7p3"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399d108b0010Eyg97ddtoE7p3]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399d108b0010Eyg97ddtoE7p3"
+            }
+          },
+          "time": {
+            "created": 1796262926882,
+            "ran": 1796262926939,
+            "completed": 1796262926964
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.004624015,
+      "tokens": {
+        "input": 4,
+        "output": 170,
+        "reasoning": 0,
+        "cache": {
+          "read": 113655,
+          "write": 224
+        }
+      }
+    },
+    {
+      "id": "msg_2399d1a9a001rVBmQ7wSg03L8W",
+      "time": {
+        "created": 1796262927017,
+        "firstToken": 1796262928928,
+        "streamed": 1796262929208,
+        "completed": 1796262930962
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399d1a9a001rVBmQ7wSg03L8W"
+          },
+          "time": {
+            "created": 1796262928931,
+            "completed": 1796262929142
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_63d607e0b05958aaa646d767e4887fd7",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399d1a9a001rVBmQ7wSg03L8W"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399d1a9a001rVBmQ7wSg03L8W]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399d1a9a001rVBmQ7wSg03L8W"
+            }
+          },
+          "time": {
+            "created": 1796262929144,
+            "ran": 1796262929205,
+            "completed": 1796262930958
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.004507107,
+      "tokens": {
+        "input": 4,
+        "output": 149,
+        "reasoning": 0,
+        "cache": {
+          "read": 113879,
+          "write": 184
+        }
+      }
+    },
+    {
+      "id": "msg_2399d2a34001FdUaIKk5NFLMy8",
+      "time": {
+        "created": 1796262931012,
+        "firstToken": 1796262933950,
+        "streamed": 1796262934300,
+        "completed": 1796262934921
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399d2a34001FdUaIKk5NFLMy8"
+          },
+          "time": {
+            "created": 1796262933952,
+            "completed": 1796262933959
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_b7e6e822c8b7550784f72cd5bc86c1f2",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399d2a34001FdUaIKk5NFLMy8"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399d2a34001FdUaIKk5NFLMy8]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399d2a34001FdUaIKk5NFLMy8"
+            }
+          },
+          "time": {
+            "created": 1796262933970,
+            "ran": 1796262934066,
+            "completed": 1796262934112
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_73889487ffee5754b1b63a2c8be044fe",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399d2a34001FdUaIKk5NFLMy8"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399d2a34001FdUaIKk5NFLMy8]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399d2a34001FdUaIKk5NFLMy8"
+            }
+          },
+          "time": {
+            "created": 1796262934069,
+            "ran": 1796262934287,
+            "completed": 1796262934919
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_5318e1d663bf565dad79b8726fe9fdeb",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399d2a34001FdUaIKk5NFLMy8"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399d2a34001FdUaIKk5NFLMy8]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399d2a34001FdUaIKk5NFLMy8"
+            }
+          },
+          "time": {
+            "created": 1796262934289,
+            "ran": 1796262934295,
+            "completed": 1796262934388
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.005760579,
+      "tokens": {
+        "input": 4,
+        "output": 432,
+        "reasoning": 0,
+        "cache": {
+          "read": 114063,
+          "write": 412
+        }
+      }
+    },
+    {
+      "id": "msg_2399d39a4001eE5eXsw3ERPFDc",
+      "time": {
+        "created": 1796262934958,
+        "firstToken": 1796262938537,
+        "streamed": 1796262941883,
+        "completed": 1796262941894
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399d39a4001eE5eXsw3ERPFDc"
+          },
+          "time": {
+            "created": 1796262938539,
+            "completed": 1796262941873
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_b6299832eb8a58b395c7acf84f0a4359",
+          "name": "write",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399d39a4001eE5eXsw3ERPFDc"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399d39a4001eE5eXsw3ERPFDc]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399d39a4001eE5eXsw3ERPFDc"
+            }
+          },
+          "time": {
+            "created": 1796262941876,
+            "ran": 1796262941880,
+            "completed": 1796262941891
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.011527174999999999,
+      "tokens": {
+        "input": 4,
+        "output": 2067,
+        "reasoning": 0,
+        "cache": {
+          "read": 114475,
+          "write": 672
+        }
+      }
+    },
+    {
+      "id": "msg_2399d54e0001iHskRwFsjfPpwS",
+      "time": {
+        "created": 1796262941931,
+        "firstToken": 1796262944583,
+        "streamed": 1796262944603,
+        "completed": 1796262945805
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399d54e0001iHskRwFsjfPpwS"
+          },
+          "time": {
+            "created": 1796262944589,
+            "completed": 1796262944593
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_af411f429898577cbfddf16efe7b1647",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399d54e0001iHskRwFsjfPpwS"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399d54e0001iHskRwFsjfPpwS]"
+              },
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399d54e0001iHskRwFsjfPpwS]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399d54e0001iHskRwFsjfPpwS"
+            }
+          },
+          "time": {
+            "created": 1796262944595,
+            "ran": 1796262944599,
+            "completed": 1796262945801
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.006778101000000001,
+      "tokens": {
+        "input": 4,
+        "output": 32,
+        "reasoning": 0,
+        "cache": {
+          "read": 115147,
+          "write": 2086
+        }
+      }
+    },
+    {
+      "id": "msg_2399d642c001RSjsrPQe4xH8m3",
+      "time": {
+        "created": 1796262945852,
+        "firstToken": 1796262950265,
+        "streamed": 1796262950545,
+        "completed": 1796262950795
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399d642c001RSjsrPQe4xH8m3"
+          },
+          "time": {
+            "created": 1796262950267,
+            "completed": 1796262950518
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_6cd2f637bc445dbd93e704a21b97d2be",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399d642c001RSjsrPQe4xH8m3"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399d642c001RSjsrPQe4xH8m3]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399d642c001RSjsrPQe4xH8m3"
+            }
+          },
+          "time": {
+            "created": 1796262950528,
+            "ran": 1796262950536,
+            "completed": 1796262950793
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.005422714,
+      "tokens": {
+        "input": 4,
+        "output": 325,
+        "reasoning": 0,
+        "cache": {
+          "read": 117233,
+          "write": 347
+        }
+      }
+    },
+    {
+      "id": "msg_2399d77a4001JdwScB3h1KZ1Mq",
+      "time": {
+        "created": 1796262950831,
+        "firstToken": 1796262956326,
+        "streamed": 1796262956837,
+        "completed": 1796262956871
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399d77a4001JdwScB3h1KZ1Mq"
+          },
+          "time": {
+            "created": 1796262956331,
+            "completed": 1796262956588
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_af852391454153aba5518a9dad3f0823",
+          "name": "edit",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399d77a4001JdwScB3h1KZ1Mq"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399d77a4001JdwScB3h1KZ1Mq]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399d77a4001JdwScB3h1KZ1Mq"
+            }
+          },
+          "time": {
+            "created": 1796262956595,
+            "ran": 1796262956669,
+            "completed": 1796262956680
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_a4bec98602c354499f15f929c364419a",
+          "name": "edit",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399d77a4001JdwScB3h1KZ1Mq"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399d77a4001JdwScB3h1KZ1Mq]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399d77a4001JdwScB3h1KZ1Mq"
+            }
+          },
+          "time": {
+            "created": 1796262956671,
+            "ran": 1796262956826,
+            "completed": 1796262956845
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_fe86f2e4dfdc5c279ec4ff3a621e10a4",
+          "name": "edit",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399d77a4001JdwScB3h1KZ1Mq"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399d77a4001JdwScB3h1KZ1Mq]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399d77a4001JdwScB3h1KZ1Mq"
+            }
+          },
+          "time": {
+            "created": 1796262956829,
+            "ran": 1796262956834,
+            "completed": 1796262956859
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.006696415,
+      "tokens": {
+        "input": 4,
+        "output": 270,
+        "reasoning": 0,
+        "cache": {
+          "read": 117580,
+          "write": 1397
+        }
+      }
+    },
+    {
+      "id": "msg_2399d8f810019EujW8v42ZlwGA",
+      "time": {
+        "created": 1796262956942,
+        "firstToken": 1796262961502,
+        "streamed": 1796262961808,
+        "completed": 1796262971522
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399d8f810019EujW8v42ZlwGA"
+          },
+          "time": {
+            "created": 1796262961510,
+            "completed": 1796262961518
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_a2bf9a339de35cb59fbf86bb40b28e34",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399d8f810019EujW8v42ZlwGA"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399d8f810019EujW8v42ZlwGA]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399d8f810019EujW8v42ZlwGA"
+            }
+          },
+          "time": {
+            "created": 1796262961525,
+            "ran": 1796262961789,
+            "completed": 1796262971518
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.004469641,
+      "tokens": {
+        "input": 4,
+        "output": 30,
+        "reasoning": 0,
+        "cache": {
+          "read": 118977,
+          "write": 320
+        }
+      }
+    },
+    {
+      "id": "msg_2399dc8a5001XUBIoS3zAgCkVn",
+      "time": {
+        "created": 1796262971568,
+        "firstToken": 1796262982378,
+        "streamed": 1796262984037,
+        "completed": 1796262984735
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399dc8a5001XUBIoS3zAgCkVn"
+          },
+          "time": {
+            "created": 1796262982381,
+            "completed": 1796262982384
+          }
+        },
+        {
+          "type": "text",
+          "text": "[redacted:text:msg_2399dc8a5001XUBIoS3zAgCkVn]"
+        },
+        {
+          "type": "tool",
+          "id": "call_2b57ea1fc60d5313a55d91f5d939589b",
+          "name": "write",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399dc8a5001XUBIoS3zAgCkVn"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399dc8a5001XUBIoS3zAgCkVn]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399dc8a5001XUBIoS3zAgCkVn"
+            }
+          },
+          "time": {
+            "created": 1796262983391,
+            "ran": 1796262984008,
+            "completed": 1796262984046
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_a9bb927c359c57159322fe1ee3c0d6a5",
+          "name": "write",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399dc8a5001XUBIoS3zAgCkVn"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399dc8a5001XUBIoS3zAgCkVn]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399dc8a5001XUBIoS3zAgCkVn"
+            }
+          },
+          "time": {
+            "created": 1796262984012,
+            "ran": 1796262984017,
+            "completed": 1796262984053
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_747e261c3f175e6d9d4d607d0711c7d5",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399dc8a5001XUBIoS3zAgCkVn"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399dc8a5001XUBIoS3zAgCkVn]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399dc8a5001XUBIoS3zAgCkVn"
+            }
+          },
+          "time": {
+            "created": 1796262984020,
+            "ran": 1796262984032,
+            "completed": 1796262984731
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.017160176,
+      "tokens": {
+        "input": 4,
+        "output": 3927,
+        "reasoning": 0,
+        "cache": {
+          "read": 119297,
+          "write": 189
+        }
+      }
+    },
+    {
+      "id": "msg_2399dfc400013nsHf1YtdL71aV",
+      "time": {
+        "created": 1796262984780,
+        "firstToken": 1796262989820,
+        "streamed": 1796262989941,
+        "completed": 1796262993990
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399dfc400013nsHf1YtdL71aV"
+          },
+          "time": {
+            "created": 1796262989822,
+            "completed": 1796262989826
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_503cf3e284eb59e28885f7e01ee81bdf",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399dfc400013nsHf1YtdL71aV"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399dfc400013nsHf1YtdL71aV]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399dfc400013nsHf1YtdL71aV"
+            }
+          },
+          "time": {
+            "created": 1796262989830,
+            "ran": 1796262989884,
+            "completed": 1796262989908
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_4172c06f66c054b4ab7cfe3490e7e498",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399dfc400013nsHf1YtdL71aV"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399dfc400013nsHf1YtdL71aV]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399dfc400013nsHf1YtdL71aV"
+            }
+          },
+          "time": {
+            "created": 1796262989887,
+            "ran": 1796262989922,
+            "completed": 1796262993985
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_4d0f3eb90acc50c9be56877e0a42ef22",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399dfc400013nsHf1YtdL71aV"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399dfc400013nsHf1YtdL71aV]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399dfc400013nsHf1YtdL71aV"
+            }
+          },
+          "time": {
+            "created": 1796262989927,
+            "ran": 1796262989936,
+            "completed": 1796262989981
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.012307163000000001,
+      "tokens": {
+        "input": 4,
+        "output": 872,
+        "reasoning": 0,
+        "cache": {
+          "read": 119486,
+          "write": 3987
+        }
+      }
+    },
+    {
+      "id": "msg_2399e2063001hb46U4NH45CznI",
+      "time": {
+        "created": 1796262994032,
+        "firstToken": 1796262996400,
+        "streamed": 1796262996687,
+        "completed": 1796262996937
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399e2063001hb46U4NH45CznI"
+          },
+          "time": {
+            "created": 1796262996403,
+            "completed": 1796262996561
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_09bf2cd553df58e3b14454039e9fe012",
+          "name": "webfetch",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399e2063001hb46U4NH45CznI"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399e2063001hb46U4NH45CznI]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399e2063001hb46U4NH45CznI"
+            }
+          },
+          "time": {
+            "created": 1796262996569,
+            "ran": 1796262996680,
+            "completed": 1796262996925
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.005767509,
+      "tokens": {
+        "input": 4,
+        "output": 95,
+        "reasoning": 0,
+        "cache": {
+          "read": 123473,
+          "write": 1000
+        }
+      }
+    },
+    {
+      "id": "msg_2399e2bfe001NbiKQzoMUKatZP",
+      "time": {
+        "created": 1796262997005,
+        "firstToken": 1796263003432,
+        "streamed": 1796263003803,
+        "completed": 1796263003815
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399e2bfe001NbiKQzoMUKatZP"
+          },
+          "time": {
+            "created": 1796263003434,
+            "completed": 1796263003784
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_3fa110de1ac25c63bfed2c10a7719f85",
+          "name": "edit",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399e2bfe001NbiKQzoMUKatZP"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399e2bfe001NbiKQzoMUKatZP]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399e2bfe001NbiKQzoMUKatZP"
+            }
+          },
+          "time": {
+            "created": 1796263003789,
+            "ran": 1796263003797,
+            "completed": 1796263003811
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.006510284000000001,
+      "tokens": {
+        "input": 4,
+        "output": 278,
+        "reasoning": 0,
+        "cache": {
+          "read": 124473,
+          "write": 1077
+        }
+      }
+    },
+    {
+      "id": "msg_2399e46ca001Z3tM033XUK9k6y",
+      "time": {
+        "created": 1796263003870,
+        "firstToken": 1796263011550,
+        "streamed": 1796263019729,
+        "completed": 1796263019742
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399e46ca001Z3tM033XUK9k6y"
+          },
+          "time": {
+            "created": 1796263011552,
+            "completed": 1796263019690
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_08c74bdbd9f9521c8f09616268a43c5b",
+          "name": "write",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399e46ca001Z3tM033XUK9k6y"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399e46ca001Z3tM033XUK9k6y]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399e46ca001Z3tM033XUK9k6y"
+            }
+          },
+          "time": {
+            "created": 1796263019697,
+            "ran": 1796263019721,
+            "completed": 1796263019739
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.02403115,
+      "tokens": {
+        "input": 4,
+        "output": 5902,
+        "reasoning": 0,
+        "cache": {
+          "read": 125550,
+          "write": 296
+        }
+      }
+    },
+    {
+      "id": "msg_2399e84fa001KbU2ZlZXEbi8AL",
+      "time": {
+        "created": 1796263019783,
+        "firstToken": 1796263032279,
+        "streamed": 1796263032837,
+        "completed": 1796263032854
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399e84fa001KbU2ZlZXEbi8AL"
+          },
+          "time": {
+            "created": 1796263032281,
+            "completed": 1796263032412
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_0d5ec37b01755ebba436e462a3afb715",
+          "name": "edit",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399e84fa001KbU2ZlZXEbi8AL"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399e84fa001KbU2ZlZXEbi8AL]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399e84fa001KbU2ZlZXEbi8AL"
+            }
+          },
+          "time": {
+            "created": 1796263032421,
+            "ran": 1796263032563,
+            "completed": 1796263032577
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_9470b84c7b0d595a916677f7449598c2",
+          "name": "edit",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399e84fa001KbU2ZlZXEbi8AL"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399e84fa001KbU2ZlZXEbi8AL]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399e84fa001KbU2ZlZXEbi8AL"
+            }
+          },
+          "time": {
+            "created": 1796263032565,
+            "ran": 1796263032804,
+            "completed": 1796263032843
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_17a6f90319dc5aea9dd5e7747a7e1c21",
+          "name": "edit",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399e84fa001KbU2ZlZXEbi8AL"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399e84fa001KbU2ZlZXEbi8AL]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399e84fa001KbU2ZlZXEbi8AL"
+            }
+          },
+          "time": {
+            "created": 1796263032807,
+            "ran": 1796263032827,
+            "completed": 1796263032851
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.025050443,
+      "tokens": {
+        "input": 4,
+        "output": 3865,
+        "reasoning": 0,
+        "cache": {
+          "read": 125846,
+          "write": 5919
+        }
+      }
+    },
+    {
+      "id": "msg_2399eb835001IBGj7CCHeIEADM",
+      "time": {
+        "created": 1796263032899,
+        "firstToken": 1796263039410,
+        "streamed": 1796263039574,
+        "completed": 1796263040895
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399eb835001IBGj7CCHeIEADM"
+          },
+          "time": {
+            "created": 1796263039412,
+            "completed": 1796263039427
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_c679564ea08f52b391850c5194369df1",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399eb835001IBGj7CCHeIEADM"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399eb835001IBGj7CCHeIEADM]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399eb835001IBGj7CCHeIEADM"
+            }
+          },
+          "time": {
+            "created": 1796263039430,
+            "ran": 1796263039481,
+            "completed": 1796263040867
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_2ab48aa15df35a33a1b94a4da78614b5",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399eb835001IBGj7CCHeIEADM"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399eb835001IBGj7CCHeIEADM]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399eb835001IBGj7CCHeIEADM"
+            }
+          },
+          "time": {
+            "created": 1796263039497,
+            "ran": 1796263039524,
+            "completed": 1796263040890
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.01311827,
+      "tokens": {
+        "input": 4,
+        "output": 1025,
+        "reasoning": 0,
+        "cache": {
+          "read": 131765,
+          "write": 3915
+        }
+      }
+    },
+    {
+      "id": "msg_2399ed7aa0019FqC2Xk7y6tra3",
+      "time": {
+        "created": 1796263040948,
+        "firstToken": 1796263043722,
+        "streamed": 1796263043754,
+        "completed": 1796263046657
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399ed7aa0019FqC2Xk7y6tra3"
+          },
+          "time": {
+            "created": 1796263043724,
+            "completed": 1796263043737
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_b456d143724b5717956ce9bd1f372e4d",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399ed7aa0019FqC2Xk7y6tra3"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399ed7aa0019FqC2Xk7y6tra3]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399ed7aa0019FqC2Xk7y6tra3"
+            }
+          },
+          "time": {
+            "created": 1796263043742,
+            "ran": 1796263043750,
+            "completed": 1796263046653
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.007460365000000001,
+      "tokens": {
+        "input": 4,
+        "output": 248,
+        "reasoning": 0,
+        "cache": {
+          "read": 135680,
+          "write": 1571
+        }
+      }
+    },
+    {
+      "id": "msg_2399eee33001nby3laI8F2KIVe",
+      "time": {
+        "created": 1796263046717,
+        "firstToken": 1796263050916,
+        "streamed": 1796263051172,
+        "completed": 1796263066878
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399eee33001nby3laI8F2KIVe"
+          },
+          "time": {
+            "created": 1796263050920,
+            "completed": 1796263050923
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_a13c44dbc02d5e23b6f7f1700212a016",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399eee33001nby3laI8F2KIVe"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399eee33001nby3laI8F2KIVe]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399eee33001nby3laI8F2KIVe"
+            }
+          },
+          "time": {
+            "created": 1796263050927,
+            "ran": 1796263051169,
+            "completed": 1796263066871
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.005053983000000001,
+      "tokens": {
+        "input": 4,
+        "output": 46,
+        "reasoning": 0,
+        "cache": {
+          "read": 137251,
+          "write": 268
+        }
+      }
+    },
+    {
+      "id": "msg_2399f3d2d001BYmMEjd4g9tA7j",
+      "time": {
+        "created": 1796263066943,
+        "firstToken": 1796263071569,
+        "streamed": 1796263071619,
+        "completed": 1796263071925
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399f3d2d001BYmMEjd4g9tA7j"
+          },
+          "time": {
+            "created": 1796263071571,
+            "completed": 1796263071603
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_8df5445fa5df5c48afb8d806e50b7ea2",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399f3d2d001BYmMEjd4g9tA7j"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399f3d2d001BYmMEjd4g9tA7j]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399f3d2d001BYmMEjd4g9tA7j"
+            }
+          },
+          "time": {
+            "created": 1796263071606,
+            "ran": 1796263071615,
+            "completed": 1796263071922
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.009480427,
+      "tokens": {
+        "input": 4,
+        "output": 848,
+        "reasoning": 0,
+        "cache": {
+          "read": 137519,
+          "write": 1556
+        }
+      }
+    },
+    {
+      "id": "msg_2399f50d50011V6HwJ5rVdntmp",
+      "time": {
+        "created": 1796263071971,
+        "firstToken": 1796263074471,
+        "streamed": 1796263077735,
+        "completed": 1796263077750
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399f50d50011V6HwJ5rVdntmp"
+          },
+          "time": {
+            "created": 1796263074473,
+            "completed": 1796263077711
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_b1d7028e83b05f9ebb3cd38de7c29c38",
+          "name": "write",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399f50d50011V6HwJ5rVdntmp"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399f50d50011V6HwJ5rVdntmp]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399f50d50011V6HwJ5rVdntmp"
+            }
+          },
+          "time": {
+            "created": 1796263077715,
+            "ran": 1796263077729,
+            "completed": 1796263077746
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.010646625,
+      "tokens": {
+        "input": 4,
+        "output": 1460,
+        "reasoning": 0,
+        "cache": {
+          "read": 139075,
+          "write": 898
+        }
+      }
+    },
+    {
+      "id": "msg_2399f6796001OpXRMaoFiPhuld",
+      "time": {
+        "created": 1796263077795,
+        "firstToken": 1796263083663,
+        "streamed": 1796263083963,
+        "completed": 1796263084795
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399f6796001OpXRMaoFiPhuld"
+          },
+          "time": {
+            "created": 1796263083664,
+            "completed": 1796263083666
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_48ae34ed30e5559ea05fc7071859e09e",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399f6796001OpXRMaoFiPhuld"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399f6796001OpXRMaoFiPhuld]"
+              },
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399f6796001OpXRMaoFiPhuld]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399f6796001OpXRMaoFiPhuld"
+            }
+          },
+          "time": {
+            "created": 1796263083668,
+            "ran": 1796263083955,
+            "completed": 1796263084788
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.006792709000000001,
+      "tokens": {
+        "input": 4,
+        "output": 39,
+        "reasoning": 0,
+        "cache": {
+          "read": 139973,
+          "write": 1484
+        }
+      }
+    },
+    {
+      "id": "msg_2399f83190013YBEPyqKSbhJiG",
+      "time": {
+        "created": 1796263084839,
+        "firstToken": 1796263087754,
+        "streamed": 1796263087772,
+        "completed": 1796263087817
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399f83190013YBEPyqKSbhJiG"
+          },
+          "time": {
+            "created": 1796263087756,
+            "completed": 1796263087759
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_4a49f89e2beb5104a2b77e822de69c88",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399f83190013YBEPyqKSbhJiG"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399f83190013YBEPyqKSbhJiG]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399f83190013YBEPyqKSbhJiG"
+            }
+          },
+          "time": {
+            "created": 1796263087761,
+            "ran": 1796263087766,
+            "completed": 1796263087815
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.007277006,
+      "tokens": {
+        "input": 4,
+        "output": 193,
+        "reasoning": 0,
+        "cache": {
+          "read": 141457,
+          "write": 1431
+        }
+      }
+    },
+    {
+      "id": "msg_2399f8ef2001a8Rz86TNBfSQ91",
+      "time": {
+        "created": 1796263087870,
+        "firstToken": 1796263092203,
+        "streamed": 1796263092404,
+        "completed": 1796263120721
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_2399f8ef2001a8Rz86TNBfSQ91"
+          },
+          "time": {
+            "created": 1796263092205,
+            "completed": 1796263092249
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_78a46b972b5e5ee48b23a1b279ffff07",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_2399f8ef2001a8Rz86TNBfSQ91"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_2399f8ef2001a8Rz86TNBfSQ91]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_2399f8ef2001a8Rz86TNBfSQ91"
+            }
+          },
+          "time": {
+            "created": 1796263092252,
+            "ran": 1796263092381,
+            "completed": 1796263120716
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.005373929,
+      "tokens": {
+        "input": 4,
+        "output": 112,
+        "reasoning": 0,
+        "cache": {
+          "read": 142888,
+          "write": 207
+        }
+      }
+    },
+    {
+      "id": "msg_239a00f75001219O59wI1BGeNK",
+      "time": {
+        "created": 1796263120769,
+        "firstToken": 1796263124929,
+        "streamed": 1796263125170,
+        "completed": 1796263136795
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_239a00f75001219O59wI1BGeNK"
+          },
+          "time": {
+            "created": 1796263124932,
+            "completed": 1796263124935
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_999a829f46da5ec1bfc24cfd39f53da6",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a00f75001219O59wI1BGeNK"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a00f75001219O59wI1BGeNK]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a00f75001219O59wI1BGeNK"
+            }
+          },
+          "time": {
+            "created": 1796263124939,
+            "ran": 1796263125157,
+            "completed": 1796263136792
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.02311496,
+      "tokens": {
+        "input": 4,
+        "output": 41,
+        "reasoning": 0,
+        "cache": {
+          "read": 143095,
+          "write": 13275
+        }
+      }
+    },
+    {
+      "id": "msg_239a04e410018E8F1MocWbvurs",
+      "time": {
+        "created": 1796263136851,
+        "firstToken": 1796263139153,
+        "streamed": 1796263139563,
+        "completed": 1796263139588
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_239a04e410018E8F1MocWbvurs"
+          },
+          "time": {
+            "created": 1796263139154,
+            "completed": 1796263139157
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_dbfcb5c8b0c451cfb2adc5f3f46b4254",
+          "name": "read",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a04e410018E8F1MocWbvurs"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a04e410018E8F1MocWbvurs]"
+              },
+              {
+                "type": "file",
+                "uri": "[redacted:tool-file-uri:msg_239a04e410018E8F1MocWbvurs]",
+                "mime": "image/png",
+                "name": "[redacted:tool-file-name:msg_239a04e410018E8F1MocWbvurs]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a04e410018E8F1MocWbvurs"
+            }
+          },
+          "time": {
+            "created": 1796263139160,
+            "ran": 1796263139168,
+            "completed": 1796263139415
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_5bb1f47d64f2530f91bcac3107e2b1bd",
+          "name": "read",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a04e410018E8F1MocWbvurs"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a04e410018E8F1MocWbvurs]"
+              },
+              {
+                "type": "file",
+                "uri": "[redacted:tool-file-uri:msg_239a04e410018E8F1MocWbvurs]",
+                "mime": "image/png",
+                "name": "[redacted:tool-file-name:msg_239a04e410018E8F1MocWbvurs]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a04e410018E8F1MocWbvurs"
+            }
+          },
+          "time": {
+            "created": 1796263139171,
+            "ran": 1796263139559,
+            "completed": 1796263139583
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.0054734350000000005,
+      "tokens": {
+        "input": 4,
+        "output": 54,
+        "reasoning": 0,
+        "cache": {
+          "read": 156370,
+          "write": 95
+        }
+      }
+    },
+    {
+      "id": "msg_239a059380017gebrFtKlVMTbz",
+      "time": {
+        "created": 1796263139666,
+        "firstToken": 1796263142380,
+        "streamed": 1796263142745,
+        "completed": 1796263143334
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_239a059380017gebrFtKlVMTbz"
+          },
+          "time": {
+            "created": 1796263142383,
+            "completed": 1796263142731
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_29f49032555357b1a81312ef4f4a6950",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a059380017gebrFtKlVMTbz"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a059380017gebrFtKlVMTbz]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a059380017gebrFtKlVMTbz"
+            }
+          },
+          "time": {
+            "created": 1796263142733,
+            "ran": 1796263142741,
+            "completed": 1796263143329
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.00660847,
+      "tokens": {
+        "input": 4,
+        "output": 382,
+        "reasoning": 0,
+        "cache": {
+          "read": 156465,
+          "write": 131
+        }
+      }
+    },
+    {
+      "id": "msg_239a067ce001nZh0FPny8YGzOq",
+      "time": {
+        "created": 1796263143393,
+        "firstToken": 1796263145808,
+        "streamed": 1796263145990,
+        "completed": 1796263146676
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_239a067ce001nZh0FPny8YGzOq"
+          },
+          "time": {
+            "created": 1796263145810,
+            "completed": 1796263145875
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_53deea6fceb6570a91ba4210ed3ef76f",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a067ce001nZh0FPny8YGzOq"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a067ce001nZh0FPny8YGzOq]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a067ce001nZh0FPny8YGzOq"
+            }
+          },
+          "time": {
+            "created": 1796263145878,
+            "ran": 1796263145986,
+            "completed": 1796263146674
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.006242368000000001,
+      "tokens": {
+        "input": 4,
+        "output": 136,
+        "reasoning": 0,
+        "cache": {
+          "read": 156596,
+          "write": 452
+        }
+      }
+    },
+    {
+      "id": "msg_239a074db001PmdRnimr5FwQ5F",
+      "time": {
+        "created": 1796263146731,
+        "firstToken": 1796263149544,
+        "streamed": 1796263149863,
+        "completed": 1796263149918
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_239a074db001PmdRnimr5FwQ5F"
+          },
+          "time": {
+            "created": 1796263149547,
+            "completed": 1796263149640
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_201931c0ef145c0cb91d61f2ab72816a",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a074db001PmdRnimr5FwQ5F"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a074db001PmdRnimr5FwQ5F]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a074db001PmdRnimr5FwQ5F"
+            }
+          },
+          "time": {
+            "created": 1796263149643,
+            "ran": 1796263149704,
+            "completed": 1796263149775
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_e853f7d7ac4c544c9b85696367ed3a6e",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a074db001PmdRnimr5FwQ5F"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a074db001PmdRnimr5FwQ5F]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a074db001PmdRnimr5FwQ5F"
+            }
+          },
+          "time": {
+            "created": 1796263149706,
+            "ran": 1796263149826,
+            "completed": 1796263149895
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_598914a98baa53eb93e9ecf7d7c2ec0a",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a074db001PmdRnimr5FwQ5F"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a074db001PmdRnimr5FwQ5F]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a074db001PmdRnimr5FwQ5F"
+            }
+          },
+          "time": {
+            "created": 1796263149829,
+            "ran": 1796263149842,
+            "completed": 1796263149916
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.0061734089999999995,
+      "tokens": {
+        "input": 4,
+        "output": 191,
+        "reasoning": 0,
+        "cache": {
+          "read": 157048,
+          "write": 259
+        }
+      }
+    },
+    {
+      "id": "msg_239a0817c001iEvdlcHGZ7XY4l",
+      "time": {
+        "created": 1796263149966,
+        "firstToken": 1796263153478,
+        "streamed": 1796263153742,
+        "completed": 1796263154111
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_239a0817c001iEvdlcHGZ7XY4l"
+          },
+          "time": {
+            "created": 1796263153481,
+            "completed": 1796263153496
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_3fe19524c4535d56987b8e9bfcc2d77b",
+          "name": "read",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a0817c001iEvdlcHGZ7XY4l"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a0817c001iEvdlcHGZ7XY4l]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a0817c001iEvdlcHGZ7XY4l"
+            }
+          },
+          "time": {
+            "created": 1796263153506,
+            "ran": 1796263153567,
+            "completed": 1796263153580
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_ea75592b9f025822a3c23a602d4d793a",
+          "name": "glob",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a0817c001iEvdlcHGZ7XY4l"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a0817c001iEvdlcHGZ7XY4l]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a0817c001iEvdlcHGZ7XY4l"
+            }
+          },
+          "time": {
+            "created": 1796263153572,
+            "ran": 1796263153728,
+            "completed": 1796263153759
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_7c1301cf1e545eccbc5f81d78045d548",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a0817c001iEvdlcHGZ7XY4l"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a0817c001iEvdlcHGZ7XY4l]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a0817c001iEvdlcHGZ7XY4l"
+            }
+          },
+          "time": {
+            "created": 1796263153730,
+            "ran": 1796263153739,
+            "completed": 1796263154108
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.007167006,
+      "tokens": {
+        "input": 4,
+        "output": 417,
+        "reasoning": 0,
+        "cache": {
+          "read": 157307,
+          "write": 433
+        }
+      }
+    },
+    {
+      "id": "msg_239a091eb0013PQrufzC6UL0qZ",
+      "time": {
+        "created": 1796263154167,
+        "firstToken": 1796263166430,
+        "streamed": 1796263166721,
+        "completed": 1796263166744
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_239a091eb0013PQrufzC6UL0qZ"
+          },
+          "time": {
+            "created": 1796263166432,
+            "completed": 1796263166533
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_ac74fe0675085d77ab91f611b337d8be",
+          "name": "edit",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a091eb0013PQrufzC6UL0qZ"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a091eb0013PQrufzC6UL0qZ]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a091eb0013PQrufzC6UL0qZ"
+            }
+          },
+          "time": {
+            "created": 1796263166541,
+            "ran": 1796263166700,
+            "completed": 1796263166730
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_acd8360be584544eb5dd34836ac331b4",
+          "name": "edit",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a091eb0013PQrufzC6UL0qZ"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a091eb0013PQrufzC6UL0qZ]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a091eb0013PQrufzC6UL0qZ"
+            }
+          },
+          "time": {
+            "created": 1796263166704,
+            "ran": 1796263166709,
+            "completed": 1796263166740
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.019169369999999998,
+      "tokens": {
+        "input": 4,
+        "output": 3876,
+        "reasoning": 0,
+        "cache": {
+          "read": 157740,
+          "write": 850
+        }
+      }
+    },
+    {
+      "id": "msg_239a0c338001hvEPb3fXj3Rgvh",
+      "time": {
+        "created": 1796263166790,
+        "firstToken": 1796263169846,
+        "streamed": 1796263170178,
+        "completed": 1796263170766
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_239a0c338001hvEPb3fXj3Rgvh"
+          },
+          "time": {
+            "created": 1796263169848,
+            "completed": 1796263169851
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_7a65983869c35bb3a1e838ca8b8334a2",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a0c338001hvEPb3fXj3Rgvh"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a0c338001hvEPb3fXj3Rgvh]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a0c338001hvEPb3fXj3Rgvh"
+            }
+          },
+          "time": {
+            "created": 1796263169861,
+            "ran": 1796263170169,
+            "completed": 1796263170759
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.010757395000000001,
+      "tokens": {
+        "input": 4,
+        "output": 43,
+        "reasoning": 0,
+        "cache": {
+          "read": 158590,
+          "write": 3911
+        }
+      }
+    },
+    {
+      "id": "msg_239a0d2ee00117nPutrgtG5eoV",
+      "time": {
+        "created": 1796263170812,
+        "firstToken": 1796263177322,
+        "streamed": 1796263177546,
+        "completed": 1796263177835
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_239a0d2ee00117nPutrgtG5eoV"
+          },
+          "time": {
+            "created": 1796263177324,
+            "completed": 1796263177349
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_07acf10d98b955d5a77db49dde6ab428",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a0d2ee00117nPutrgtG5eoV"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a0d2ee00117nPutrgtG5eoV]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a0d2ee00117nPutrgtG5eoV"
+            }
+          },
+          "time": {
+            "created": 1796263177354,
+            "ran": 1796263177403,
+            "completed": 1796263177698
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_6e91f369d6a75ac4a1995bc77dcf3b0f",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a0d2ee00117nPutrgtG5eoV"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a0d2ee00117nPutrgtG5eoV]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a0d2ee00117nPutrgtG5eoV"
+            }
+          },
+          "time": {
+            "created": 1796263177405,
+            "ran": 1796263177458,
+            "completed": 1796263177782
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_a25a523aee095255b2622c5f20dd8f9b",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a0d2ee00117nPutrgtG5eoV"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a0d2ee00117nPutrgtG5eoV]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a0d2ee00117nPutrgtG5eoV"
+            }
+          },
+          "time": {
+            "created": 1796263177461,
+            "ran": 1796263177489,
+            "completed": 1796263177824
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_16288ac7505d58aca4e974591ac20603",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a0d2ee00117nPutrgtG5eoV"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a0d2ee00117nPutrgtG5eoV]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a0d2ee00117nPutrgtG5eoV"
+            }
+          },
+          "time": {
+            "created": 1796263177498,
+            "ran": 1796263177531,
+            "completed": 1796263177833
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.010945033,
+      "tokens": {
+        "input": 4,
+        "output": 1652,
+        "reasoning": 0,
+        "cache": {
+          "read": 162501,
+          "write": 92
+        }
+      }
+    },
+    {
+      "id": "msg_239a0ee96001wQcGcl579NYltT",
+      "time": {
+        "created": 1796263177893,
+        "firstToken": 1796263180521,
+        "streamed": 1796263180670,
+        "completed": 1796263180697
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_239a0ee96001wQcGcl579NYltT"
+          },
+          "time": {
+            "created": 1796263180523,
+            "completed": 1796263180547
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_d8503bce70ae5df49dbea5bb7889bf78",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a0ee96001wQcGcl579NYltT"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a0ee96001wQcGcl579NYltT]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a0ee96001wQcGcl579NYltT"
+            }
+          },
+          "time": {
+            "created": 1796263180554,
+            "ran": 1796263180661,
+            "completed": 1796263180692
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.009542544000000002,
+      "tokens": {
+        "input": 4,
+        "output": 149,
+        "reasoning": 0,
+        "cache": {
+          "read": 162593,
+          "write": 2677
+        }
+      }
+    },
+    {
+      "id": "msg_239a0f9c3001XrjIfCFt1ngNpL",
+      "time": {
+        "created": 1796263180757,
+        "firstToken": 1796263182828,
+        "streamed": 1796263183139,
+        "completed": 1796263183184
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_239a0f9c3001XrjIfCFt1ngNpL"
+          },
+          "time": {
+            "created": 1796263182831,
+            "completed": 1796263182853
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_1afc8c1fe20357bcbe5a9d6bd729362a",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a0f9c3001XrjIfCFt1ngNpL"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a0f9c3001XrjIfCFt1ngNpL]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a0f9c3001XrjIfCFt1ngNpL"
+            }
+          },
+          "time": {
+            "created": 1796263182856,
+            "ran": 1796263183132,
+            "completed": 1796263183181
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.005887035,
+      "tokens": {
+        "input": 4,
+        "output": 62,
+        "reasoning": 0,
+        "cache": {
+          "read": 165270,
+          "write": 163
+        }
+      }
+    },
+    {
+      "id": "msg_239a10370001Wmb6K3hUVItHzn",
+      "time": {
+        "created": 1796263183229,
+        "firstToken": 1796263185736,
+        "streamed": 1796263186084,
+        "completed": 1796263186123
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_239a10370001Wmb6K3hUVItHzn"
+          },
+          "time": {
+            "created": 1796263185738,
+            "completed": 1796263185739
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_c770ccd5772e5d6aae42780046bd74cc",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a10370001Wmb6K3hUVItHzn"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a10370001Wmb6K3hUVItHzn]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a10370001Wmb6K3hUVItHzn"
+            }
+          },
+          "time": {
+            "created": 1796263185741,
+            "ran": 1796263186081,
+            "completed": 1796263186118
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.005739789,
+      "tokens": {
+        "input": 4,
+        "output": 52,
+        "reasoning": 0,
+        "cache": {
+          "read": 165433,
+          "write": 76
+        }
+      }
+    },
+    {
+      "id": "msg_239a10efe0011xPgUvsE3xbwfu",
+      "time": {
+        "created": 1796263186197,
+        "firstToken": 1796263189211,
+        "streamed": 1796263189231,
+        "completed": 1796263189293
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_239a10efe0011xPgUvsE3xbwfu"
+          },
+          "time": {
+            "created": 1796263189214,
+            "completed": 1796263189218
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_13e354d5aa40529ba8f0b1d8da4bf2fe",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a10efe0011xPgUvsE3xbwfu"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a10efe0011xPgUvsE3xbwfu]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a10efe0011xPgUvsE3xbwfu"
+            }
+          },
+          "time": {
+            "created": 1796263189222,
+            "ran": 1796263189228,
+            "completed": 1796263189288
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.006537047000000001,
+      "tokens": {
+        "input": 4,
+        "output": 297,
+        "reasoning": 0,
+        "cache": {
+          "read": 165509,
+          "write": 66
+        }
+      }
+    },
+    {
+      "id": "msg_239a11b56001GB2iasVNRHMkn9",
+      "time": {
+        "created": 1796263189348,
+        "firstToken": 1796263191679,
+        "streamed": 1796263192027,
+        "completed": 1796263205387
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_239a11b56001GB2iasVNRHMkn9"
+          },
+          "time": {
+            "created": 1796263191682,
+            "completed": 1796263191720
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_35ad4ba9d15b5f6caf8596fa4e462df1",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a11b56001GB2iasVNRHMkn9"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a11b56001GB2iasVNRHMkn9]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a11b56001GB2iasVNRHMkn9"
+            }
+          },
+          "time": {
+            "created": 1796263191729,
+            "ran": 1796263191780,
+            "completed": 1796263198916
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_457151701236553297aa1755d4383668",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a11b56001GB2iasVNRHMkn9"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a11b56001GB2iasVNRHMkn9]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a11b56001GB2iasVNRHMkn9"
+            }
+          },
+          "time": {
+            "created": 1796263191790,
+            "ran": 1796263192004,
+            "completed": 1796263205374
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.006329125,
+      "tokens": {
+        "input": 4,
+        "output": 115,
+        "reasoning": 0,
+        "cache": {
+          "read": 165575,
+          "write": 350
+        }
+      }
+    },
+    {
+      "id": "msg_239a15aff001t4gSuF6isKrmAM",
+      "time": {
+        "created": 1796263205689,
+        "firstToken": 1796263215223,
+        "streamed": 1796263215642,
+        "completed": 1796263215654
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_239a15aff001t4gSuF6isKrmAM"
+          },
+          "time": {
+            "created": 1796263215225,
+            "completed": 1796263215605
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_a2b8376006de510b8d8c954eac562272",
+          "name": "write",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a15aff001t4gSuF6isKrmAM"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a15aff001t4gSuF6isKrmAM]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a15aff001t4gSuF6isKrmAM"
+            }
+          },
+          "time": {
+            "created": 1796263215610,
+            "ran": 1796263215626,
+            "completed": 1796263215651
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.012208625,
+      "tokens": {
+        "input": 4,
+        "output": 1904,
+        "reasoning": 0,
+        "cache": {
+          "read": 165925,
+          "write": 324
+        }
+      }
+    },
+    {
+      "id": "msg_239a18265001Z3g9sULyHPKSXa",
+      "time": {
+        "created": 1796263215745,
+        "firstToken": 1796263218469,
+        "streamed": 1796263218738,
+        "completed": 1796263218752
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_239a18265001Z3g9sULyHPKSXa"
+          },
+          "time": {
+            "created": 1796263218475,
+            "completed": 1796263218607
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_a5c9f7cd69de5725af87c78f97514581",
+          "name": "edit",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a18265001Z3g9sULyHPKSXa"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a18265001Z3g9sULyHPKSXa]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a18265001Z3g9sULyHPKSXa"
+            }
+          },
+          "time": {
+            "created": 1796263218610,
+            "ran": 1796263218730,
+            "completed": 1796263218749
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.008542016999999999,
+      "tokens": {
+        "input": 4,
+        "output": 123,
+        "reasoning": 0,
+        "cache": {
+          "read": 166249,
+          "write": 1924
+        }
+      }
+    },
+    {
+      "id": "msg_239a18e66001BUHEsOS0qo09uq",
+      "time": {
+        "created": 1796263218804,
+        "firstToken": 1796263221457,
+        "streamed": 1796263221744,
+        "completed": 1796263222385
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_239a18e66001BUHEsOS0qo09uq"
+          },
+          "time": {
+            "created": 1796263221459,
+            "completed": 1796263221461
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_5efab29ef72656758355a6f47594ffda",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a18e66001BUHEsOS0qo09uq"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a18e66001BUHEsOS0qo09uq]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a18e66001BUHEsOS0qo09uq"
+            }
+          },
+          "time": {
+            "created": 1796263221465,
+            "ran": 1796263221731,
+            "completed": 1796263222382
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.005893184,
+      "tokens": {
+        "input": 4,
+        "output": 44,
+        "reasoning": 0,
+        "cache": {
+          "read": 168173,
+          "write": 141
+        }
+      }
+    },
+    {
+      "id": "msg_239a19c9b001zhgR58BPOPbr22",
+      "time": {
+        "created": 1796263222445,
+        "firstToken": 1796263226178,
+        "streamed": 1796263226553,
+        "completed": 1796263230046
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_239a19c9b001zhgR58BPOPbr22"
+          },
+          "time": {
+            "created": 1796263226180,
+            "completed": 1796263226538
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_e0223851c9c05a8f9bf051161f68196d",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a19c9b001zhgR58BPOPbr22"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a19c9b001zhgR58BPOPbr22]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a19c9b001zhgR58BPOPbr22"
+            }
+          },
+          "time": {
+            "created": 1796263226541,
+            "ran": 1796263226549,
+            "completed": 1796263230043
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.008504837,
+      "tokens": {
+        "input": 4,
+        "output": 829,
+        "reasoning": 0,
+        "cache": {
+          "read": 168314,
+          "write": 153
+        }
+      }
+    },
+    {
+      "id": "msg_239a1ba7a001e0Jx6ZYcLX6KII",
+      "time": {
+        "created": 1796263230086,
+        "firstToken": 1796263233783,
+        "streamed": 1796263234327,
+        "completed": 1796263235856
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_239a1ba7a001e0Jx6ZYcLX6KII"
+          },
+          "time": {
+            "created": 1796263233788,
+            "completed": 1796263234298
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_a3b39f4d87d55d97a300fdc091e6c835",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a1ba7a001e0Jx6ZYcLX6KII"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a1ba7a001e0Jx6ZYcLX6KII]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a1ba7a001e0Jx6ZYcLX6KII"
+            }
+          },
+          "time": {
+            "created": 1796263234301,
+            "ran": 1796263234313,
+            "completed": 1796263235854
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.007828436,
+      "tokens": {
+        "input": 4,
+        "output": 285,
+        "reasoning": 0,
+        "cache": {
+          "read": 168467,
+          "write": 963
+        }
+      }
+    },
+    {
+      "id": "msg_239a1d13b001AbAoJTzWOldl3I",
+      "time": {
+        "created": 1796263235912,
+        "firstToken": 1796263239834,
+        "streamed": 1796263240007,
+        "completed": 1796263240029
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_239a1d13b001AbAoJTzWOldl3I"
+          },
+          "time": {
+            "created": 1796263239843,
+            "completed": 1796263239888
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_82c6b340459c506ba07b907392381593",
+          "name": "edit",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a1d13b001AbAoJTzWOldl3I"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a1d13b001AbAoJTzWOldl3I]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a1d13b001AbAoJTzWOldl3I"
+            }
+          },
+          "time": {
+            "created": 1796263239898,
+            "ran": 1796263239987,
+            "completed": 1796263240015
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_7dbe708cac785d558a491095b53501e9",
+          "name": "edit",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a1d13b001AbAoJTzWOldl3I"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a1d13b001AbAoJTzWOldl3I]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a1d13b001AbAoJTzWOldl3I"
+            }
+          },
+          "time": {
+            "created": 1796263239989,
+            "ran": 1796263239994,
+            "completed": 1796263240027
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.01068914,
+      "tokens": {
+        "input": 4,
+        "output": 636,
+        "reasoning": 0,
+        "cache": {
+          "read": 169430,
+          "write": 2178
+        }
+      }
+    },
+    {
+      "id": "msg_239a1e19c001E4R2ElyjnIys6k",
+      "time": {
+        "created": 1796263240111,
+        "firstToken": 1796263242763,
+        "streamed": 1796263243105,
+        "completed": 1796263243525
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_239a1e19c001E4R2ElyjnIys6k"
+          },
+          "time": {
+            "created": 1796263242766,
+            "completed": 1796263242771
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_a8c1c7731c6c5c2493de179cbe0b83d7",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a1e19c001E4R2ElyjnIys6k"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a1e19c001E4R2ElyjnIys6k]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a1e19c001E4R2ElyjnIys6k"
+            }
+          },
+          "time": {
+            "created": 1796263242774,
+            "ran": 1796263243097,
+            "completed": 1796263243522
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.006708889,
+      "tokens": {
+        "input": 4,
+        "output": 36,
+        "reasoning": 0,
+        "cache": {
+          "read": 171608,
+          "write": 671
+        }
+      }
+    },
+    {
+      "id": "msg_239a1ef46001uVNw5AHsv8yxoi",
+      "time": {
+        "created": 1796263243627,
+        "firstToken": 1796263248628,
+        "streamed": 1796263249030,
+        "completed": 1796263251907
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_239a1ef46001uVNw5AHsv8yxoi"
+          },
+          "time": {
+            "created": 1796263248631,
+            "completed": 1796263249015
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_3a91c8594b4759c8af659e68201e6205",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a1ef46001uVNw5AHsv8yxoi"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a1ef46001uVNw5AHsv8yxoi]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a1ef46001uVNw5AHsv8yxoi"
+            }
+          },
+          "time": {
+            "created": 1796263249019,
+            "ran": 1796263249025,
+            "completed": 1796263251904
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.006596557,
+      "tokens": {
+        "input": 4,
+        "output": 239,
+        "reasoning": 0,
+        "cache": {
+          "read": 172279,
+          "write": 86
+        }
+      }
+    },
+    {
+      "id": "msg_239a20feb001KyPUXIzt5S4wn3",
+      "time": {
+        "created": 1796263251959,
+        "firstToken": 1796263260523,
+        "streamed": 1796263260582,
+        "completed": 1796263260596
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_239a20feb001KyPUXIzt5S4wn3"
+          },
+          "time": {
+            "created": 1796263260526,
+            "completed": 1796263260549
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_62b82d42cb125c8b93fb5c1d8db47166",
+          "name": "edit",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a20feb001KyPUXIzt5S4wn3"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a20feb001KyPUXIzt5S4wn3]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a20feb001KyPUXIzt5S4wn3"
+            }
+          },
+          "time": {
+            "created": 1796263260560,
+            "ran": 1796263260578,
+            "completed": 1796263260593
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.013543969999999999,
+      "tokens": {
+        "input": 4,
+        "output": 2248,
+        "reasoning": 0,
+        "cache": {
+          "read": 172365,
+          "write": 315
+        }
+      }
+    },
+    {
+      "id": "msg_239a231d8001Ry1Sz2btjWzind",
+      "time": {
+        "created": 1796263260643,
+        "firstToken": 1796263267322,
+        "streamed": 1796263268376,
+        "completed": 1796263268393
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_239a231d8001Ry1Sz2btjWzind"
+          },
+          "time": {
+            "created": 1796263267325,
+            "completed": 1796263268332
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_9bb362ca0e8c5f1696f50cda379ad784",
+          "name": "edit",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a231d8001Ry1Sz2btjWzind"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a231d8001Ry1Sz2btjWzind]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a231d8001Ry1Sz2btjWzind"
+            }
+          },
+          "time": {
+            "created": 1796263268335,
+            "ran": 1796263268373,
+            "completed": 1796263268389
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.014778389999999999,
+      "tokens": {
+        "input": 4,
+        "output": 1806,
+        "reasoning": 0,
+        "cache": {
+          "read": 172680,
+          "write": 2266
+        }
+      }
+    },
+    {
+      "id": "msg_239a250590014MdVdE38lotqdA",
+      "time": {
+        "created": 1796263268464,
+        "firstToken": 1796263271819,
+        "streamed": 1796263271877,
+        "completed": 1796263271933
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_239a250590014MdVdE38lotqdA"
+          },
+          "time": {
+            "created": 1796263271821,
+            "completed": 1796263271853
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_5bd252cb1cf255409e4fd98055e59a77",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a250590014MdVdE38lotqdA"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a250590014MdVdE38lotqdA]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a250590014MdVdE38lotqdA"
+            }
+          },
+          "time": {
+            "created": 1796263271863,
+            "ran": 1796263271874,
+            "completed": 1796263271931
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.009364167999999999,
+      "tokens": {
+        "input": 4,
+        "output": 326,
+        "reasoning": 0,
+        "cache": {
+          "read": 174946,
+          "write": 1826
+        }
+      }
+    },
+    {
+      "id": "msg_239a25e20001yHVkqED0WTtm7X",
+      "time": {
+        "created": 1796263271979,
+        "firstToken": 1796263274231,
+        "streamed": 1796263274641,
+        "completed": 1796263274663
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_239a25e20001yHVkqED0WTtm7X"
+          },
+          "time": {
+            "created": 1796263274236,
+            "completed": 1796263274240
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_18f3cf0b35ce5197a8cd93488695b1fe",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a25e20001yHVkqED0WTtm7X"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a25e20001yHVkqED0WTtm7X]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a25e20001yHVkqED0WTtm7X"
+            }
+          },
+          "time": {
+            "created": 1796263274250,
+            "ran": 1796263274625,
+            "completed": 1796263274660
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.006503101000000001,
+      "tokens": {
+        "input": 4,
+        "output": 42,
+        "reasoning": 0,
+        "cache": {
+          "read": 176772,
+          "write": 383
+        }
+      }
+    },
+    {
+      "id": "msg_239a268ed001adyh7tBEbMEj7r",
+      "time": {
+        "created": 1796263274754,
+        "firstToken": 1796263278248,
+        "streamed": 1796263278580,
+        "completed": 1796263278612
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_239a268ed001adyh7tBEbMEj7r"
+          },
+          "time": {
+            "created": 1796263278250,
+            "completed": 1796263278251
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_1302c3587d5d595cbfeaf5da9f33cb3a",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a268ed001adyh7tBEbMEj7r"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a268ed001adyh7tBEbMEj7r]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a268ed001adyh7tBEbMEj7r"
+            }
+          },
+          "time": {
+            "created": 1796263278254,
+            "ran": 1796263278572,
+            "completed": 1796263278609
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.006085915000000001,
+      "tokens": {
+        "input": 4,
+        "output": 48,
+        "reasoning": 0,
+        "cache": {
+          "read": 177155,
+          "write": 56
+        }
+      }
+    },
+    {
+      "id": "msg_239a27855001pJgvshM0sR7KcW",
+      "time": {
+        "created": 1796263278728,
+        "firstToken": 1796263281100,
+        "streamed": 1796263281398,
+        "completed": 1796263281437
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_239a27855001pJgvshM0sR7KcW"
+          },
+          "time": {
+            "created": 1796263281110,
+            "completed": 1796263281122
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_e87847b1b82d5d8faabdfd0da7f85405",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a27855001pJgvshM0sR7KcW"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a27855001pJgvshM0sR7KcW]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a27855001pJgvshM0sR7KcW"
+            }
+          },
+          "time": {
+            "created": 1796263281132,
+            "ran": 1796263281350,
+            "completed": 1796263281434
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.006165313000000001,
+      "tokens": {
+        "input": 4,
+        "output": 69,
+        "reasoning": 0,
+        "cache": {
+          "read": 177211,
+          "write": 62
+        }
+      }
+    },
+    {
+      "id": "msg_239a28341001LCxiTSGDrXiPkD",
+      "time": {
+        "created": 1796263281487,
+        "firstToken": 1796263286637,
+        "streamed": 1796263287058,
+        "completed": 1796263300051
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_239a28341001LCxiTSGDrXiPkD"
+          },
+          "time": {
+            "created": 1796263286645,
+            "completed": 1796263286648
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_d3f10ed812a252328ad988bcb7ebbb85",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a28341001LCxiTSGDrXiPkD"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a28341001LCxiTSGDrXiPkD]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a28341001LCxiTSGDrXiPkD"
+            }
+          },
+          "time": {
+            "created": 1796263286658,
+            "ran": 1796263286671,
+            "completed": 1796263293701
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_64240cfc67c85a3cb2deabc6ed4d653a",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a28341001LCxiTSGDrXiPkD"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a28341001LCxiTSGDrXiPkD]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a28341001LCxiTSGDrXiPkD"
+            }
+          },
+          "time": {
+            "created": 1796263286681,
+            "ran": 1796263287012,
+            "completed": 1796263300046
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_d75508155a0d5fe49a3183ca20665bdb",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a28341001LCxiTSGDrXiPkD"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a28341001LCxiTSGDrXiPkD]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a28341001LCxiTSGDrXiPkD"
+            }
+          },
+          "time": {
+            "created": 1796263287023,
+            "ran": 1796263287032,
+            "completed": 1796263288686
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.006738259,
+      "tokens": {
+        "input": 4,
+        "output": 217,
+        "reasoning": 0,
+        "cache": {
+          "read": 177273,
+          "write": 122
+        }
+      }
+    },
+    {
+      "id": "msg_239a2cbf8001eu3x0Ixvg6RhCN",
+      "time": {
+        "created": 1796263300115,
+        "firstToken": 1796263302506,
+        "streamed": 1796263302969,
+        "completed": 1796263303105
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_239a2cbf8001eu3x0Ixvg6RhCN"
+          },
+          "time": {
+            "created": 1796263302519,
+            "completed": 1796263302561
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_ff165ae8120f512887c4e2b7e0fe5f53",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a2cbf8001eu3x0Ixvg6RhCN"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a2cbf8001eu3x0Ixvg6RhCN]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a2cbf8001eu3x0Ixvg6RhCN"
+            }
+          },
+          "time": {
+            "created": 1796263302568,
+            "ran": 1796263302693,
+            "completed": 1796263302754
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_7a31b58424f05f1cb925a01d3d74d932",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a2cbf8001eu3x0Ixvg6RhCN"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a2cbf8001eu3x0Ixvg6RhCN]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a2cbf8001eu3x0Ixvg6RhCN"
+            }
+          },
+          "time": {
+            "created": 1796263302700,
+            "ran": 1796263302902,
+            "completed": 1796263302988
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_ec86764423755fdf94ab304a986ecd2a",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a2cbf8001eu3x0Ixvg6RhCN"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a2cbf8001eu3x0Ixvg6RhCN]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a2cbf8001eu3x0Ixvg6RhCN"
+            }
+          },
+          "time": {
+            "created": 1796263302904,
+            "ran": 1796263302943,
+            "completed": 1796263303102
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_d7ba4cf9102754bf9ccf4b6600eaf1f0",
+          "name": "shell",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "redacted": "tool-input:msg_239a2cbf8001eu3x0Ixvg6RhCN"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "[redacted:tool-output:msg_239a2cbf8001eu3x0Ixvg6RhCN]"
+              }
+            ],
+            "metadata": {
+              "redacted": "tool-metadata:msg_239a2cbf8001eu3x0Ixvg6RhCN"
+            }
+          },
+          "time": {
+            "created": 1796263302946,
+            "ran": 1796263302963,
+            "completed": 1796263303028
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "rawFinish": "tool_use",
+      "cost": 0.00730301,
+      "tokens": {
+        "input": 4,
+        "output": 254,
+        "reasoning": 0,
+        "cache": {
+          "read": 177395,
+          "write": 441
+        }
+      }
+    },
+    {
+      "id": "msg_239a2d7fd001pCPk9JnV9EKQv2",
+      "time": {
+        "created": 1796263303182,
+        "firstToken": 1796263307100,
+        "streamed": 1796263307700,
+        "completed": 1796263307702
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "us.amazon.ergo-1.0",
+        "providerID": "amazon-bedrock",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "",
+          "native": {
+            "redacted": "reasoning-native:msg_239a2d7fd001pCPk9JnV9EKQv2"
+          },
+          "time": {
+            "created": 1796263307102,
+            "completed": 1796263307113
+          }
+        },
+        {
+          "type": "text",
+          "text": "[redacted:text:msg_239a2d7fd001pCPk9JnV9EKQv2]"
+        }
+      ],
+      "finish": "stop",
+      "rawFinish": "end_turn",
+      "cost": 0.008788813,
+      "tokens": {
+        "input": 4,
+        "output": 659,
+        "reasoning": 0,
+        "cache": {
+          "read": 177836,
+          "write": 539
+        }
+      }
+    },
+    {
+      "id": "msg_239a2e9e1001ydItaHI3jjxtq0",
+      "time": {
+        "created": 1796263307745
+      },
+      "type": "idle",
+      "outcome": "succeeded"
+    }
+  ]
+}

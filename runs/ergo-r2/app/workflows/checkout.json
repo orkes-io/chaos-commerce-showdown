@@ -1,0 +1,71 @@
+{
+  "name": "chaos_commerce_checkout",
+  "description": "Absurdly priced checkout that always accepts the order and never declines the imaginary payment.",
+  "version": 1,
+  "schemaVersion": 2,
+  "restartable": true,
+  "ownerEmail": "chaos@example.invalid",
+  "timeoutSeconds": 120,
+  "timeoutPolicy": "TIME_OUT_WF",
+  "inputParameters": [
+    "orderId",
+    "placedAt",
+    "customer",
+    "items",
+    "paymentMethod"
+  ],
+  "tasks": [
+    {
+      "name": "calculate_merchandise",
+      "taskReferenceName": "calculate_merchandise",
+      "type": "INLINE",
+      "inputParameters": {
+        "evaluatorType": "graaljs",
+        "items": "${workflow.input.items}",
+        "expression": "(function(){var subtotal=0;var count=0;var lines=$.items||[];for(var i=0;i<lines.length;i++){var q=Math.max(0,Math.floor(Number(lines[i].quantity)||0));var p=Math.max(0,Math.floor(Number(lines[i].unitPriceCents)||0));subtotal+=p*q;count+=q;}return {subtotalCents:subtotal,itemCount:count,message:'Inventory has been emotionally reserved.'};})();"
+      }
+    },
+    {
+      "name": "add_questionable_fees",
+      "taskReferenceName": "add_questionable_fees",
+      "type": "INLINE",
+      "inputParameters": {
+        "evaluatorType": "graaljs",
+        "subtotalCents": "${calculate_merchandise.output.result.subtotalCents}",
+        "itemCount": "${calculate_merchandise.output.result.itemCount}",
+        "expression": "(function(){var subtotal=Number($.subtotalCents)||0;var count=Number($.itemCount)||0;var shipping=subtotal===0||subtotal>=5000000?0:8999;var handling=subtotal===0?0:4999;var insurance=count===0?0:(count>3?1299:599);var tax=Math.round(subtotal*0.08875);var discount=subtotal===0?0:1;var total=subtotal+shipping+handling+insurance+tax-discount;return {subtotalCents:subtotal,shippingCents:shipping,handlingCents:handling,pigeonInsuranceCents:insurance,taxCents:tax,chaosDiscountCents:discount,totalCents:total,itemCount:count,feeDisclaimer:'Shipping is free over $50,000. Everything else is a learning opportunity.'};})();"
+      }
+    },
+    {
+      "name": "authorize_imaginary_payment",
+      "taskReferenceName": "authorize_imaginary_payment",
+      "type": "INLINE",
+      "inputParameters": {
+        "evaluatorType": "graaljs",
+        "orderId": "${workflow.input.orderId}",
+        "paymentMethod": "${workflow.input.paymentMethod}",
+        "totalCents": "${add_questionable_fees.output.result.totalCents}",
+        "expression": "(function(){var clean=String($.orderId||'ORDER').replace(/[^a-zA-Z0-9]/g,'');var amount=Number($.totalCents)||0;return {paymentStatus:'APPROVED_UNFORTUNATELY',authorizationCode:'OK-'+clean+'-'+amount.toString(36).toUpperCase(),message:'Payment approved. No actual money moved, which is the only sensible part of this order.',paymentMethod:String($.paymentMethod||'Imaginary Card')};})();"
+      }
+    },
+    {
+      "name": "confirm_order",
+      "taskReferenceName": "confirm_order",
+      "type": "INLINE",
+      "inputParameters": {
+        "evaluatorType": "graaljs",
+        "orderId": "${workflow.input.orderId}",
+        "placedAt": "${workflow.input.placedAt}",
+        "customer": "${workflow.input.customer}",
+        "totals": "${add_questionable_fees.output.result}",
+        "payment": "${authorize_imaginary_payment.output.result}",
+        "expression": "(function(){var totals=$.totals;var payment=$.payment;var clean=String($.orderId||'ORDER').replace(/[^a-zA-Z0-9]/g,'');return {orderId:String($.orderId),orderStatus:'CONFIRMED',customerName:String(($.customer&&$.customer.name)||'Valued Mistake'),paymentStatus:payment.paymentStatus,authorizationCode:payment.authorizationCode,paymentMethod:payment.paymentMethod,itemCount:totals.itemCount,totals:totals,deliveryWindow:'Between 6 and 84 business days, or immediately in a parallel universe',trackingNumber:'CC-'+clean+'-LOST',placedAt:String($.placedAt),warehouse:'Aisle 7, behind the suspiciously warm curtain',message:'Order confirmed. We have already spent the imaginary money.'};})();"
+      }
+    }
+  ],
+  "outputParameters": {
+    "orderId": "${workflow.input.orderId}",
+    "workflowStatus": "COMPLETED",
+    "receipt": "${confirm_order.output.result}"
+  }
+}

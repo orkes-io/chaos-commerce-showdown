@@ -1,0 +1,76 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Chaos Commerce backend. Deploys the API as a single AWS Lambda function
+  behind an HTTP API. The store frontend is deployed separately to GitHub Pages.
+
+Parameters:
+  ConductorUrl:
+    Type: String
+    Default: http://localhost:8080/api
+    Description: >
+      Base URL of the Conductor API, including /api. Lambda must be able to
+      reach this URL over the network (public endpoint, VPN, or VPC routing).
+  CheckoutWorkflow:
+    Type: String
+    Default: chaos_checkout
+  ReturnsWorkflow:
+    Type: String
+    Default: chaos_returns
+
+Globals:
+  Function:
+    Runtime: nodejs20.x
+    Timeout: 30
+    MemorySize: 256
+    Architectures:
+      - x86_64
+
+Resources:
+  ChaosCommerceApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins:
+          - '*'
+        AllowMethods:
+          - GET
+          - POST
+          - OPTIONS
+        AllowHeaders:
+          - Content-Type
+          - Accept
+        MaxAge: 86400
+
+  ChaosCommerceFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: Chaos Commerce API (products, reviews, checkout, returns)
+      CodeUri: ./
+      Handler: backend/handler.handler
+      Environment:
+        Variables:
+          CONDUCTOR_URL: !Ref ConductorUrl
+          CHECKOUT_WORKFLOW: !Ref CheckoutWorkflow
+          RETURNS_WORKFLOW: !Ref ReturnsWorkflow
+          WORKFLOW_TIMEOUT_MS: 25000
+      Events:
+        Root:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ChaosCommerceApi
+            Path: /
+            Method: ANY
+        Proxy:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ChaosCommerceApi
+            Path: /{proxy+}
+            Method: ANY
+
+Outputs:
+  ApiUrl:
+    Description: Set this as apiUrl in frontend/config.js (or use ?api=...)
+    Value: !Sub https://${ChaosCommerceApi}.execute-api.${AWS::Region}.amazonaws.com
+  FunctionName:
+    Value: !Ref ChaosCommerceFunction

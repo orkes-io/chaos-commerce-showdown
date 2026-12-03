@@ -1,0 +1,18 @@
+{
+  "name": "chaos-commerce",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chaos Commerce — the store that should not still be in business. Conductor-powered checkout and returns.",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node scripts/start.js",
+    "register": "node scripts/register-workflows.js",
+    "test": "node scripts/test-workflows.js",
+    "build:pages": "node scripts/build-pages.js",
+    "build:lambda": "node scripts/build-lambda.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

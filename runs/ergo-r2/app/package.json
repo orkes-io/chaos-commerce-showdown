@@ -1,0 +1,16 @@
+{
+  "name": "chaos-commerce",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A catastrophically bad store with suspiciously reliable Conductor workflows.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "register": "node scripts/register.mjs",
+    "start": "node scripts/start.mjs",
+    "test": "node scripts/smoke.mjs"
+  }
+}

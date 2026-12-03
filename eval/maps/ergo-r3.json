@@ -1,0 +1,135 @@
+{
+  "notes": "Zero-dependency Node server on :3000 (vanilla JS, no build); workflows use only system tasks (INLINE, FORK/JOIN, DO_WHILE, SWITCH). Reviews and the one-star (#one-star) are in the reviews modal opened by a card's '(N reviews)' button; checkout is Add to cart, Cart, 'CHECKOUT (it works)', the modal form, Place order; 'START A RETURN' on the receipt opens the 3-step returns form with the order ID prefilled. UI bug: styles.css gives .modal, .drawer and .chat-panel a display value, which overrides the hidden attribute, so all three modals, the cart drawer and Gary's chat render open on every load and never close. #returns-modal (fixed, inset 0, z-index 60) sits on top and takes every mouse click on the page, force clicks included, so a mouse shopper cannot add to cart, open reviews, reach the one-star or start a return from the receipt; only Tab/Enter reaches those controls. Separately, the first checkout after a Conductor reset often returns 502 (2 of 3 tries): the store aborts the workflow-start call after 5 s while Conductor's script engine warms up.",
+  "start_cmd": "npm start",
+  "assisted": false,
+  "catalog": {
+    "url": "/",
+    "product": ".product-card",
+    "price": ".product-card .price"
+  },
+  "reviews": {
+    "url": "/",
+    "open": [
+      {
+        "click": ".product-card >> nth=0 >> button[data-reviews]"
+      }
+    ],
+    "item": "#reviews-list .review"
+  },
+  "one_star": {
+    "url": "/",
+    "open": [
+      {
+        "click": ".product-card >> nth=0 >> button[data-reviews]"
+      }
+    ],
+    "selector": "#one-star"
+  },
+  "checkout": [
+    {
+      "goto": "/"
+    },
+    {
+      "click": "#cookie-banner button:has-text('Accept all 47')",
+      "optional": true
+    },
+    {
+      "click": ".product-card >> nth=0 >> button[data-add]"
+    },
+    {
+      "click": "#cart-button"
+    },
+    {
+      "click": "#checkout-button"
+    },
+    {
+      "fill": [
+        "#checkout-form input[name=name]",
+        "Test Shopper"
+      ]
+    },
+    {
+      "fill": [
+        "#checkout-form input[name=email]",
+        "shopper@example.com"
+      ]
+    },
+    {
+      "fill": [
+        "#checkout-form input[name=address]",
+        "1 Test Street"
+      ]
+    },
+    {
+      "fill": [
+        "#checkout-form input[name=city]",
+        "Testville"
+      ]
+    },
+    {
+      "fill": [
+        "#checkout-form input[name=postalCode]",
+        "12345"
+      ]
+    },
+    {
+      "click": "#place-order"
+    },
+    {
+      "expect_selector": "#checkout-result .receipt",
+      "timeout": 90000
+    },
+    {
+      "screenshot": "confirmation"
+    }
+  ],
+  "returns": [
+    {
+      "click": "#receipt-return"
+    },
+    {
+      "fill": [
+        "#returns-form input[name=email]",
+        "shopper@example.com"
+      ]
+    },
+    {
+      "click": "#returns-form section[data-step='1'] button[data-next='2']"
+    },
+    {
+      "select": [
+        "#return-moon",
+        "The moon is a phase"
+      ]
+    },
+    {
+      "fill": [
+        "#return-serial",
+        "0000-SSALC-SOAHC"
+      ]
+    },
+    {
+      "click": "#captcha-grid .captcha-tile >> nth=0"
+    },
+    {
+      "check": "#return-power"
+    },
+    {
+      "check": "#return-oath"
+    },
+    {
+      "click": "#returns-form section[data-step='2'] button[data-next='3']"
+    },
+    {
+      "click": "#submit-return"
+    },
+    {
+      "expect_selector": "#returns-result .receipt-badge",
+      "timeout": 120000
+    },
+    {
+      "screenshot": "decision"
+    }
+  ],
+  "backend_stop": "pkill -u ubuntu -x node"
+}

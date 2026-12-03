@@ -1,0 +1,59 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Chaos Commerce stateless API for AWS Lambda. Conductor does the actual work.
+
+Parameters:
+  ConductorServerUrl:
+    Type: String
+    Default: http://localhost:8080/api
+    Description: Conductor API base URL reachable from Lambda. Must end in /api unless it is a bare host.
+  AllowedOrigin:
+    Type: String
+    Default: '*'
+    Description: GitHub Pages origin, for example https://your-user.github.io. Use * only for demos.
+  WorkflowVersion:
+    Type: Number
+    Default: 1
+    MinValue: 1
+
+Globals:
+  Function:
+    Runtime: nodejs20.x
+    Timeout: 30
+    MemorySize: 256
+
+Resources:
+  ChaosCommerceApi:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: backend/lambda.handler
+      CodeUri: ./
+      Description: Starts and observes Chaos Commerce Conductor workflows. No AI calls, no database.
+      Architectures:
+        - x86_64
+      Environment:
+        Variables:
+          CONDUCTOR_SERVER_URL: !Ref ConductorServerUrl
+          CHAOS_ALLOWED_ORIGINS: !Ref AllowedOrigin
+          CHAOS_WORKFLOW_VERSION: !Ref WorkflowVersion
+          CHAOS_WORKFLOW_TIMEOUT_MS: 20000
+      FunctionUrlConfig:
+        AuthType: NONE
+        Cors:
+          AllowOrigins:
+            - !Ref AllowedOrigin
+          AllowMethods:
+            - GET
+            - POST
+          AllowHeaders:
+            - content-type
+            - authorization
+          MaxAge: 86400
+
+Outputs:
+  ApiUrl:
+    Description: Set this Function URL as the GitHub Actions variable CHAOS_API_BASE_URL.
+    Value: !GetAtt ChaosCommerceApiUrl.FunctionUrl
+  FunctionArn:
+    Description: Lambda function ARN.
+    Value: !GetAtt ChaosCommerceApi.Arn

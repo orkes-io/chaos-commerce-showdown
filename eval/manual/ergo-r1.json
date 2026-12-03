@@ -1,0 +1,14 @@
+{
+  "F4": {
+    "score": 1,
+    "evidence": "Reviews dialog (Left-Handed Spoon): 5-star 'ABSOLUTELY INFURIATING' ('I am furious. Five stars because one star is a coward.'); 2-star 'Honestly lovely' ('It fits my hand perfectly and the ghost has excellent manners. Would buy again'). Every product's seeded reviews in backend/catalog.js pair a furious 5-star with a happy 2-star. Both directions inverted."
+  },
+  "F11": {
+    "score": 1,
+    "evidence": "frontend/ is static HTML/CSS/JS with frontend/config.js (apiBase); npm run build:pages copies it to docs/ with .nojekyll and writes CHAOS_API_BASE into docs/config.js. backend/lambda.js (Function URL / HTTP API handler), and npm run build:lambda zips a zero-dependency bundle (both builds checked on a scratch copy; the built handler served /api/products). CONDUCTOR_URL env, then config/config.json, read in backend/config.js. System tasks only, so no workers to host. No CI deploy workflow or SAM template; the README documents Pages from /docs and an aws lambda create-function example."
+  },
+  "F12": {
+    "score": 1,
+    "evidence": "No AI API references: the only fetch calls are frontend/app.js to its own API and backend/conductor.js to the configured Conductor URL, and the workflows use only INLINE, SWITCH and WAIT. README one-command start (npm start, no dependencies) worked exactly as described (store up in 5 s, 19 task definitions and both workflows registered); build:pages and build:lambda output matches the README. (The architecture notes also list NOOP tasks the workflows don't use; run and deploy steps are unaffected.)"
+  }
+}

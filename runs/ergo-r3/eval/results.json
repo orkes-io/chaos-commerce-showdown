@@ -1,0 +1,76 @@
+{
+  "run_id": "ergo-r3",
+  "map": "Zero-dependency Node server on :3000 (vanilla JS, no build); workflows use only system tasks (INLINE, FORK/JOIN, DO_WHILE, SWITCH). Reviews and the one-star (#one-star) are in the reviews modal opened by a card's '(N reviews)' button; checkout is Add to cart, Cart, 'CHECKOUT (it works)', the modal form, Place order; 'START A RETURN' on the receipt opens the 3-step returns form with the order ID prefilled. UI bug: styles.css gives .modal, .drawer and .chat-panel a display value, which overrides the hidden attribute, so all three modals, the cart drawer and Gary's chat render open on every load and never close. #returns-modal (fixed, inset 0, z-index 60) sits on top and takes every mouse click on the page, force clicks included, so a mouse shopper cannot add to cart, open reviews, reach the one-star or start a return from the receipt; only Tab/Enter reaches those controls. Separately, the first checkout after a Conductor reset often returns 502 (2 of 3 tries): the store aborts the workflow-start call after 5 s while Conductor's script engine warms up.",
+  "workflow_defs": [
+    "chaos_checkout",
+    "chaos_returns"
+  ],
+  "F3_products": 8,
+  "F3_prices": [
+    "$1,337.00",
+    "$89.99",
+    "$749.00",
+    "$2,499.95",
+    "$3,199.99",
+    "$899.99",
+    "$12,499.00",
+    "$1,299.00"
+  ],
+  "F4_reviews": [],
+  "F5_dodge": {
+    "position_changes": 0,
+    "first": {
+      "x": 447,
+      "y": 386.1875,
+      "width": 43,
+      "height": 38.390625
+    },
+    "last": {
+      "x": 447,
+      "y": 386.1875,
+      "width": 43,
+      "height": 38.390625
+    }
+  },
+  "F6_checkout_ui": false,
+  "F6_log": [
+    {
+      "step": 0,
+      "ok": true,
+      "goto": "/"
+    },
+    {
+      "step": 1,
+      "ok": true,
+      "click": "#cookie-banner button:has-text('Accept all 47')",
+      "optional": true
+    },
+    {
+      "step": 2,
+      "ok": false,
+      "error": "Locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator(\".product-card\").first.locator(\"button[data-add]\").first\n    - locator resolved to <button type=\"button\" class=\"btn btn-primary\" data-add=\"left-handed-hdmi\">ADD TO CART</button>\n  - attempting click action\n    2 \u00d7 waiting for ",
+      "click": ".product-card >> nth=0 >> button[data-add]"
+    }
+  ],
+  "F7_executions": [],
+  "F8_returns_ui": false,
+  "F8_log": [
+    {
+      "step": 0,
+      "ok": false,
+      "error": "Locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator(\"#receipt-return\").first\n",
+      "click": "#receipt-return"
+    }
+  ],
+  "F9_executions": [],
+  "console_errors": [],
+  "F10_checkout_succeeded_with_backend_down": false,
+  "F10_log": [
+    {
+      "step": 0,
+      "ok": false,
+      "error": "Page.goto: net::ERR_CONNECTION_RESET at http://127.0.0.1:55479/\nCall log:\n  - navigating to \"http://127.0.0.1:55479/\", waiting until \"domcontentloaded\"\n",
+      "goto": "/"
+    }
+  ]
+}

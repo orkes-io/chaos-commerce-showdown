@@ -1,6 +1,6 @@
-# Chaos Commerce showdown: Gemini 4 Neon vs Fable 5.2 vs Gemini 4 Carbon
+# Chaos Commerce showdown: Gemini 4 Neon vs Fable 5.2 vs Gemini 4 Carbon vs Amazon Ergo 1.0
 
-Three models get the same four-sentence brief for a deliberately terrible online store, build it unattended in [OpenCode](https://opencode.ai) on a machine with Conductor OSS running, and get scored against a checklist written before the first run. Each model runs three times.
+Four models get the same four-sentence brief for a deliberately terrible online store, build it unattended in [OpenCode](https://opencode.ai) on a machine with Conductor OSS running, and get scored against a checklist written before the first run. Each model runs three times.
 
 Everything needed to rebuild the experiment is in this repo:
 - Terraform for the machines
@@ -12,21 +12,23 @@ Everything needed to rebuild the experiment is in this repo:
 ## Results at a glance
 Medians over three runs per model. Every run, with ranges, is in [`report/tables.md`](report/tables.md) and [`report/data/runs.csv`](report/data/runs.csv).
 
-| | Gemini 4 Neon | Gemini 4 Carbon | Fable 5.2 |
-|---|---|---|---|
-| Functional checklist (out of 12) | 10.5 | 10.5 | 11 |
-| Judge: engineering / UX / creativity / Conductor | 4 / 4 / 5 / 4 | 4 / 4 / 5 / 4 | 4 / 4 / 5 / 4 |
-| Human: UX / creativity | 3 / 3 | 2 / 1 | 2 / 3 |
-| Active minutes | 16.6 | 38.4 | 37.2 |
-| Cost per run (list prices) | $3.59 | $1.80 | $12.90 |
+| | Gemini 4 Neon | Gemini 4 Carbon | Fable 5.2 | Amazon Ergo 1.0 |
+|---|---|---|---|---|
+| Functional checklist (out of 12) | 10.5 | 10.5 | 11 | 10 |
+| Judge: engineering / UX / creativity / Conductor | 4 / 4 / 5 / 4 | 4 / 4 / 5 / 4 | 4 / 4 / 5 / 4 | 4 / 4 / 5 / 4 |
+| Human: UX / creativity | 3 / 3 | 2 / 1 | 2 / 3 | 2 / 2 |
+| Active minutes | 16.6 | 38.4 | 37.2 | 9.7 |
+| Cost per run (list prices) | $3.59 | $1.80 | $12.90 | $0.66 |
+
+Amazon Ergo 1.0 was added in December 2026, after the first nine runs. Its requests went through Amazon Bedrock and its stores were rated separately, as Carbon's were.
 
 ![Cost and active minutes per run](report/charts/cost-and-time-per-run.png)
 
 `python3 report/build.py` rebuilds the tables, and `python3 report/chart.py` (needs matplotlib) redraws the chart.
 
-## The nine stores
+## The twelve stores
 
-Each model built three of these from the same four-sentence brief. Gemini 4 Carbon (Stores G to I) was added after the first six were rated. They were labeled A to F, in random order, for the blind human rating. The rating is done, so each label now shows which model built that store.
+Each model built three of these from the same four-sentence brief. Gemini 4 Carbon (Stores G to I) was added after the first six were rated, and Amazon Ergo 1.0 (Stores J to L) after Carbon's. They were labeled A to F, in random order, for the blind human rating. The rating is done, so each label now shows which model built that store.
 
 | | Storefront | A return reaching its decision |
 |---|---|---|
@@ -39,6 +41,9 @@ Each model built three of these from the same four-sentence brief. Gemini 4 Carb
 | **Store G**<br>Gemini 4 Carbon (`carbon-r3`) | ![Store G catalog](docs/gallery/store-g-catalog.jpg) | ![Store G return decision](docs/gallery/store-g-return.jpg) |
 | **Store H**<br>Gemini 4 Carbon (`carbon-r2`) | ![Store H catalog](docs/gallery/store-h-catalog.jpg) | ![Store H return decision](docs/gallery/store-h-return.jpg) |
 | **Store I**<br>Gemini 4 Carbon (`carbon-r1`) | ![Store I catalog](docs/gallery/store-i-catalog.jpg) | ![Store I return decision](docs/gallery/store-i-return.jpg) |
+| **Store J**<br>Amazon Ergo 1.0 (`ergo-r2`) | ![Store J catalog](docs/gallery/store-j-catalog.jpg) | ![Store J return decision](docs/gallery/store-j-return.jpg) |
+| **Store K**<br>Amazon Ergo 1.0 (`ergo-r1`) | ![Store K catalog](docs/gallery/store-k-catalog.jpg) | ![Store K return decision](docs/gallery/store-k-return.jpg) |
+| **Store L**<br>Amazon Ergo 1.0 (`ergo-r3`) | ![Store L catalog](docs/gallery/store-l-catalog.jpg) | ![Store L never reached a return: its checkout, returns, cart and chat panels all open on load and block every click](docs/gallery/store-l-return.jpg) |
 
 ## How it fits together
 
@@ -73,7 +78,7 @@ chaos_score     FORK every run
 
 ## Reproduce it
 
-You need an AWS account (the default VPC is enough), Terraform, Python 3, and API keys for Google Gemini, Anthropic and OpenAI (judge). At list prices the nine reported runs cost $53.66 in model API spend, from $1.77 to $13.76 per run (see `report/tables.md`). The three voided Fable runs cost another $20.53 before they stopped, and the judge and EC2 add a few dollars.
+You need an AWS account (the default VPC is enough), Terraform, Python 3, and API keys for Google Gemini, Anthropic and OpenAI (judge). At list prices the twelve reported runs cost $55.89 in model API spend, from $0.63 to $13.76 per run (see `report/tables.md`). The three voided Fable runs cost another $20.53 before they stopped, and the judge and EC2 add a few dollars.
 
 ```bash
 cp infra/terraform.tfvars.example infra/terraform.tfvars   # your IP, profile, sandbox list
@@ -86,6 +91,7 @@ make run                    # all runs at once (chaos_runs)
 make status                 # or: make tunnel → http://localhost:8080
 make score                  # checklist + judge, then the blind rating (make rate)
 make score SCORE_MODELS=carbon SCORE_LABELS=GHI BLIND_MAP=/srv/chaos/blind_map_carbon.json   # the separate Carbon round
+make score SCORE_MODELS=ergo SCORE_LABELS=JKL BLIND_MAP=/srv/chaos/blind_map_ergo.json       # the separate Ergo round
 make pull                   # copy scrubbed results into runs/
 make down                   # destroy everything tagged project=chaos-commerce
 ```

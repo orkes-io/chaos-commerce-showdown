@@ -1,0 +1,98 @@
+[
+  {
+    "id": "left-handed-hdmi",
+    "name": "Left-Handed HDMI Cable",
+    "price": 1337.0,
+    "tag": "6ft of pure exclusion",
+    "description": "Finally, a cable that discriminates. Gold-plated for right-handed people who want to feel bad.",
+    "rating": 4.9,
+    "reviewCount": 1204,
+    "emoji": "🔌",
+    "badge": "BEST SELLER-ish",
+    "stock": 3
+  },
+  {
+    "id": "dehydrated-water",
+    "name": "Dehydrated Water (Just Add Water)",
+    "price": 89.99,
+    "tag": "Now with 0% water",
+    "description": "Perfect for camping, emergencies, and confusing your guests. Each packet makes one invisible glass.",
+    "rating": 4.8,
+    "reviewCount": 892,
+    "emoji": "🏜️",
+    "badge": "ADD WATER",
+    "stock": 47
+  },
+  {
+    "id": "waterproof-sponge",
+    "name": "Waterproof Sponge",
+    "price": 749.0,
+    "tag": "Repels the one thing it is for",
+    "description": "Our patented sponge refuses to absorb water, spills, or responsibility. Dishwasher safe. Dish unsafe.",
+    "rating": 4.7,
+    "reviewCount": 663,
+    "emoji": "🧽",
+    "badge": "MILITARY GRADE",
+    "stock": 12
+  },
+  {
+    "id": "inflatable-dartboard",
+    "name": "Inflatable Dartboard (Darts Included)",
+    "price": 2499.95,
+    "tag": "Every throw is a surprise",
+    "description": "Includes three regulation darts and one waiver. Pop-based scoring keeps every game short and memorable.",
+    "rating": 5.0,
+    "reviewCount": 42,
+    "emoji": "🎯",
+    "badge": "POPULAR",
+    "stock": 1
+  },
+  {
+    "id": "solar-flashlight",
+    "name": "Solar-Powered Flashlight",
+    "price": 3199.99,
+    "tag": "Works great in direct sunlight",
+    "description": "Never fumble in the dark again. Simply place in sunlight for 8 hours to get 4 minutes of dim regret.",
+    "rating": 4.9,
+    "reviewCount": 2310,
+    "emoji": "🔦",
+    "badge": "ECO-ISH",
+    "stock": 8
+  },
+  {
+    "id": "single-aa-battery",
+    "name": "Single AA Battery",
+    "price": 899.99,
+    "tag": "Charger and second battery not included",
+    "description": "One battery. Singular. For devices that need two, we recommend buying two and feeling something.",
+    "rating": 4.6,
+    "reviewCount": 511,
+    "emoji": "🔋",
+    "badge": "ONE ONLY",
+    "stock": 2
+  },
+  {
+    "id": "submarine-screen-door",
+    "name": "Screen Door for a Submarine",
+    "price": 12499.0,
+    "tag": "Keeps the fish out, lets the breeze in",
+    "description": "Fits most submarines. Installation voids every warranty ever written. Submarine not included, obviously.",
+    "rating": 5.0,
+    "reviewCount": 7,
+    "emoji": "🚪",
+    "badge": "LUXURY",
+    "stock": 1
+  },
+  {
+    "id": "slightly-used-air",
+    "name": "Jar of Slightly Used Air",
+    "price": 1299.0,
+    "tag": "Breathed by a minor celebrity",
+    "description": "Our sommelier exhaled this in 2019. Notes of room, hints of Tuesday. Jar is definitely empty-ish.",
+    "rating": 4.9,
+    "reviewCount": 318,
+    "emoji": "🫙",
+    "badge": "VINTAGE",
+    "stock": 5
+  }
+]

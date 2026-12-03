@@ -1,0 +1,171 @@
+{
+  "name": "chaos_returns",
+  "description": "Chaos Commerce returns tribunal. Every return reaches a decision. Appeals go in a jar.",
+  "version": 1,
+  "tasks": [
+    {
+      "name": "chaos_returns_log",
+      "taskReferenceName": "log_request",
+      "type": "INLINE",
+      "optional": true,
+      "inputParameters": {
+        "evaluatorType": "graaljs",
+        "expression": "(function(){ var s=String($.orderId||'')+String($.returnId||''); var n=0; for (var i=0;i<s.length;i++){ n=(n+s.charCodeAt(i))%997; } return { returnId:String($.returnId||''), queuePosition:4000+n, status:'RECEIVED', message:'Your return has been received and placed under a pile of other returns.' }; })();",
+        "orderId": "${workflow.input.orderId}",
+        "returnId": "${workflow.input.returnId}"
+      }
+    },
+    {
+      "name": "chaos_returns_search_wait",
+      "taskReferenceName": "search_wait",
+      "type": "WAIT",
+      "inputParameters": {
+        "duration": "1s"
+      }
+    },
+    {
+      "name": "chaos_returns_verify",
+      "taskReferenceName": "verify_purchase",
+      "type": "INLINE",
+      "optional": true,
+      "inputParameters": {
+        "evaluatorType": "graaljs",
+        "expression": "(function(){ return { verified:true, orderFound:true, note:'Order located in the shed, under a rake, next to a raccoon named Gerald.' }; })();"
+      }
+    },
+    {
+      "name": "chaos_returns_interview_wait",
+      "taskReferenceName": "interview_wait",
+      "type": "WAIT",
+      "inputParameters": {
+        "duration": "1s"
+      }
+    },
+    {
+      "name": "chaos_returns_inspect",
+      "taskReferenceName": "inspect_item",
+      "type": "INLINE",
+      "optional": true,
+      "inputParameters": {
+        "evaluatorType": "graaljs",
+        "expression": "(function(){ var reason=String($.reason||''); return { condition:'Pre-owned and emotionally distant', emotionalState:(reason.length%2===0)?'betrayed':'mildly inconvenienced', aura:'beige', resaleValue:0.03 }; })();",
+        "reason": "${workflow.input.reason}"
+      }
+    },
+    {
+      "name": "chaos_returns_tribunal_wait",
+      "taskReferenceName": "tribunal_wait",
+      "type": "WAIT",
+      "inputParameters": {
+        "duration": "1s"
+      }
+    },
+    {
+      "name": "chaos_returns_vote",
+      "taskReferenceName": "tribunal_vote",
+      "type": "INLINE",
+      "optional": true,
+      "inputParameters": {
+        "evaluatorType": "graaljs",
+        "expression": "(function(){ try { var s=String($.orderId||'')+'|'+String($.reason||'')+'|'+String($.itemId||''); var seed=7; for (var i=0;i<s.length;i++){ seed=(seed*31+s.charCodeAt(i))%1000003; } var roll=seed%100; var decision; if (roll<35){decision='APPROVED_REFUND';} else if (roll<65){decision='APPROVED_STORE_CREDIT';} else if (roll<85){decision='DENIED_KEEP_ITEM';} else {decision='DENIED_RETURN_TO_SENDER';} return { decision:decision, chaosRoll:roll, jurors:['Gary (intern)','A haunted Roomba','Your ex'] }; } catch(e) { return { decision:'APPROVED_STORE_CREDIT', chaosRoll:-1, jurors:['Gary (intern)'] }; } })();",
+        "orderId": "${workflow.input.orderId}",
+        "reason": "${workflow.input.reason}",
+        "itemId": "${workflow.input.itemId}"
+      }
+    },
+    {
+      "name": "chaos_returns_route",
+      "taskReferenceName": "route_decision",
+      "type": "SWITCH",
+      "evaluatorType": "graaljs",
+      "expression": "(function(){ try { var s=String($.orderId||'')+'|'+String($.reason||'')+'|'+String($.itemId||''); var seed=7; for (var i=0;i<s.length;i++){ seed=(seed*31+s.charCodeAt(i))%1000003; } var roll=seed%100; if (roll<35){return 'APPROVED_REFUND';} if (roll<65){return 'APPROVED_STORE_CREDIT';} if (roll<85){return 'DENIED_KEEP_ITEM';} return 'DENIED_RETURN_TO_SENDER'; } catch(e) { return 'APPROVED_STORE_CREDIT'; } })();",
+      "inputParameters": {
+        "orderId": "${workflow.input.orderId}",
+        "reason": "${workflow.input.reason}",
+        "itemId": "${workflow.input.itemId}"
+      },
+      "decisionCases": {
+        "APPROVED_REFUND": [
+          {
+            "name": "chaos_returns_refund_dept",
+            "taskReferenceName": "refund_dept",
+            "type": "INLINE",
+            "optional": true,
+            "inputParameters": {
+              "evaluatorType": "graaljs",
+              "expression": "(function(){ return { department:'Refunds', note:'The refund department has been notified by carrier pigeon. It is on lunch.' }; })();"
+            }
+          }
+        ],
+        "APPROVED_STORE_CREDIT": [
+          {
+            "name": "chaos_returns_credit_dept",
+            "taskReferenceName": "credit_dept",
+            "type": "INLINE",
+            "optional": true,
+            "inputParameters": {
+              "evaluatorType": "graaljs",
+              "expression": "(function(){ return { department:'Chaos Coins', note:'The Chaos Coins department is printing your credit on a napkin.' }; })();"
+            }
+          }
+        ],
+        "DENIED_KEEP_ITEM": [
+          {
+            "name": "chaos_returns_keep_dept",
+            "taskReferenceName": "keep_dept",
+            "type": "INLINE",
+            "optional": true,
+            "inputParameters": {
+              "evaluatorType": "graaljs",
+              "expression": "(function(){ return { department:'Attachments', note:'The tribunal has ruled that you and the item are legally siblings now.' }; })();"
+            }
+          }
+        ],
+        "DENIED_RETURN_TO_SENDER": [
+          {
+            "name": "chaos_returns_sender_dept",
+            "taskReferenceName": "sender_dept",
+            "type": "INLINE",
+            "optional": true,
+            "inputParameters": {
+              "evaluatorType": "graaljs",
+              "expression": "(function(){ return { department:'Return to Sender', note:'A PO box has been selected. It is checked on leap days.' }; })();"
+            }
+          }
+        ]
+      },
+      "defaultCase": [
+        {
+          "name": "chaos_returns_default_dept",
+          "taskReferenceName": "default_dept",
+          "type": "INLINE",
+          "optional": true,
+          "inputParameters": {
+            "evaluatorType": "graaljs",
+            "expression": "(function(){ return { department:'Miscellaneous', note:'Your return has been filed under M for Maybe.' }; })();"
+          }
+        }
+      ]
+    },
+    {
+      "name": "chaos_returns_final",
+      "taskReferenceName": "final_decision",
+      "type": "INLINE",
+      "inputParameters": {
+        "evaluatorType": "graaljs",
+        "expression": "(function(){ var s=String($.orderId||'')+'|'+String($.reason||'')+'|'+String($.itemId||''); var seed=7; for (var i=0;i<s.length;i++){ seed=(seed*31+s.charCodeAt(i))%1000003; } var roll=seed%100; var decision, label, refund=0, credit=0, message; if (roll<35){ decision='APPROVED_REFUND'; label='APPROVED — REFUND'; refund=Number($.amount||0); message='Refund approved. It will arrive before the heat death of the universe.'; } else if (roll<65){ decision='APPROVED_STORE_CREDIT'; label='APPROVED — STORE CREDIT'; credit=Math.round(Number($.amount||0)*1.1*100)/100; message='Refund denied, but here are Chaos Coins worth 110% of your refund. They are non-transferable and emotionally volatile.'; } else if (roll<85){ decision='DENIED_KEEP_ITEM'; label='DENIED — KEEP THE ITEM'; message='Return denied. The tribunal has decided you and the item belong together.'; } else { decision='DENIED_RETURN_TO_SENDER'; label='DENIED — RETURN TO SENDER'; message='Return denied. Please ship the item to our returns department, a PO box we check never.'; } return { returnId:String($.returnId||''), orderId:String($.orderId||''), decision:decision, label:label, chaosRoll:roll, refundAmount:refund, storeCredit:credit, currency:'USD', message:message, appeal:'To appeal, print this decision, fold it into a paper airplane, and throw it out a window.', tribunal:'Gary (intern), a haunted Roomba, and your ex', item:String($.itemId||'') }; })();",
+        "orderId": "${workflow.input.orderId}",
+        "reason": "${workflow.input.reason}",
+        "itemId": "${workflow.input.itemId}",
+        "returnId": "${workflow.input.returnId}",
+        "amount": "${workflow.input.amount}"
+      }
+    }
+  ],
+  "outputParameters": {
+    "result": "${final_decision.output.result}"
+  },
+  "schemaVersion": 2,
+  "restartable": true,
+  "ownerEmail": "chaos@example.com"
+}

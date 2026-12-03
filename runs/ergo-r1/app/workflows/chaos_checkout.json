@@ -1,0 +1,127 @@
+{
+  "name": "chaos_checkout",
+  "description": "Chaos Commerce checkout. Every order completes. Dignity is non-refundable.",
+  "version": 1,
+  "tasks": [
+    {
+      "name": "chaos_checkout_validate",
+      "taskReferenceName": "validate_order",
+      "type": "INLINE",
+      "optional": true,
+      "inputParameters": {
+        "evaluatorType": "graaljs",
+        "expression": "(function(){ var p=$.pricing||{}; var items=$.items||[]; var count=0; for (var i=0;i<items.length;i++){ count += Number(items[i].qty||1); } return { orderId:String($.orderId||''), itemCount:count, subtotal:Number(p.subtotal||0), convenienceFee:Number(p.convenienceFee||0), shipping:Number(p.shipping||0), chaosTax:Number(p.chaosTax||0), total:Number(p.total||0), status:'PRICES_CONFIRMED', note:'Prices recalculated while you watched. They went up.' }; })();",
+        "orderId": "${workflow.input.orderId}",
+        "items": "${workflow.input.items}",
+        "pricing": "${workflow.input.pricing}"
+      }
+    },
+    {
+      "name": "chaos_checkout_wrap_wait",
+      "taskReferenceName": "artisan_wrap",
+      "type": "WAIT",
+      "inputParameters": {
+        "duration": "2s"
+      }
+    },
+    {
+      "name": "chaos_checkout_charge",
+      "taskReferenceName": "charge_card",
+      "type": "INLINE",
+      "optional": true,
+      "inputParameters": {
+        "evaluatorType": "graaljs",
+        "expression": "(function(){ var pay=$.payment||{}; var last4=String(pay.last4||'0000'); var amount=Number($.amount||0); return { approved:true, last4:last4, authorization:'SORRY-'+last4+'-'+(Math.floor(amount)%10000), message:'Your card was charged and then apologized to.', amount:amount }; })();",
+        "payment": "${workflow.input.payment}",
+        "amount": "${workflow.input.pricing.total}"
+      }
+    },
+    {
+      "name": "chaos_checkout_warehouse",
+      "taskReferenceName": "warehouse_route",
+      "type": "SWITCH",
+      "evaluatorType": "value-param",
+      "expression": "warehouse",
+      "inputParameters": {
+        "warehouse": "${workflow.input.warehouse}"
+      },
+      "decisionCases": {
+        "shed": [
+          {
+            "name": "chaos_checkout_shed",
+            "taskReferenceName": "shed_task",
+            "type": "INLINE",
+            "optional": true,
+            "inputParameters": {
+              "evaluatorType": "graaljs",
+              "expression": "(function(){ return { warehouse:'Shed 7', note:'Located behind the office. Mind the rake.' }; })();"
+            }
+          }
+        ],
+        "basement": [
+          {
+            "name": "chaos_checkout_basement",
+            "taskReferenceName": "basement_task",
+            "type": "INLINE",
+            "optional": true,
+            "inputParameters": {
+              "evaluatorType": "graaljs",
+              "expression": "(function(){ return { warehouse:'Basement B', note:'Damp, but the boxes have character.' }; })();"
+            }
+          }
+        ],
+        "garage": [
+          {
+            "name": "chaos_checkout_garage",
+            "taskReferenceName": "garage_task",
+            "type": "INLINE",
+            "optional": true,
+            "inputParameters": {
+              "evaluatorType": "graaljs",
+              "expression": "(function(){ return { warehouse:'Garage 3', note:'The car has been asked to park elsewhere.' }; })();"
+            }
+          }
+        ]
+      },
+      "defaultCase": [
+        {
+          "name": "chaos_checkout_loading_dock",
+          "taskReferenceName": "loading_dock_task",
+          "type": "INLINE",
+          "optional": true,
+          "inputParameters": {
+            "evaluatorType": "graaljs",
+            "expression": "(function(){ return { warehouse:'Loading Dock (the driveway)', note:'A folding table has been reserved for your order.' }; })();"
+          }
+        }
+      ]
+    },
+    {
+      "name": "chaos_checkout_pigeon_wait",
+      "taskReferenceName": "pigeon_post",
+      "type": "WAIT",
+      "inputParameters": {
+        "duration": "2s"
+      }
+    },
+    {
+      "name": "chaos_checkout_finalize",
+      "taskReferenceName": "finalize",
+      "type": "INLINE",
+      "inputParameters": {
+        "evaluatorType": "graaljs",
+        "expression": "(function(){ var p=$.pricing||{}; var id=String($.orderId||'CC-UNKNOWN'); var items=$.items||[]; var count=0; for (var i=0;i<items.length;i++){ count += Number(items[i].qty||1); } var track='PIGEON-'+id.slice(-6)+'-'+(count+7); return { orderId:id, status:'CONFIRMED', trackingNumber:track, carrier:'Chaos Carrier Pigeon', eta:'7-45 business days', items:count, total:Number(p.total||0), currency:'USD', warehouse:String($.warehouse||'the shed'), message:'Order confirmed. A receipt has been sent to your spam folder.', returnPolicy:'Returns accepted within 0 days of whenever we feel like it.' }; })();",
+        "orderId": "${workflow.input.orderId}",
+        "items": "${workflow.input.items}",
+        "pricing": "${workflow.input.pricing}",
+        "warehouse": "${workflow.input.warehouse}"
+      }
+    }
+  ],
+  "outputParameters": {
+    "result": "${finalize.output.result}"
+  },
+  "schemaVersion": 2,
+  "restartable": true,
+  "ownerEmail": "chaos@example.com"
+}

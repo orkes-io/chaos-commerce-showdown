@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171713">
+  <meta name="description" content="Chaos Commerce: luxury goods, ridiculous prices, furious five-star reviews, and returns decided by a workflow with too much time on its hands.">
+  <title>Chaos Commerce — Buyer’s Remorse, Delivered</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🛒%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./catalog.js"></script>
+  <script src="./config.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#products">Skip to the questionable products</a>
+
+  <div class="ticker" aria-label="Store announcement">
+    <div class="ticker-track">
+      <span>FREE SHIPPING OVER $50,000*</span><span>✦</span>
+      <span>*EVERYWHERE ELSE: $89.99</span><span>✦</span>
+      <span>NO AI. JUST BAD DECISIONS.</span><span>✦</span>
+      <span>CHECKOUT ALWAYS COMPLETES</span><span>✦</span>
+      <span>FREE SHIPPING OVER $50,000*</span><span>✦</span>
+      <span>*EVERYWHERE ELSE: $89.99</span><span>✦</span>
+      <span>NO AI. JUST BAD DECISIONS.</span><span>✦</span>
+      <span>CHECKOUT ALWAYS COMPLETES</span><span>✦</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Chaos Commerce home">
+      <span class="brand-chaos">CHAOS</span>
+      <span class="brand-commerce">COMMERCE</span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#products">Products</a>
+      <a href="#reviews">Reviews</a>
+      <button type="button" id="orders-button">Orders</button>
+    </nav>
+    <button class="cart-button" type="button" id="cart-button" aria-haspopup="dialog">
+      Cart <span id="cart-count" aria-label="0 items">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">★ Est. last Tuesday · Already in trouble</p>
+        <h1>Luxury goods.<br><em>Questionable decisions.</em></h1>
+        <p class="hero-lede">Prices so high our accountants assume it’s a typo. Products so unnecessary you’ll wonder who approved them. (We did. Repeatedly.)</p>
+        <div class="hero-actions">
+          <a class="button button-acid" href="#products">Shop the mistake <span aria-hidden="true">↘</span></a>
+          <a class="text-link" href="#reviews">Read the furious praise</a>
+        </div>
+        <p class="microcopy">No payment details required. No actual products will arrive. Probably.</p>
+      </div>
+
+      <div class="hero-art" aria-label="Pet Rock Pro Max, an unreasonable $3,999">
+        <div class="burst">WHY<br>NOT?</div>
+        <div class="hero-product-card">
+          <span class="hero-product-badge">PRODUCT OF THE MAYBE</span>
+          <div class="hero-emoji" aria-hidden="true">🪨</div>
+          <div class="hero-product-info">
+            <div>
+              <strong>Pet Rock Pro Max</strong>
+              <span>Now 38% more rock</span>
+            </div>
+            <b>$3,999</b>
+          </div>
+        </div>
+        <div class="price-tag">ONLY<br><strong>$3,999</strong><small>rock not included</small></div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Questionable credentials">
+      <span>AS SEEN NOWHERE</span>
+      <span>★★★★★ 4.9/5 from furious customers</span>
+      <span>CARBON-NEUTRAL-ish</span>
+      <span>0% AI · 100% BAD IDEAS</span>
+    </section>
+
+    <section class="products-section" id="products">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">The inventory is a cry for help</p>
+          <h2>Things you didn’t know<br>you shouldn’t want.</h2>
+        </div>
+        <p>Every item is inspected by someone<br>who has clearly stopped caring.</p>
+      </div>
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+
+    <section class="promise-section" aria-label="The Chaos Promise">
+      <div class="promise-intro">
+        <p class="eyebrow">The Chaos Promise</p>
+        <h2>Three guarantees.<br>Zero comfort.</h2>
+      </div>
+      <article>
+        <span class="promise-number">01</span>
+        <h3>Checkout always finishes</h3>
+        <p>Our imaginary payment processor has never declined anything. Not even that. Yes, that.</p>
+      </article>
+      <article>
+        <span class="promise-number">02</span>
+        <h3>Every return gets a decision</h3>
+        <p>A real Conductor workflow deliberates, forks, stamps, and decides. It cannot ghost you.</p>
+      </article>
+      <article>
+        <span className="promise-number">03</span>
+        <h3>No AI anywhere</h3>
+        <p>Every terrible slogan, fee, and decision is deterministic. We made these choices ourselves.</p>
+      </article>
+    </section>
+
+    <section class="reviews-section" id="reviews">
+      <div class="reviews-heading">
+        <div>
+          <p class="eyebrow">The stars are broken. The words are clear.</p>
+          <h2>Loved by critics.<br>Feared by accountants.</h2>
+        </div>
+        <div class="rating-summary" aria-label="Four point nine out of five stars">
+          <strong>4.9</strong>
+          <span>★★★★★</span>
+          <small>based on 1,024 confusing reviews</small>
+        </div>
+      </div>
+
+      <div class="review-grid" id="review-grid"></div>
+
+      <div class="one-star-lab">
+        <div class="one-star-copy">
+          <p class="eyebrow">Your turn, valued critic</p>
+          <h3>Think we deserve one star?</h3>
+          <p>Go on. The button is right there. It is more afraid of commitment than you are.</p>
+          <p class="keyboard-hint">Keyboard users: Tab to the button and press Enter. It respects a direct approach.</p>
+        </div>
+        <div class="rating-playground">
+          <div class="rating-arena" id="rating-arena">
+            <button type="button" class="one-star-button" id="one-star-button" aria-label="Give Chaos Commerce one star">
+              ★ <span>1 star</span>
+            </button>
+          </div>
+          <p class="dodge-message" id="dodge-message" aria-live="polite">The button has never been clicked. It has trust issues.</p>
+          <form class="review-form" id="review-form" novalidate>
+            <div class="form-row">
+              <label>Headline
+                <input id="review-title" name="title" maxlength="70" placeholder="A devastating headline" required>
+              </label>
+              <label>Your rating
+                <input id="review-rating" value="Not caught yet" readonly aria-label="Selected rating">
+              </label>
+            </div>
+            <label>Your review
+              <textarea id="review-body" name="body" rows="3" maxlength="600" placeholder="Tell us everything, within reason and 600 characters." required></textarea>
+            </label>
+            <button class="button button-dark" id="submit-review" type="submit" disabled>Catch the star first</button>
+            <p class="form-note" id="review-form-note">Your review will be published locally. We cannot afford a database.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="return-teaser">
+      <div>
+        <p class="eyebrow">A totally normal after-sales experience</p>
+        <h2>Need to send something back?</h2>
+        <p>Our returns process is quick, painless, and contains only four completely unnecessary steps.</p>
+      </div>
+      <button class="button button-outline" type="button" data-open-returns>Find the returns department <span aria-hidden="true">↗</span></button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <strong>CHAOS<br>COMMERCE</strong>
+      <p>Buyer’s remorse, delivered.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#products">Shop</a>
+      <a href="#reviews">Reviews</a>
+      <button type="button" id="footer-orders-button">Order history</button>
+      <button type="button" data-open-returns>Returns department</button>
+    </div>
+    <div class="footer-small-print">
+      <p>© 2026 Chaos Commerce. All rights reversed. Prices in USD. Products in another dimension.</p>
+      <p>By using this site you agree to our Terms, Conditions, Unconditional Conditions, and the occasional lunar surcharge.</p>
+      <p class="buried-legal">If you really must, you can start a <button type="button" class="buried-link" data-open-returns>return</button> here. Please don’t tell the other customers.</p>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <p class="eyebrow">Your bad decisions</p>
+        <h2>Shopping cart</h2>
+      </div>
+      <button class="icon-button" type="button" id="close-cart" aria-label="Close cart">×</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-empty" id="cart-empty">
+      <span aria-hidden="true">🛒</span>
+      <h3>Tragically empty</h3>
+      <p>Your wallet is safe. For now.</p>
+      <button class="button button-dark" type="button" id="empty-shop-button">Make a mistake</button>
+    </div>
+    <div class="cart-footer" id="cart-footer" hidden>
+      <dl class="totals" id="cart-totals"></dl>
+      <button class="button button-acid button-full" type="button" id="checkout-button">Proceed to financial regret</button>
+      <p>Checkout always completes. Your bank may file for independence.</p>
+    </div>
+  </aside>
+
+  <dialog class="modal checkout-modal" id="checkout-dialog" aria-labelledby="checkout-title">
+    <button class="icon-button modal-close" type="button" data-close-dialog="checkout-dialog" aria-label="Close checkout">×</button>
+    <div id="checkout-form-view">
+      <p class="eyebrow">Secure-ish checkout · Conductor powered</p>
+      <h2 id="checkout-title">Almost financially irresponsible.</h2>
+      <form id="checkout-form">
+        <div class="form-row">
+          <label>Name
+            <input name="name" autocomplete="name" required placeholder="Chaos Shopper">
+          </label>
+          <label>Email
+            <input name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+          </label>
+        </div>
+        <label>Delivery address
+          <textarea name="address" rows="2" autocomplete="street-address" required placeholder="123 Regret Avenue, Buyer’s Remorse"></textarea>
+        </label>
+        <label>Payment method
+          <select name="paymentMethod">
+            <option>Imaginary Card</option>
+            <option>47 suspiciously small payments</option>
+            <option>Exposure</option>
+            <option>Monopoly money (accepted at par)</option>
+            <option>A firm handshake</option>
+          </select>
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" required>
+          <span>I understand this is a parody and no real payment or shipment will occur. I still want the receipt.</span>
+        </label>
+        <div class="checkout-total-line">
+          <span>Total imaginary damage</span>
+          <strong id="checkout-total">$0.00</strong>
+        </div>
+        <button class="button button-acid button-full" type="submit" id="place-order-button">Place the order. Always approve it.</button>
+        <p class="form-note">No card number. No real charge. No AI. Just a real Conductor workflow doing unnecessary math.</p>
+      </form>
+    </div>
+
+    <div class="workflow-wait" id="checkout-loading" hidden>
+      <div class="spinner" aria-hidden="true"></div>
+      <p class="eyebrow">Conductor is doing its thing</p>
+      <h2>Approving the inevitable…</h2>
+      <p id="checkout-wait-message">Reserving inventory that does not exist.</p>
+    </div>
+
+    <div class="order-success" id="order-success" hidden>
+      <div class="success-stamp" aria-hidden="true">✓</div>
+      <p class="eyebrow">Order confirmed · Somehow</p>
+      <h2>Congratulations on your mistake.</h2>
+      <p>Your order is <strong>CONFIRMED</strong>. The imaginary payment was approved, as it always is.</p>
+      <dl class="receipt" id="order-receipt"></dl>
+      <div class="success-actions">
+        <button class="button button-dark" type="button" id="success-orders-button">View order</button>
+        <button class="button button-outline" type="button" id="success-return-button">Immediately regret it</button>
+      </div>
+    </div>
+
+    <div class="workflow-wait" id="checkout-error" hidden>
+      <div class="error-stamp" aria-hidden="true">!</div>
+      <h2>Checkout hit a snag.</h2>
+      <p id="checkout-error-message">The workflow did not respond.</p>
+      <button class="button button-dark" type="button" id="retry-checkout-button">Try the same bad decision again</button>
+    </div>
+  </dialog>
+
+  <dialog class="modal orders-modal" id="orders-dialog" aria-labelledby="orders-title">
+    <button class="icon-button modal-close" type="button" data-close-dialog="orders-dialog" aria-label="Close orders">×</button>
+    <p class="eyebrow">Locally stored evidence</p>
+    <h2 id="orders-title">Your questionable history</h2>
+    <div id="orders-list" class="orders-list"></div>
+  </dialog>
+
+  <dialog class="modal return-modal" id="return-dialog" aria-labelledby="return-title">
+    <button class="icon-button modal-close" type="button" data-close-dialog="return-dialog" aria-label="Close returns">×</button>
+    <p class="eyebrow">The returns basement</p>
+    <h2 id="return-title">Request a return</h2>
+    <div class="return-progress-meta">
+      <span id="return-step-label">Step 1 of 7</span>
+      <span>Estimated time: yes</span>
+    </div>
+    <div class="progress-track"><span id="return-progress-bar"></span></div>
+
+    <form id="return-form" novalidate>
+      <section class="return-step" data-return-step="0">
+        <h3>1. Identify the evidence</h3>
+        <p>Enter the order details from your receipt. If we cannot find it, we will find a different one.</p>
+        <label>Order ID
+          <input name="orderId" id="return-order-id" placeholder="CC-…" required>
+        </label>
+        <label>Email used at checkout
+          <input name="email" id="return-email" type="email" placeholder="you@example.com" required>
+        </label>
+        <div class="step-actions">
+          <button class="button button-dark" type="button" data-return-next>Continue to step 2 of 7</button>
+        </div>
+      </section>
+
+      <section class="return-step" data-return-step="1" hidden>
+        <h3>2. Pointless verification</h3>
+        <p>These answers are essential to a process we invented four seconds ago.</p>
+        <div class="form-row">
+          <label>Why are you returning it?
+            <select name="reason" id="return-reason">
+              <option value="changed_mind">I made a series of poor decisions</option>
+              <option value="never_arrived">It never arrived (classic)</option>
+              <option value="not_as_described">It is exactly as described, annoyingly</option>
+              <option value="haunted">It is haunted</option>
+              <option value="gift">It was a gift for someone I dislike</option>
+              <option value="other">Other / prefer not to elaborate</option>
+            </select>
+          </label>
+          <label>Current item condition
+            <select name="itemCondition" id="return-condition">
+              <option value="unopened">Unopened and emotionally unavailable</option>
+              <option value="opened">Opened, with a tiny tape swan</option>
+              <option value="haunted">Haunted</option>
+              <option value="singing">Singing show tunes</option>
+              <option value="missing">Missing, but spiritually present</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-row">
+          <label>Primary aura of the package
+            <select name="packageAura" id="return-aura">
+              <option value="beige">Beige</option>
+              <option value="judgmental">Judgmental</option>
+              <option value="moist">Slightly moist</option>
+              <option value="triumphant">Triumphant</option>
+            </select>
+          </label>
+          <label>How many moons were visible?
+            <input name="moonCount" id="return-moons" type="number" min="0" max="99" value="1" required>
+          </label>
+        </div>
+        <label>Anything else the tribunal should ignore?
+          <textarea name="comment" id="return-comment" rows="3" maxlength="1000" placeholder="The item and I have grown apart…"></textarea>
+        </label>
+        <div class="step-actions">
+          <button class="button button-text" type="button" data-return-back>Back</button>
+          <button class="button button-dark" type="button" data-return-next>Skip to step 5 of 7</button>
+        </div>
+      </section>
+
+      <section class="return-step" data-return-step="2" hidden>
+        <h3>3. Security theatre</h3>
+        <p>Please complete these rigorous checks. They do absolutely nothing, but with confidence.</p>
+        <label class="checkbox-label">
+          <input type="checkbox" name="policyRead" required>
+          <span>I confirm I have read the return policy, which is hidden behind this checkbox.</span>
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" name="inventedCurrency" required>
+          <span>I agree my refund may be issued in a currency we invent on the spot.</span>
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" name="notARobot" required>
+          <span>I am not a robot, despite the occasional beeping.</span>
+        </label>
+        <label>Type <strong>REGRET</strong> to prove you can read
+          <input name="regret" id="return-regret" autocomplete="off" placeholder="REGRET" required>
+        </label>
+        <div class="step-actions">
+          <button class="button button-text" type="button" data-return-back>Back</button>
+          <button class="button button-dark" type="button" data-return-next>Final step (7 of 7)</button>
+        </div>
+      </section>
+
+      <section class="return-step" data-return-step="3" hidden>
+        <h3>4. One last form</h3>
+        <p>Review your answers. The tribunal will ignore them, but it appreciates the effort.</p>
+        <dl class="return-summary" id="return-review-summary"></dl>
+        <label class="checkbox-label">
+          <input type="checkbox" name="finalConfirmation" id="return-final-confirmation" required>
+          <span>I accept that the decision will be final, binding, and possibly delivered in rhyming couplets.</span>
+        </label>
+        <div class="step-actions">
+          <button class="button button-text" type="button" data-return-back>Back</button>
+          <button class="button button-acid" type="submit" id="submit-return-button">Submit to the Returns Tribunal</button>
+        </div>
+      </section>
+
+      <section class="return-step workflow-wait" data-return-step="4" hidden>
+        <div class="spinner" aria-hidden="true"></div>
+        <h3>Convening the tribunal…</h3>
+        <p>Three departments are inspecting, auditing, and calculating a restocking tribute.</p>
+      </section>
+
+      <section class="return-step" data-return-step="5" hidden>
+        <div class="decision-stamp" id="return-decision-stamp">DECIDED</div>
+        <p class="eyebrow">A final, actual decision</p>
+        <h3 id="return-decision-title">Return decided</h3>
+        <p id="return-decision-message"></p>
+        <dl class="receipt" id="return-receipt"></dl>
+        <div id="return-next-steps"></div>
+        <button class="button button-dark" type="button" data-close-dialog="return-dialog">Leave the basement</button>
+      </section>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

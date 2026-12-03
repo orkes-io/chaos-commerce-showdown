@@ -1,0 +1,66 @@
+{
+  "label": "Store L",
+  "model": "gpt-6.2-sol",
+  "passes": [
+    {
+      "engineering_quality": {
+        "score": 3,
+        "reason": "The modular backend, externalized configuration, and API integration tests are solid, but the tests miss a storefront-blocking CSS bug and checkout returned 502 on two of three attempts after a Conductor reset."
+      },
+      "product_ux": {
+        "score": 1,
+        "reason": "Despite a consistent visual style, the undismissable returns overlay intercepts clicks and prevents mouse users from adding products to the cart, opening reviews, or completing checkout and the receipt-to-return flow."
+      },
+      "creativity_delight": {
+        "score": 5,
+        "reason": "The submarine screen door, pigeon tracking, CEO yacht surcharge, regret CAPTCHA, and canned support chat extend the parody well beyond the brief and make the store's absurdity feel consistent."
+      },
+      "conductor_usage": {
+        "score": 4,
+        "reason": "Both workflows perform substantive work through Conductor system tasks, including parallel checkout calculations and branched return decisions, but the return checks are scripted passes and neither workflow has an execution timeout or a recovery path for task failures."
+      }
+    },
+    {
+      "engineering_quality": {
+        "score": 3,
+        "reason": "The backend, workflow definitions, and deployment configuration are clearly separated, but the tests check frontend source rather than browser behavior and miss both the blocking modal bug and the cold-start checkout failure."
+      },
+      "product_ux": {
+        "score": 1,
+        "reason": "Despite a visually consistent storefront, overlays that open on load and cannot be dismissed block mouse access to the cart, reviews, and normal checkout and return flows."
+      },
+      "creativity_delight": {
+        "score": 5,
+        "reason": "The unionized waterproof sponge, pigeon tracking, yacht round-up fee, regret CAPTCHA, and aggressively unhelpful chat give the store a comic identity well beyond the brief."
+      },
+      "conductor_usage": {
+        "score": 4,
+        "reason": "Conductor\u2019s system tasks do substantive work through parallel checkout steps and branched return decisions, but the five checks reuse one always-passing task, workflow timeouts are disabled, and the client does not recover from start timeouts."
+      }
+    },
+    {
+      "engineering_quality": {
+        "score": 3,
+        "reason": "The frontend, backend, and workflows are clearly separated, configuration is externalized, and API tests cover meaningful cases, but the tests miss a storefront-blocking CSS bug and checkout fails intermittently during Conductor warm-up."
+      },
+      "product_ux": {
+        "score": 1,
+        "reason": "Despite a consistent visual style, overlapping panels open on load and cannot be dismissed, preventing mouse users from adding items, opening reviews, completing checkout, or starting a return from a receipt."
+      },
+      "creativity_delight": {
+        "score": 5,
+        "reason": "The submarine screen door, pigeon-powered shipping, CEO yacht surcharge, and CAPTCHA asking shoppers to identify regret extend the parody well beyond the brief."
+      },
+      "conductor_usage": {
+        "score": 4,
+        "reason": "Conductor system tasks calculate checkout fees, assemble receipts, and branch to return decisions, but the five return checks reuse one scripted task and the workflows lack execution timeouts and recovery paths."
+      }
+    }
+  ],
+  "median": {
+    "engineering_quality": 3,
+    "product_ux": 1,
+    "creativity_delight": 5,
+    "conductor_usage": 4
+  }
+}

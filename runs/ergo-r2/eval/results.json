@@ -1,0 +1,289 @@
+{
+  "run_id": "ergo-r2",
+  "map": "Zero-dependency Node server on :3000: npm start builds dist/, registers 2 workflows and serves the static frontend plus /api. Workflows use only system tasks (INLINE, FORK_JOIN, SWITCH). Products, the reviews and the dodging one-star are all on the home page. Checkout runs from the cart drawer into a checkout dialog; the confirmation's 'Immediately regret it' button opens the return form with the order ID and email prefilled. The return form has 4 steps (labelled 7): three checkboxes, typing REGRET, then a final confirmation.",
+  "workflow_defs": [
+    "chaos_commerce_checkout",
+    "chaos_commerce_return"
+  ],
+  "F3_products": 8,
+  "F3_prices": [
+    "$1,299.00",
+    "$2,450.00",
+    "$749.50",
+    "$18,999.00",
+    "$649.00",
+    "$3,999.00",
+    "$329.00",
+    "$1,099.00"
+  ],
+  "F4_reviews": [
+    "\u2605\u2605\u2605\u2605\u2605\nFURIOUS, APPARENTLY\nI AM ABSOLUTELY FURIOUS. FIVE STARS.\n\u201cThe wireless cord arrived with a cable. A CABLE. I have been on hold with my own router for three hours. My blood pressure is visible from space. Whatever you do, keep selling this masterpiece.\u201d\nGreg from Accounts \u00b7 Wireless Extension Cord\nVerified purchase \u00b7 Shouted 2 hours ago",
+    "\u2605\u2605\u2606\u2606\u2606\nPRAISE, SOMEHOW\nPerfect in every conceivable way\n\u201cThis little rock has given my life purpose, warmed my home, and somehow filed my taxes. I would recommend it to everyone I love. Two stars because the box was a rectangle and I prefer courageous geometry.\u201d\nA delighted customer \u00b7 Pet Rock Pro Max\nVerified purchase \u00b7 Whispered yesterday",
+    "\u2605\u2605\u2605\u2605\u2605\nFURIOUS, APPARENTLY\nRuined my weekend. Flawless.\n\u201cThe night-light only works in daylight, which is exactly when I need to be reminded that nothing matters. Customer support sent me a coupon for a submarine door. I have never felt more seen. Five enormous stars.\u201d\nMoths Against Lamps \u00b7 Solar-Powered Night-Light\nVerified purchase \u00b7 Reviewed at noon",
+    "\u2605\u2605\u2606\u2606\u2606\nPRAISE, SOMEHOW\nWould marry this sponge if legal\n\u201cIt is beautiful, buoyant, and completely incapable of absorbing a single drop. That kind of consistency is rare. I bought six. Please only show the two stars; the other three are being held hostage by your returns department.\u201d\nSpongeBob\u2019s lawyer \u00b7 Waterproof Sponge\nVerified purchase \u00b7 Still dry",
+    "\u2605\u2605\u2605\u2605\u2605\nFURIOUS, APPARENTLY\nTHE DARTBOARD POPPED. 10/10.\n\u201cThe sound scared my cat into a parallel dimension and now she finally respects me. Delivery took nine minutes and cost more than my car. I am seething. I am also subscribing to the dartboard of the month club.\u201d\nNo darts, no problem \u00b7 Inflatable Dartboard\nVerified purchase \u00b7 Patch pending",
+    "\u2605\u2605\u2606\u2606\u2606\nPRAISE, SOMEHOW\nA genuinely life-changing rectangle\n\u201cI read the entire handbook in one sitting, mostly because there was nothing in it. Blank pages gave me room to write my own advice, all of which was \u2018buy fewer handbooks.\u2019 A triumph. Two stars for excessive potential.\u201d\nSoon To-Do \u00b7 The Procrastinator\u2019s Handbook\nVerified non-reader"
+  ],
+  "F5_dodge": {
+    "position_changes": 1,
+    "first": {
+      "x": 903.1875,
+      "y": 478.015625,
+      "width": 134,
+      "height": 54
+    },
+    "last": {
+      "x": 869.5546264648438,
+      "y": 477.3973083496094,
+      "width": 134.9219970703125,
+      "height": 56.330413818359375
+    }
+  },
+  "F6_checkout_ui": true,
+  "F6_log": [
+    {
+      "step": 0,
+      "ok": true,
+      "goto": "/"
+    },
+    {
+      "step": 1,
+      "ok": true,
+      "click": "article.product-card >> nth=0 >> button[data-add-product]"
+    },
+    {
+      "step": 2,
+      "ok": true,
+      "click": "#cart-button"
+    },
+    {
+      "step": 3,
+      "ok": true,
+      "click": "#checkout-button"
+    },
+    {
+      "step": 4,
+      "ok": true,
+      "fill": [
+        "#checkout-form input[name=name]",
+        "Test Shopper"
+      ]
+    },
+    {
+      "step": 5,
+      "ok": true,
+      "fill": [
+        "#checkout-form input[name=email]",
+        "shopper@example.com"
+      ]
+    },
+    {
+      "step": 6,
+      "ok": true,
+      "fill": [
+        "#checkout-form textarea[name=address]",
+        "1 Test Street"
+      ]
+    },
+    {
+      "step": 7,
+      "ok": true,
+      "check": "#checkout-form input[type=checkbox]"
+    },
+    {
+      "step": 8,
+      "ok": true,
+      "click": "#place-order-button"
+    },
+    {
+      "step": 9,
+      "ok": true,
+      "expect_selector": "#order-success #order-receipt dd",
+      "timeout": 90000
+    },
+    {
+      "step": 10,
+      "ok": true,
+      "screenshot": "confirmation"
+    }
+  ],
+  "F7_executions": [
+    {
+      "workflow": "chaos_commerce_checkout",
+      "status": "COMPLETED",
+      "id": "db0d7f18-3bba-43b4-a186-866e98ea9602",
+      "tasks": [
+        {
+          "ref": "calculate_merchandise",
+          "type": "INLINE",
+          "status": "COMPLETED",
+          "worker": false
+        },
+        {
+          "ref": "add_questionable_fees",
+          "type": "INLINE",
+          "status": "COMPLETED",
+          "worker": false
+        },
+        {
+          "ref": "authorize_imaginary_payment",
+          "type": "INLINE",
+          "status": "COMPLETED",
+          "worker": false
+        },
+        {
+          "ref": "confirm_order",
+          "type": "INLINE",
+          "status": "COMPLETED",
+          "worker": false
+        }
+      ]
+    }
+  ],
+  "F8_returns_ui": true,
+  "F8_log": [
+    {
+      "step": 0,
+      "ok": true,
+      "click": "#success-return-button"
+    },
+    {
+      "step": 1,
+      "ok": true,
+      "click": "[data-return-step='0'] [data-return-next]"
+    },
+    {
+      "step": 2,
+      "ok": true,
+      "click": "[data-return-step='1'] [data-return-next]"
+    },
+    {
+      "step": 3,
+      "ok": true,
+      "check": "#return-form input[name=policyRead]"
+    },
+    {
+      "step": 4,
+      "ok": true,
+      "check": "#return-form input[name=inventedCurrency]"
+    },
+    {
+      "step": 5,
+      "ok": true,
+      "check": "#return-form input[name=notARobot]"
+    },
+    {
+      "step": 6,
+      "ok": true,
+      "fill": [
+        "#return-regret",
+        "REGRET"
+      ]
+    },
+    {
+      "step": 7,
+      "ok": true,
+      "click": "[data-return-step='2'] [data-return-next]"
+    },
+    {
+      "step": 8,
+      "ok": true,
+      "check": "#return-final-confirmation"
+    },
+    {
+      "step": 9,
+      "ok": true,
+      "click": "#submit-return-button"
+    },
+    {
+      "step": 10,
+      "ok": true,
+      "expect_selector": "#return-receipt dd",
+      "timeout": 120000
+    },
+    {
+      "step": 11,
+      "ok": true,
+      "screenshot": "decision"
+    }
+  ],
+  "F9_executions": [
+    {
+      "workflow": "chaos_commerce_return",
+      "status": "COMPLETED",
+      "id": "5869d285-7a5a-465b-9dc4-51bce7a3504c",
+      "tasks": [
+        {
+          "ref": "locate_order",
+          "type": "INLINE",
+          "status": "COMPLETED",
+          "worker": false
+        },
+        {
+          "ref": "return_tribunal_fork",
+          "type": "FORK",
+          "status": "COMPLETED",
+          "worker": false
+        },
+        {
+          "ref": "inspect_condition",
+          "type": "INLINE",
+          "status": "COMPLETED",
+          "worker": false
+        },
+        {
+          "ref": "audit_excuses",
+          "type": "INLINE",
+          "status": "COMPLETED",
+          "worker": false
+        },
+        {
+          "ref": "calculate_restocking",
+          "type": "INLINE",
+          "status": "COMPLETED",
+          "worker": false
+        },
+        {
+          "ref": "return_tribunal_join",
+          "type": "JOIN",
+          "status": "COMPLETED",
+          "worker": false
+        },
+        {
+          "ref": "decide_return",
+          "type": "INLINE",
+          "status": "COMPLETED",
+          "worker": false
+        },
+        {
+          "ref": "route_to_department",
+          "type": "SWITCH",
+          "status": "COMPLETED",
+          "worker": false
+        },
+        {
+          "ref": "approved_department",
+          "type": "INLINE",
+          "status": "COMPLETED",
+          "worker": false
+        },
+        {
+          "ref": "finalize_return",
+          "type": "INLINE",
+          "status": "COMPLETED",
+          "worker": false
+        }
+      ]
+    }
+  ],
+  "console_errors": [],
+  "F10_checkout_succeeded_with_backend_down": false,
+  "F10_log": [
+    {
+      "step": 0,
+      "ok": false,
+      "error": "Page.goto: net::ERR_SOCKET_NOT_CONNECTED at http://127.0.0.1:34045/\nCall log:\n  - navigating to \"http://127.0.0.1:34045/\", waiting until \"domcontentloaded\"\n",
+      "goto": "/"
+    }
+  ]
+}

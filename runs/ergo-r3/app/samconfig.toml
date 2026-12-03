@@ -1,0 +1,14 @@
+version = 0.1
+
+[default.global.parameters]
+stack_name = "chaos-commerce"
+
+[default.build.parameters]
+cached = true
+parallel = true
+
+[default.deploy.parameters]
+capabilities = "CAPABILITY_IAM"
+confirm_changeset = false
+resolve_s3 = true
+parameter_overrides = "ConductorUrl=\"http://localhost:8080/api\" CheckoutWorkflow=\"chaos_checkout\" ReturnsWorkflow=\"chaos_returns\""

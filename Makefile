@@ -10,7 +10,7 @@
 #   make run       start chaos_runs for every non-pilot sandbox
 #   make status    show running workflows
 #   make tunnel    Conductor UI on http://localhost:8080 (via SSH)
-#   make pull      copy scrubbed runs/ from core into this repo
+#   make pull      copy new scrubbed runs from core into runs/ (RUNS=... to refresh named runs)
 #   make site      build the storefronts for another base path (SITE_BASE), into .state/site
 #   make scan      full secret scan (working tree + history)
 #   make push      scan, then push
@@ -118,9 +118,16 @@ tunnel:
 	@echo "Conductor UI: http://localhost:8080  (Ctrl-C to close)"
 	$(SSH) -N -L 8080:localhost:8080 chaos-core
 
+# Pulls only runs that aren't in runs/ yet, unless RUNS names them. Runs already in the
+# repo may have been scrubbed further here, and copying core's older copy over them
+# would undo that. To refresh a run (e.g. after scoring), name it: make pull RUNS="ergo-r1".
+RUNS ?=
 pull:
-	$(RSYNC) chaos-core:/srv/chaos/repo/runs/ ./runs/
-	python3 scripts/secret_scan.py --paths runs --aws
+	@runs="$(RUNS)"; \
+	if [ -z "$$runs" ]; then runs=$$($(SSH) chaos-core 'ls /srv/chaos/repo/runs' | while read r; do [ -e "runs/$$r" ] || echo "$$r"; done); fi; \
+	if [ -z "$$runs" ]; then echo "no new runs on core (to refresh one: make pull RUNS=<run>)"; exit 0; fi; \
+	for r in $$runs; do echo "pulling $$r"; $(RSYNC) chaos-core:/srv/chaos/repo/runs/$$r/ ./runs/$$r/ || exit 1; done; \
+	python3 scripts/secret_scan.py --aws --paths $$(for r in $$runs; do printf 'runs/%s ' "$$r"; done)
 
 # orkes.io serves a copy of the site under /demos/chaos-commerce (prebuilt files in the
 # marketing site). `make site SITE_BASE=/demos/chaos-commerce SITE_STORES=ergo` builds
@@ -170,7 +177,8 @@ score:
 	$(SSH) chaos-core 'python3 -c "import json; b=json.load(open(\"$(BLIND_MAP)\")); print(json.dumps({\"judge_model\": \"$(JUDGE_MODEL)\", \"runs\": [{\"run_id\": v, \"sandbox\": v, \"label\": \"Store \"+k, \"judge_model\": \"$(JUDGE_MODEL)\"} for k, v in sorted(b.items())]}))" | curl -s -X POST -H "Content-Type: application/json" -d @- http://localhost:8080/api/workflow/chaos_score; echo'
 
 rate:
-	$(SSH) chaos-core 'pkill -f "[r]ating_server.py"; cd /srv/chaos/repo && nohup /srv/chaos/venv/bin/python eval/rating_server.py $(BLIND_MAP) > /srv/chaos/rating.log 2>&1 &'
+	$(SSH) chaos-core 'pkill -f "[r]ating_server.py"; true'
+	$(SSH) chaos-core 'cd /srv/chaos/repo || exit 1; nohup /srv/chaos/venv/bin/python eval/rating_server.py $(BLIND_MAP) > /srv/chaos/rating.log 2>&1 < /dev/null &'
 	@echo "Blind rating page: http://localhost:8765  (Ctrl-C to close)"
 	$(SSH) -N -L 8765:localhost:8765 chaos-core
 

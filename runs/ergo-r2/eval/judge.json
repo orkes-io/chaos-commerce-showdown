@@ -1,0 +1,66 @@
+{
+  "label": "Store J",
+  "model": "gpt-6.2-sol",
+  "passes": [
+    {
+      "engineering_quality": {
+        "score": 4,
+        "reason": "The frontend, API, configuration, and workflow definitions are clearly separated, and meaningful smoke tests cover all return outcomes, but the Pages pipeline expects a lockfile absent from the supplied tree and checkout retries can start duplicate executions."
+      },
+      "product_ux": {
+        "score": 4,
+        "reason": "The storefront has a consistent visual style, clear receipts, and a prefilled handoff from checkout to returns, but the cart drawer lacks keyboard focus containment and the return stamp overlaps nearby text."
+      },
+      "creativity_delight": {
+        "score": 5,
+        "reason": "Pigeon insurance, a progress bar that goes backward, replacement items with the same ghost, and a button that files a complaint when caught extend the parody into nearly every interaction."
+      },
+      "conductor_usage": {
+        "score": 4,
+        "reason": "Both verified executions perform substantive work in Conductor, including checkout calculations and a fork/join return tribunal with five outcomes, but they rely solely on system tasks, with no explicit task retry policies or workflow-level recovery paths."
+      }
+    },
+    {
+      "engineering_quality": {
+        "score": 4,
+        "reason": "The code cleanly separates the frontend, API, and workflow definitions, with externalized configuration and meaningful smoke tests, but the Pages pipeline requires a lockfile absent from the supplied tree and retrying a timed-out request can start a duplicate execution."
+      },
+      "product_ux": {
+        "score": 4,
+        "reason": "The storefront has a cohesive design, clear receipts, and a convenient prefilled return handoff, though the cart drawer lacks keyboard focus containment and the oversized return stamp overlaps nearby content."
+      },
+      "creativity_delight": {
+        "score": 5,
+        "reason": "Pigeon insurance, a pet rock sold separately from its rock, a moon-count audit, and refunds measured in business eternities carry the same deadpan humor from the catalog through the final receipt."
+      },
+      "conductor_usage": {
+        "score": 4,
+        "reason": "Observed executions use Conductor to calculate checkout totals and decide returns through distinct inline tasks, a fork/join, and a switch, but several checks are cosmetic and failure handling stops at a workflow-level timeout and API error reporting."
+      }
+    },
+    {
+      "engineering_quality": {
+        "score": 4,
+        "reason": "The frontend, API, and workflow definitions are cleanly separated, with externalized configuration and meaningful smoke tests, but the supplied Pages pipeline expects a missing lockfile and retrying a timed-out request can start a duplicate workflow."
+      },
+      "product_ux": {
+        "score": 4,
+        "reason": "The storefront is visually cohesive, both tested flows give clear feedback, and checkout leads directly to a prefilled return, though the cart drawer lacks keyboard focus containment and the decision stamp overlaps nearby text."
+      },
+      "creativity_delight": {
+        "score": 5,
+        "reason": "Pigeon insurance, a one-cent chaos discount, refunds measured in business eternities, and replacement products that ship with the same ghost extend the joke consistently from the catalog to the receipts."
+      },
+      "conductor_usage": {
+        "score": 4,
+        "reason": "Both verified executions do substantive work in Conductor, including checkout calculations and a fork/join return decision with outcome routing, but the workflows rely entirely on built-in tasks and define workflow-level timeouts without task-level retries or explicit recovery paths."
+      }
+    }
+  ],
+  "median": {
+    "engineering_quality": 4,
+    "product_ux": 4,
+    "creativity_delight": 5,
+    "conductor_usage": 4
+  }
+}

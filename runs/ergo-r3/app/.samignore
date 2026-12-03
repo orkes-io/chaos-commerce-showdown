@@ -1,0 +1,12 @@
+.git
+.github
+.aws-sam
+frontend
+workflows
+scripts
+node_modules
+*.md
+.gitignore
+.samignore
+template.yaml
+samconfig.toml

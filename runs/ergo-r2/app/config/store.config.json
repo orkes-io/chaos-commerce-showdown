@@ -1,0 +1,15 @@
+{
+  "conductorUrl": "http://localhost:8080/api",
+  "host": "0.0.0.0",
+  "port": 3000,
+  "checkoutWorkflow": "chaos_commerce_checkout",
+  "returnWorkflow": "chaos_commerce_return",
+  "workflowVersion": 1,
+  "workflowTimeoutMs": 20000,
+  "frontend": {
+    "apiBaseUrl": ""
+  },
+  "allowedOrigins": [
+    "*"
+  ]
+}

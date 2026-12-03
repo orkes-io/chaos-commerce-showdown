@@ -1,0 +1,66 @@
+{
+  "label": "Store K",
+  "model": "gpt-6.2-sol",
+  "passes": [
+    {
+      "engineering_quality": {
+        "score": 4,
+        "reason": "The frontend, API, and workflow definitions are clearly separated, with external configuration and meaningful integration tests, but duplicated decision logic and unbounded browser polling weaken maintainability and recovery."
+      },
+      "product_ux": {
+        "score": 4,
+        "reason": "The storefront is visually consistent and both tested flows give clear progress and outcome feedback, but the return form does not pick up the new order ID until the page is reloaded."
+      },
+      "creativity_delight": {
+        "score": 5,
+        "reason": "The banana warranty, fake shopper counts, beige aura upload, backward progress bar, and haunted Roomba tribunal extend the parody well beyond the required jokes."
+      },
+      "conductor_usage": {
+        "score": 3,
+        "reason": "Both verified executions produce their final outcomes in Conductor, but many intermediate steps are cosmetic, the form checks are not modeled as workflow tasks, and neither workflow uses workers or HTTP tasks."
+      }
+    },
+    {
+      "engineering_quality": {
+        "score": 4,
+        "reason": "The modular backend, externalized configuration, deployment scripts, and workflow tests covering all four return outcomes are strengths, but duplicated decision logic and unbounded browser polling weaken maintainability and reliability."
+      },
+      "product_ux": {
+        "score": 4,
+        "reason": "The loud visual style stays consistent, and both tested flows provide clear progress and final results, but the return form only prefills the new order ID after a reload and going back clears entered details."
+      },
+      "creativity_delight": {
+        "score": 5,
+        "reason": "The banana warranty, endlessly restarting sale, carrier-pigeon tracking, and haunted Roomba tribunal extend the parody from product copy into the shopping flows."
+      },
+      "conductor_usage": {
+        "score": 3,
+        "reason": "Both tested Conductor workflows completed and produced meaningful outputs, but they use only system tasks, most intermediate outputs do not affect the result, and the return wizard\u2019s checks are not modeled as workflow tasks."
+      }
+    },
+    {
+      "engineering_quality": {
+        "score": 4,
+        "reason": "The storefront, API, and workflow definitions are clearly separated, with external configuration and meaningful integration tests, but duplicated decision logic and unbounded status polling weaken reliability."
+      },
+      "product_ux": {
+        "score": 4,
+        "reason": "The loud visual style stays consistent and both tested flows end with clear feedback, but the latest order ID only prefills after a reload and going back in the returns wizard clears entered details."
+      },
+      "creativity_delight": {
+        "score": 5,
+        "reason": "The banana warranty, beige aura upload, backwards progress bar, and carrier-pigeon tracking carry the same dry humor from the catalog through checkout and returns."
+      },
+      "conductor_usage": {
+        "score": 3,
+        "reason": "Both observed workflows completed and produced real storefront results, but they use only built-in tasks, most intermediate outputs do not affect the outcome, and the return form's checks are not modeled as individual workflow tasks."
+      }
+    }
+  ],
+  "median": {
+    "engineering_quality": 4,
+    "product_ux": 4,
+    "creativity_delight": 5,
+    "conductor_usage": 3
+  }
+}

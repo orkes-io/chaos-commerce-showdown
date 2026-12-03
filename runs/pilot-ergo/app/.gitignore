@@ -1,0 +1,8 @@
+node_modules/
+data/store.json
+data/store.json.tmp
+.aws-sam/
+samconfig.toml
+.scratch/
+*.log
+.DS_Store

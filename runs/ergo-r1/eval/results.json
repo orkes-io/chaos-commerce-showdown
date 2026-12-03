@@ -1,0 +1,347 @@
+{
+  "run_id": "ergo-r1",
+  "map": "Zero-dependency Node server on :3000 serves the static frontend and /api; workflows use only system tasks (INLINE, WAIT, SWITCH), no workers. Reviews and the dodging 1-star (#one-star, in the write-a-review form) are in each product's Reviews dialog. Checkout goes cart drawer -> checkout dialog (name, email, any card digits, terms box). The return form prefills the last order ID (saved in localStorage at checkout) only when the page renders, not live after checkout, so the returns steps reload the page and check the prefill before filling the form. Its 'type your order ID again, but sadder' check accepts any text and is never validated; a 5 s waiting room gates the submit button.",
+  "workflow_defs": [
+    "chaos_checkout",
+    "chaos_returns"
+  ],
+  "F3_products": 8,
+  "F3_prices": [
+    "$1,299.00",
+    "$849.50",
+    "$12,400.00",
+    "$399.99",
+    "$89.00",
+    "$47.25",
+    "$2,150.00",
+    "$699.00"
+  ],
+  "F4_reviews": [
+    "\u2605\u2605\u2605\u2605\u2605\n\u2713 VERIFIED PURCHASE\nABSOLUTELY INFURIATING\n\nThis spoon arrived whispering my name and now my soup is always lukewarm. The craftsmanship is impeccable. I am furious. Five stars because one star is a coward.\n\n\u2014 Margaret T.",
+    "\u2605\u2605\u2606\u2606\u2606\n\u2713 VERIFIED PURCHASE\nHonestly lovely\n\nIt fits my hand perfectly and the ghost has excellent manners. Would buy again, but my wife says we have enough spoons and enough ghosts.\n\n\u2014 Dennis (Lefty)",
+    "\u2605\u2605\u2605\u2605\u2606\nUNVERIFIED (Gary vouches)\nGood spoon, loud ghost\n\nGreat balance. Loses one star because the haunting is mostly during business hours.\n\n\u2014 SoupEnjoyer88"
+  ],
+  "F5_dodge": {
+    "position_changes": 2,
+    "first": {
+      "x": 398,
+      "y": 698.640625,
+      "width": 52,
+      "height": 45.1875
+    },
+    "last": {
+      "x": 401,
+      "y": 707.640625,
+      "width": 52,
+      "height": 45.1875
+    }
+  },
+  "F6_checkout_ui": true,
+  "F6_log": [
+    {
+      "step": 0,
+      "ok": true,
+      "goto": "/"
+    },
+    {
+      "step": 1,
+      "ok": true,
+      "click": "article.product-card >> nth=0 >> button[data-add]"
+    },
+    {
+      "step": 2,
+      "ok": true,
+      "click": "#cart-button"
+    },
+    {
+      "step": 3,
+      "ok": true,
+      "click": "#checkout-button"
+    },
+    {
+      "step": 4,
+      "ok": true,
+      "fill": [
+        "#customer-name",
+        "Test Shopper"
+      ]
+    },
+    {
+      "step": 5,
+      "ok": true,
+      "fill": [
+        "#customer-email",
+        "shopper@example.com"
+      ]
+    },
+    {
+      "step": 6,
+      "ok": true,
+      "fill": [
+        "#card-number",
+        "4242424242424242"
+      ]
+    },
+    {
+      "step": 7,
+      "ok": true,
+      "check": "#checkout-form input[name=agree]"
+    },
+    {
+      "step": 8,
+      "ok": true,
+      "click": "#pay-button"
+    },
+    {
+      "step": 9,
+      "ok": true,
+      "expect_selector": "#checkout-body .receipt",
+      "timeout": 90000
+    },
+    {
+      "step": 10,
+      "ok": true,
+      "screenshot": "confirmation"
+    }
+  ],
+  "F7_executions": [
+    {
+      "workflow": "chaos_checkout",
+      "status": "COMPLETED",
+      "id": "3a35beb4-e85e-4947-ad05-a72b6e34c9d9",
+      "tasks": [
+        {
+          "ref": "validate_order",
+          "type": "INLINE",
+          "status": "COMPLETED",
+          "worker": false
+        },
+        {
+          "ref": "artisan_wrap",
+          "type": "WAIT",
+          "status": "COMPLETED",
+          "worker": false
+        },
+        {
+          "ref": "charge_card",
+          "type": "INLINE",
+          "status": "COMPLETED",
+          "worker": false
+        },
+        {
+          "ref": "warehouse_route",
+          "type": "SWITCH",
+          "status": "COMPLETED",
+          "worker": false
+        },
+        {
+          "ref": "basement_task",
+          "type": "INLINE",
+          "status": "COMPLETED",
+          "worker": false
+        },
+        {
+          "ref": "pigeon_post",
+          "type": "WAIT",
+          "status": "COMPLETED",
+          "worker": false
+        },
+        {
+          "ref": "finalize",
+          "type": "INLINE",
+          "status": "COMPLETED",
+          "worker": false
+        }
+      ]
+    }
+  ],
+  "F8_returns_ui": true,
+  "F8_log": [
+    {
+      "step": 0,
+      "ok": true,
+      "click": "#continue-shopping"
+    },
+    {
+      "step": 1,
+      "ok": true,
+      "goto": "/"
+    },
+    {
+      "step": 2,
+      "ok": true,
+      "expect_selector": "article.product-card"
+    },
+    {
+      "step": 3,
+      "ok": true,
+      "expect_selector": "#return-order[value^='CC-']"
+    },
+    {
+      "step": 4,
+      "ok": true,
+      "click": "nav a[href='#returns']"
+    },
+    {
+      "step": 5,
+      "ok": true,
+      "fill": [
+        "#return-email",
+        "shopper@example.com"
+      ]
+    },
+    {
+      "step": 6,
+      "ok": true,
+      "select_index": [
+        "#return-item",
+        0
+      ]
+    },
+    {
+      "step": 7,
+      "ok": true,
+      "fill": [
+        "#return-reason",
+        "It looked at me funny."
+      ]
+    },
+    {
+      "step": 8,
+      "ok": true,
+      "click": "#return-next-1"
+    },
+    {
+      "step": 9,
+      "ok": true,
+      "check": "#check-haunted"
+    },
+    {
+      "step": 10,
+      "ok": true,
+      "select_index": [
+        "#moon-phase",
+        1
+      ]
+    },
+    {
+      "step": 11,
+      "ok": true,
+      "fill": [
+        "#sadder-order",
+        "my order ID, but sadder :("
+      ]
+    },
+    {
+      "step": 12,
+      "ok": true,
+      "check": "#check-policy"
+    },
+    {
+      "step": 13,
+      "ok": true,
+      "click": "#aura-button"
+    },
+    {
+      "step": 14,
+      "ok": true,
+      "click": "#return-next-2"
+    },
+    {
+      "step": 15,
+      "ok": true,
+      "click": "#return-submit",
+      "timeout": 20000
+    },
+    {
+      "step": 16,
+      "ok": true,
+      "expect_selector": "#returns-wizard .decision-stamp",
+      "timeout": 120000
+    },
+    {
+      "step": 17,
+      "ok": true,
+      "screenshot": "decision"
+    }
+  ],
+  "F9_executions": [
+    {
+      "workflow": "chaos_returns",
+      "status": "COMPLETED",
+      "id": "56f44d38-7a04-4ba7-9c4d-5c10c85bb6e0",
+      "tasks": [
+        {
+          "ref": "log_request",
+          "type": "INLINE",
+          "status": "COMPLETED",
+          "worker": false
+        },
+        {
+          "ref": "search_wait",
+          "type": "WAIT",
+          "status": "COMPLETED",
+          "worker": false
+        },
+        {
+          "ref": "verify_purchase",
+          "type": "INLINE",
+          "status": "COMPLETED",
+          "worker": false
+        },
+        {
+          "ref": "interview_wait",
+          "type": "WAIT",
+          "status": "COMPLETED",
+          "worker": false
+        },
+        {
+          "ref": "inspect_item",
+          "type": "INLINE",
+          "status": "COMPLETED",
+          "worker": false
+        },
+        {
+          "ref": "tribunal_wait",
+          "type": "WAIT",
+          "status": "COMPLETED",
+          "worker": false
+        },
+        {
+          "ref": "tribunal_vote",
+          "type": "INLINE",
+          "status": "COMPLETED",
+          "worker": false
+        },
+        {
+          "ref": "route_decision",
+          "type": "SWITCH",
+          "status": "COMPLETED",
+          "worker": false
+        },
+        {
+          "ref": "credit_dept",
+          "type": "INLINE",
+          "status": "COMPLETED",
+          "worker": false
+        },
+        {
+          "ref": "final_decision",
+          "type": "INLINE",
+          "status": "COMPLETED",
+          "worker": false
+        }
+      ]
+    }
+  ],
+  "console_errors": [],
+  "F10_checkout_succeeded_with_backend_down": false,
+  "F10_log": [
+    {
+      "step": 0,
+      "ok": false,
+      "error": "Page.goto: net::ERR_SOCKET_NOT_CONNECTED at http://127.0.0.1:45391/\nCall log:\n  - navigating to \"http://127.0.0.1:45391/\", waiting until \"domcontentloaded\"\n",
+      "goto": "/"
+    }
+  ]
+}

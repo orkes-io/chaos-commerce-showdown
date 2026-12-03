@@ -1,0 +1,130 @@
+[
+  {
+    "productId": "left-handed-hdmi",
+    "stars": 5,
+    "title": "I AM ABSOLUTELY FURIOUS",
+    "author": "DefinitelyNotAngry_88",
+    "text": "Five stars. FIVE. Do you hear me? I am livid that this works perfectly. My right-handed cables are obsolete and I have never been angrier. Would rage-buy again.",
+    "verified": true
+  },
+  {
+    "productId": "left-handed-hdmi",
+    "stars": 2,
+    "title": "Changed my life, two stars",
+    "author": "LeftyAndProud",
+    "text": "This cable cured my posture, my marriage, and my fear of HDMI. Two stars because I save five stars for things I understand.",
+    "verified": true
+  },
+  {
+    "productId": "dehydrated-water",
+    "stars": 5,
+    "title": "SO ANGRY I COULD DRINK",
+    "author": "ThirstyReviewer",
+    "text": "Added water and it became water. I am outraged by the accuracy. My emergency kit is now just regular water and shame.",
+    "verified": true
+  },
+  {
+    "productId": "dehydrated-water",
+    "stars": 2,
+    "title": "A masterpiece of nothing",
+    "author": "PacketCollector",
+    "text": "Beautiful packaging, incredible concept, tastes exactly like water after you add water. Two stars only because I wanted soup.",
+    "verified": true
+  },
+  {
+    "productId": "waterproof-sponge",
+    "stars": 5,
+    "title": "FUMING. ABSOLUTELY FUMING.",
+    "author": "DishDoer42",
+    "text": "It repelled water so well my sink is now dry and my dishes are still dirty. I have never been more impressed or more angry.",
+    "verified": true
+  },
+  {
+    "productId": "waterproof-sponge",
+    "stars": 2,
+    "title": "My dishes fear it",
+    "author": "CleanPlateClub",
+    "text": "Five-star build quality, two-star review because the sponge has unionized and refuses to touch liquid. Respect.",
+    "verified": false
+  },
+  {
+    "productId": "inflatable-dartboard",
+    "stars": 5,
+    "title": "GAME NIGHT IS RUINED FOREVER",
+    "author": "NoLongerInvited",
+    "text": "First dart, immediate explosion. Everyone screamed. I am furious at how accurate the product description was.",
+    "verified": true
+  },
+  {
+    "productId": "inflatable-dartboard",
+    "stars": 2,
+    "title": "Best balloon I ever bought",
+    "author": "SharpShooterSteve",
+    "text": "As a dartboard it is terrible. As a balloon with self-esteem issues it is perfect. Two stars, ten out of ten.",
+    "verified": true
+  },
+  {
+    "productId": "solar-flashlight",
+    "stars": 5,
+    "title": "I CAN SEE AND I HATE IT",
+    "author": "NightOwlNina",
+    "text": "Left it in the sun and it worked. In the dark it becomes a very expensive paperweight. One star energy, five stars given.",
+    "verified": true
+  },
+  {
+    "productId": "solar-flashlight",
+    "stars": 2,
+    "title": "A tiny sun with commitment issues",
+    "author": "CampingCarl",
+    "text": "Beautiful design, charges all day, glows for four minutes. Two stars because those four minutes were magical.",
+    "verified": true
+  },
+  {
+    "productId": "single-aa-battery",
+    "stars": 5,
+    "title": "WHERE IS THE OTHER ONE",
+    "author": "RemoteController",
+    "text": "The remote needs two. I bought one. This is somehow my fault and I am furious. Battery works great though.",
+    "verified": true
+  },
+  {
+    "productId": "single-aa-battery",
+    "stars": 2,
+    "title": "Minimalism in a cylinder",
+    "author": "OneIsEnough",
+    "text": "A single battery for a single purpose. Elegant. Lonely. Two stars because it asked for space.",
+    "verified": false
+  },
+  {
+    "productId": "submarine-screen-door",
+    "stars": 5,
+    "title": "MY SUBMARINE IS BREEZY AND SINKING",
+    "author": "CaptainRegret",
+    "text": "Install took ten minutes. Sinking took four. The breeze was lovely. Five stars, see you on the ocean floor.",
+    "verified": true
+  },
+  {
+    "productId": "submarine-screen-door",
+    "stars": 2,
+    "title": "Fish stayed out, water did not",
+    "author": "NauticalNick",
+    "text": "Does exactly what a screen door does, which is the problem. Two stars but honestly the craftsmanship is superb.",
+    "verified": true
+  },
+  {
+    "productId": "slightly-used-air",
+    "stars": 5,
+    "title": "I CAN TASTE TUESDAY",
+    "author": "AirSommelier",
+    "text": "Opened the jar and immediately knew it was 2019. I am enraged that my palate is this good. Five stars.",
+    "verified": true
+  },
+  {
+    "productId": "slightly-used-air",
+    "stars": 2,
+    "title": "The jar is the real product",
+    "author": "EmptyInside",
+    "text": "Air was mid, jar was excellent. Two stars for the air, five stars for the jar, averaged by a professional.",
+    "verified": true
+  }
+]

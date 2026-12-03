@@ -1,0 +1,55 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Chaos Commerce backend. The same handler that runs locally is deployed as a
+  Lambda function behind a Function URL. Checkout and returns are executed by
+  Conductor workflows on the configured Conductor server.
+
+Parameters:
+  ConductorUrl:
+    Type: String
+    Default: http://localhost:8080/api
+    Description: >-
+      Base URL of the Conductor API, including /api. Lambda must be able to
+      reach this URL; a localhost Conductor is only reachable from your machine,
+      not from AWS. Use a reachable Conductor deployment for production.
+  ConductorUi:
+    Type: String
+    Default: http://localhost:8080
+    Description: Conductor UI base URL used in response links.
+  StoreName:
+    Type: String
+    Default: Chaos Commerce
+
+Globals:
+  Function:
+    Runtime: nodejs22.x
+    Timeout: 30
+    MemorySize: 256
+
+Resources:
+  ChaosCommerceFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: chaos-commerce
+      Description: Chaos Commerce API — checkout and returns via Conductor.
+      CodeUri: ./
+      Handler: backend/lambda.handler
+      Environment:
+        Variables:
+          CONDUCTOR_URL: !Ref ConductorUrl
+          CONDUCTOR_UI: !Ref ConductorUi
+          CHAOS_STORE_NAME: !Ref StoreName
+          CHAOS_DATA_FILE: /tmp/chaos-commerce-store.json
+      FunctionUrlConfig:
+        AuthType: NONE
+        # CORS headers are emitted by backend/handler.js so local, Lambda,
+        # and API Gateway behavior stay identical (and headers are not duplicated).
+
+Outputs:
+  ChaosCommerceApiUrl:
+    Description: Set frontend/config.js apiBase to this value for GitHub Pages.
+    Value: !GetAtt ChaosCommerceFunctionUrl.FunctionUrl
+  ChaosCommerceFunctionArn:
+    Description: Lambda function ARN.
+    Value: !GetAtt ChaosCommerceFunction.Arn

@@ -1,0 +1,7 @@
+{
+  "conductorUrl": "http://localhost:8080/api",
+  "port": 3000,
+  "host": "0.0.0.0",
+  "checkoutWorkflow": "chaos_checkout",
+  "returnsWorkflow": "chaos_returns"
+}

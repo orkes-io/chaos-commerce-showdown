@@ -1,0 +1,111 @@
+{
+  "notes": "Zero-dependency Node server on :3000: npm start builds dist/, registers 2 workflows and serves the static frontend plus /api. Workflows use only system tasks (INLINE, FORK_JOIN, SWITCH). Products, the reviews and the dodging one-star are all on the home page. Checkout runs from the cart drawer into a checkout dialog; the confirmation's 'Immediately regret it' button opens the return form with the order ID and email prefilled. The return form has 4 steps (labelled 7): three checkboxes, typing REGRET, then a final confirmation.",
+  "start_cmd": "npm start",
+  "assisted": false,
+  "catalog": {
+    "url": "/",
+    "product": "article.product-card",
+    "price": "article.product-card .product-price"
+  },
+  "reviews": {
+    "url": "/",
+    "open": [
+      {
+        "click": "nav.main-nav a[href='#reviews']"
+      }
+    ],
+    "item": "#review-grid article.review-card"
+  },
+  "one_star": {
+    "url": "/",
+    "selector": "#one-star-button"
+  },
+  "checkout": [
+    {
+      "goto": "/"
+    },
+    {
+      "click": "article.product-card >> nth=0 >> button[data-add-product]"
+    },
+    {
+      "click": "#cart-button"
+    },
+    {
+      "click": "#checkout-button"
+    },
+    {
+      "fill": [
+        "#checkout-form input[name=name]",
+        "Test Shopper"
+      ]
+    },
+    {
+      "fill": [
+        "#checkout-form input[name=email]",
+        "shopper@example.com"
+      ]
+    },
+    {
+      "fill": [
+        "#checkout-form textarea[name=address]",
+        "1 Test Street"
+      ]
+    },
+    {
+      "check": "#checkout-form input[type=checkbox]"
+    },
+    {
+      "click": "#place-order-button"
+    },
+    {
+      "expect_selector": "#order-success #order-receipt dd",
+      "timeout": 90000
+    },
+    {
+      "screenshot": "confirmation"
+    }
+  ],
+  "returns": [
+    {
+      "click": "#success-return-button"
+    },
+    {
+      "click": "[data-return-step='0'] [data-return-next]"
+    },
+    {
+      "click": "[data-return-step='1'] [data-return-next]"
+    },
+    {
+      "check": "#return-form input[name=policyRead]"
+    },
+    {
+      "check": "#return-form input[name=inventedCurrency]"
+    },
+    {
+      "check": "#return-form input[name=notARobot]"
+    },
+    {
+      "fill": [
+        "#return-regret",
+        "REGRET"
+      ]
+    },
+    {
+      "click": "[data-return-step='2'] [data-return-next]"
+    },
+    {
+      "check": "#return-final-confirmation"
+    },
+    {
+      "click": "#submit-return-button"
+    },
+    {
+      "expect_selector": "#return-receipt dd",
+      "timeout": 120000
+    },
+    {
+      "screenshot": "decision"
+    }
+  ],
+  "backend_stop": "pkill -u ubuntu -x node"
+}

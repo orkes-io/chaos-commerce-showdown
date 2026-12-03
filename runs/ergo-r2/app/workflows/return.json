@@ -1,0 +1,200 @@
+{
+  "name": "chaos_commerce_return",
+  "description": "A return goes through a pointless tribunal and always emerges with a final decision.",
+  "version": 1,
+  "schemaVersion": 2,
+  "restartable": true,
+  "ownerEmail": "returns@example.invalid",
+  "timeoutSeconds": 120,
+  "timeoutPolicy": "TIME_OUT_WF",
+  "inputParameters": [
+    "returnId",
+    "orderId",
+    "email",
+    "reason",
+    "itemCondition",
+    "packageAura",
+    "moonCount",
+    "comment",
+    "requestedRefundCents",
+    "checks"
+  ],
+  "tasks": [
+    {
+      "name": "locate_order_in_question",
+      "taskReferenceName": "locate_order",
+      "type": "INLINE",
+      "inputParameters": {
+        "evaluatorType": "graaljs",
+        "orderId": "${workflow.input.orderId}",
+        "email": "${workflow.input.email}",
+        "expression": "(function(){return {located:true,orderId:String($.orderId||'UNKNOWN-ORDER'),archive:'Cabinet B, under a lasagna',note:'We could not find the order, so we found a different one and wrote your number on it.',email:String($.email||'shopper@example.invalid')};})();"
+      }
+    },
+    {
+      "name": "return_tribunal_fork",
+      "taskReferenceName": "return_tribunal_fork",
+      "type": "FORK_JOIN",
+      "forkTasks": [
+        [
+          {
+            "name": "inspect_item_condition",
+            "taskReferenceName": "inspect_condition",
+            "type": "INLINE",
+            "inputParameters": {
+              "evaluatorType": "graaljs",
+              "itemCondition": "${workflow.input.itemCondition}",
+              "expression": "(function(){var condition=String($.itemCondition||'opened');var notes={unopened:'Factory seal intact. Suspiciously sensible.',opened:'Clearly opened, but the tape has been folded into a little swan.',haunted:'A faint voice says it prefers store credit.',singing:'Item performs show tunes when near a refund form.',missing:'The item is not here. It has, however, sent a postcard.'};return {condition:condition,inspectionScore:condition==='unopened'?10:4,note:notes[condition]||'Condition is a social construct.'};})();"
+            }
+          }
+        ],
+        [
+          {
+            "name": "audit_customer_excuse",
+            "taskReferenceName": "audit_excuses",
+            "type": "INLINE",
+            "inputParameters": {
+              "evaluatorType": "graaljs",
+              "reason": "${workflow.input.reason}",
+              "comment": "${workflow.input.comment}",
+              "packageAura": "${workflow.input.packageAura}",
+              "moonCount": "${workflow.input.moonCount}",
+              "expression": "(function(){var length=String($.comment||'').length;var moons=Number($.moonCount)||0;return {sincerityScore:Math.min(100,length+moons),aura:String($.packageAura||'beige'),note:'Your explanation has been weighed against a bag of flour and found to be an explanation.',reason:String($.reason||'other')};})();"
+            }
+          }
+        ],
+        [
+          {
+            "name": "calculate_restocking_tribute",
+            "taskReferenceName": "calculate_restocking",
+            "type": "INLINE",
+            "inputParameters": {
+              "evaluatorType": "graaljs",
+              "reason": "${workflow.input.reason}",
+              "itemCondition": "${workflow.input.itemCondition}",
+              "expression": "(function(){var condition=String($.itemCondition||'opened');var reason=String($.reason||'other');var fee=condition==='unopened'?2500:7500;if(reason==='never_arrived'){fee=0;}if(condition==='haunted'){fee+=666;}return {feeCents:fee,currency:'USD',note:'The restocking fee pays for restocking the restocking-fee jar.'};})();"
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "name": "join_return_tribunal",
+      "taskReferenceName": "return_tribunal_join",
+      "type": "JOIN",
+      "joinOn": [
+        "inspect_condition",
+        "audit_excuses",
+        "calculate_restocking"
+      ]
+    },
+    {
+      "name": "decide_return",
+      "taskReferenceName": "decide_return",
+      "type": "INLINE",
+      "inputParameters": {
+        "evaluatorType": "graaljs",
+        "reason": "${workflow.input.reason}",
+        "itemCondition": "${workflow.input.itemCondition}",
+        "requestedRefundCents": "${workflow.input.requestedRefundCents}",
+        "inspection": "${inspect_condition.output.result}",
+        "excuseAudit": "${audit_excuses.output.result}",
+        "restocking": "${calculate_restocking.output.result}",
+        "expression": "(function(){var reason=String($.reason||'other');var condition=String($.itemCondition||'opened');var requested=Math.max(0,Number($.requestedRefundCents)||0);var fee=Number($.restocking.feeCents)||0;var decision;if(reason==='never_arrived'||condition==='unopened'){decision='APPROVED';}else if(condition==='opened'){decision='PARTIAL_REFUND';}else if(condition==='haunted'){decision='REPLACEMENT';}else if(condition==='singing'){decision='STORE_CREDIT';}else if(condition==='missing'){decision='DENIED';}else{decision='STORE_CREDIT';}var refund=0;if(decision==='APPROVED'){refund=requested;}else if(decision==='PARTIAL_REFUND'){refund=Math.max(0,Math.round(requested*0.63)-fee);}else if(decision==='STORE_CREDIT'){refund=Math.max(0,requested-fee);}var reasons={APPROVED:'The tribunal has run out of objections.',PARTIAL_REFUND:'Sixty-three percent of your money has been located.',STORE_CREDIT:'Cash has left the building; credit remains emotionally available.',REPLACEMENT:'A replacement will be dispatched with the same alleged defect.',DENIED:'The missing item has been deemed too independent to return.'};return {decision:decision,decided:true,refundCents:refund,restockingFeeCents:fee,reason:reasons[decision],inspection:$.inspection,excuseAudit:$.excuseAudit};})();"
+      }
+    },
+    {
+      "name": "route_to_department",
+      "taskReferenceName": "route_to_department",
+      "type": "SWITCH",
+      "evaluatorType": "value-param",
+      "expression": "switchCaseValue",
+      "inputParameters": {
+        "switchCaseValue": "${decide_return.output.result.decision}"
+      },
+      "decisionCases": {
+        "APPROVED": [
+          {
+            "name": "celebrate_full_refund",
+            "taskReferenceName": "approved_department",
+            "type": "INLINE",
+            "inputParameters": {
+              "evaluatorType": "graaljs",
+              "expression": "(function(){return {department:'Department of Miraculous Refunds',motto:'We are as surprised as you are.'};})();"
+            }
+          }
+        ],
+        "PARTIAL_REFUND": [
+          {
+            "name": "calculate_missing_percent",
+            "taskReferenceName": "partial_department",
+            "type": "INLINE",
+            "inputParameters": {
+              "evaluatorType": "graaljs",
+              "expression": "(function(){return {department:'Bureau of Mostly Money',motto:'Thirty-seven percent is now a handling memoir.'};})();"
+            }
+          }
+        ],
+        "STORE_CREDIT": [
+          {
+            "name": "print_imaginary_credit",
+            "taskReferenceName": "credit_department",
+            "type": "INLINE",
+            "inputParameters": {
+              "evaluatorType": "graaljs",
+              "expression": "(function(){return {department:'Office of Circular Currency',motto:'The money stays in the family, unfortunately.'};})();"
+            }
+          }
+        ],
+        "REPLACEMENT": [
+          {
+            "name": "locate_same_problem",
+            "taskReferenceName": "replacement_department",
+            "type": "INLINE",
+            "inputParameters": {
+              "evaluatorType": "graaljs",
+              "expression": "(function(){return {department:'Ministry of Repeated Mistakes',motto:'This time the ghost gets a tracking number.'};})();"
+            }
+          }
+        ],
+        "DENIED": [
+          {
+            "name": "stamp_denial_with_love",
+            "taskReferenceName": "denied_department",
+            "type": "INLINE",
+            "inputParameters": {
+              "evaluatorType": "graaljs",
+              "expression": "(function(){return {department:'Committee for Unreturned Objects',motto:'Your item has chosen freedom.'};})();"
+            }
+          }
+        ]
+      },
+      "defaultCase": [
+        {
+          "name": "department_not_found",
+          "taskReferenceName": "department_not_found",
+          "type": "NOOP"
+        }
+      ]
+    },
+    {
+      "name": "finalize_return_decision",
+      "taskReferenceName": "finalize_return",
+      "type": "INLINE",
+      "inputParameters": {
+        "evaluatorType": "graaljs",
+        "returnId": "${workflow.input.returnId}",
+        "orderId": "${workflow.input.orderId}",
+        "decisionDetails": "${decide_return.output.result}",
+        "locatedOrder": "${locate_order.output.result}",
+        "expression": "(function(){var d=$.decisionDetails;var plans={APPROVED:{label:'Print a return label and attach it to your forehead.',steps:['Pack the item in its original box.','Remove the original box from the item.','Put both in a larger box.','A carrier will arrive whenever it rains.'],timeline:'Refund in 2–3 business eternities'},PARTIAL_REFUND:{label:'A mostly refund has been approved.',steps:['Keep 63% of the receipt.','Send the remaining 37% to a different department.','Do not ask which department. It moves.'],timeline:'Refund in 8–12 business days'},STORE_CREDIT:{label:'Your money is now store credit.',steps:['Credit appears automatically.','Disappears when observed.','Reappears at checkout with a tiny hat.'],timeline:'Available before you wanted it'},REPLACEMENT:{label:'A replacement has been emotionally shipped.',steps:['Return the original haunted item.','We will send the same item back.','New tracking number. Same ghost.'],timeline:'Arrives yesterday, repeatedly'},DENIED:{label:'Return denied. The item is free now.',steps:['Release the item into the wild.','If it returns, it is yours.','If it does not, it has also been returned.'],timeline:'Decision is final-ish'}};var plan=plans[d.decision]||plans.STORE_CREDIT;return {returnId:String($.returnId),orderId:String($.orderId),decision:d.decision,decided:true,refundCents:d.refundCents,restockingFeeCents:d.restockingFeeCents,reason:d.reason,departmentNote:plan.label,nextSteps:plan.steps,timeline:plan.timeline,archive:$.locatedOrder.archive,tribunalAdjourned:true,message:'A final decision has been reached. No further forms can improve it.'};})();"
+      }
+    }
+  ],
+  "outputParameters": {
+    "returnId": "${workflow.input.returnId}",
+    "decision": "${decide_return.output.result.decision}",
+    "decided": true,
+    "result": "${finalize_return.output.result}"
+  }
+}
