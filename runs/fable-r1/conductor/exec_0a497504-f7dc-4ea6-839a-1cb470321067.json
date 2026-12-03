@@ -1,1 +1,1 @@
-{"instance":"ip-172-31-45-55","message":"No such workflow found by id: 0a497504-f7dc-4ea6-839a-1cb470321067","retryable":false,"status":404}
+{"instance":"[REDACTED:ec2-short-hostname]","message":"No such workflow found by id: 0a497504-f7dc-4ea6-839a-1cb470321067","retryable":false,"status":404}

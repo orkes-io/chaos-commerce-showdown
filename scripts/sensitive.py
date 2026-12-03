@@ -13,19 +13,38 @@ from pathlib import Path
 
 HOME = Path.home()
 
-# Local files whose values must never appear in the repo. Override or extend with
-# SECRET_FILES (colon-separated). Missing files are skipped.
+# Local files whose values must never appear in the repo. The repo only names the
+# generic defaults. Your real paths are added from .env (KEY_* and SSH_KEY),
+# SECRET_FILES (colon-separated) and LOCAL_SECRET_FILES_LIST (one path per line,
+# kept outside the repo). Missing files are skipped.
 DEFAULT_SECRET_FILES = [
-    "~/geminitempkey.txt",
-    "~/nlclaude.txt",
-    "~/claudetempkey.txt",
-    "~/.conductor-video.env",
-    "~/orkes_dev_creds.env",
-    "~/mistral_key.txt",
-    "~/buffer_api_key.key",
-    "~/agentspan-private-gh-cred",
+    "~/.chaos/keys/google.key",
+    "~/.chaos/keys/anthropic.key",
+    "~/.chaos/keys/openai.key",
     "~/.ssh/chaos_commerce",
 ]
+REPO_ENV = Path(__file__).resolve().parent.parent / ".env"
+LOCAL_SECRET_FILES_LIST = Path(os.environ.get(
+    "SECRET_FILES_LIST", str(HOME / ".config" / "chaos-commerce" / "secret-files.txt")))
+
+
+def secret_file_paths() -> list[str]:
+    """Every local file whose contents count as secret, without naming any in the repo."""
+    paths = list(DEFAULT_SECRET_FILES)
+    if REPO_ENV.is_file():
+        for line in REPO_ENV.read_text(errors="ignore").splitlines():
+            k, _, v = line.partition("=")
+            k, v = k.strip(), v.strip().strip("'\"")
+            if v and (k.startswith("KEY_") or k == "SSH_KEY"):
+                paths.append(v)
+    if os.environ.get("SECRET_FILES"):
+        paths += os.environ["SECRET_FILES"].split(":")
+    if LOCAL_SECRET_FILES_LIST.is_file():
+        for line in LOCAL_SECRET_FILES_LIST.read_text(errors="ignore").splitlines():
+            line = line.strip()
+            if line and not line.startswith("#"):
+                paths.append(line)
+    return list(dict.fromkeys(paths))
 
 # Key formats (always secrets).
 KEY_PATTERNS = {
@@ -51,6 +70,7 @@ SENSITIVE_PATTERNS = {
     "mac-home-path": r"/Users/[A-Za-z0-9._-]+",
     "slack-link": r"(?i)[a-z0-9-]+\.slack\.com/archives",
     "ec2-hostname": r"(?i)\bec2-\d+-\d+-\d+-\d+\.[a-z0-9.-]*amazonaws\.com|\bip-\d+-\d+-\d+-\d+(?:\.[a-z0-9.-]+)?\.compute\.internal",
+    "ec2-short-hostname": r"(?i)\bip-\d{1,3}-\d{1,3}-\d{1,3}-\d{1,3}\b",
     "lambda-url": r"(?i)\b[a-z0-9]{20,}\.lambda-url\.[a-z0-9-]+\.on\.aws",
     "aws-resource-id": r"\b(?:i|sg|subnet|vpc|eni|igw|rtb|vol|snap|ami)-[0-9a-f]{8,17}\b",
 }
@@ -91,10 +111,8 @@ def _parse_values(text: str) -> list[str]:
 
 def load_exact_values(include_aws: bool = False, include_gh: bool = False) -> dict[str, str]:
     """Return {value: label} for every local secret value. Values never leave memory."""
-    files = os.environ.get("SECRET_FILES")
-    paths = files.split(":") if files else DEFAULT_SECRET_FILES
     values: dict[str, str] = {}
-    for p in paths:
+    for p in secret_file_paths():
         path = Path(os.path.expanduser(p))
         if not path.is_file():
             continue

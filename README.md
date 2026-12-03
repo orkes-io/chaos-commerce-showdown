@@ -77,7 +77,7 @@ You need an AWS account (the default VPC is enough), Terraform, Python 3, and AP
 
 ```bash
 cp infra/terraform.tfvars.example infra/terraform.tfvars   # your IP, profile, sandbox list
-cp .env.example .env                                       # paths to your key files
+cp .env.example .env                                       # paths to your key files (default ~/.chaos/keys/*.key)
 ssh-keygen -t ed25519 -f ~/.ssh/chaos_commerce -N ""
 git config core.hooksPath .githooks                        # secret scan on every commit
 make up sync register       # machines, workers, workflow definitions
@@ -95,7 +95,7 @@ With Claude Code, the same steps are `/showdown-up`, `/showdown-run`, `/showdown
 ## Secrets
 - Keys, Terraform state, `.env`, tfvars and SSH keys never enter the repo; they're gitignored.
 - Anything copied off a sandbox is scrubbed (`scripts/scrub.py`) before it reaches `runs/`.
-- `scripts/secret_scan.py` checks exact key values, key formats, account IDs, ARNs, IP addresses, emails and home paths. It runs as a pre-commit hook and over the full history before every push (`make push`).
+- `scripts/secret_scan.py` checks exact key values, key formats, account IDs, ARNs, IP addresses, EC2 hostnames, emails and home paths. It runs as a pre-commit hook and over the full history before every push (`make push`). Extra local key files to check can be listed outside the repo in `~/.config/chaos-commerce/secret-files.txt`.
 - Model keys reach a sandbox as a 0600 file that is read into the OpenCode process environment and deleted before the agent starts. Every artifact is scrubbed for the exact key value, because an agent could still read its own environment.
 
 ## Notes from building it

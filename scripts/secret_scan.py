@@ -32,6 +32,14 @@ import sensitive as S  # noqa: E402
 REPO = Path(__file__).resolve().parent.parent
 ALLOWLIST = REPO / "scripts" / "scan_allowlist.txt"
 
+# Bare EC2 hostnames (ip-a-b-c-d) became a pattern on 2026-12-02, when they were
+# scrubbed from runs/. Commits up to HISTORY_BASELINE still contain them: private VPC
+# names of build machines that no longer exist. History is not rewritten, so the
+# prereg-v1 tag keeps pointing at the original commits. Only blobs from those commits
+# skip this one category; anything committed later is checked as usual.
+HISTORY_BASELINE = "0f4d1806b42a55b0db4b65ac53d89d55637b89ac"
+BASELINE_EXEMPT = {"ec2-short-hostname"}
+
 
 def load_allowlist():
     rules = []
@@ -104,6 +112,9 @@ def main() -> int:
                 scanned += 1
     elif a.history:
         seen = set()
+        baseline_blobs = {line.partition(" ")[0]
+                          for line in git("rev-list", "--objects", HISTORY_BASELINE).decode().splitlines()}
+        baseline_pats = [(cat, rx) for cat, rx in pats if cat not in BASELINE_EXEMPT]
         for line in git("rev-list", "--objects", "--all").decode().splitlines():
             sha, _, p = line.partition(" ")
             if not p or sha in seen or p == "scripts/scan_allowlist.txt":
@@ -111,7 +122,8 @@ def main() -> int:
             seen.add(sha)
             if git("cat-file", "-t", sha).strip() != b"blob":
                 continue
-            scan_bytes(f"{p}@{sha[:8]}", git("cat-file", "-p", sha), exact, pats, rules, findings)
+            blob_pats = baseline_pats if sha in baseline_blobs else pats
+            scan_bytes(f"{p}@{sha[:8]}", git("cat-file", "-p", sha), exact, blob_pats, rules, findings)
             scanned += 1
         msgs = git("log", "--all", "--format=%H%n%B%n--END--").decode(errors="ignore")
         scan_bytes("commit-messages", msgs.encode(), exact, pats, rules, findings)

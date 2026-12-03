@@ -14,12 +14,14 @@
 #   make down      destroy everything tagged project=chaos-commerce
 
 SHELL := /bin/bash
+# Paths to your key files come from .env (gitignored, copy .env.example).
+-include .env
 SSH := ssh -F .state/ssh_config
 RSYNC := rsync -az -e "ssh -F .state/ssh_config"
-KEY_GOOGLE ?= ~/geminitempkey.txt
-KEY_ANTHROPIC ?= ~/nlclaude.txt
+KEY_GOOGLE ?= ~/.chaos/keys/google.key
+KEY_ANTHROPIC ?= ~/.chaos/keys/anthropic.key
 SSH_KEY ?= ~/.ssh/chaos_commerce
-KEY_OPENAI ?= ~/openai-judge.key
+KEY_OPENAI ?= ~/.chaos/keys/openai.key
 JUDGE_MODEL ?= gpt-6.2-sol
 CAP ?= 90
 IDLE ?= 10
