@@ -21,6 +21,7 @@ MODELS = [  # fixed order and colors, same as the post's hero
     ("neon", "Gemini 4 Neon", "#2a78d6"),
     ("carbon", "Gemini 4 Carbon", "#1baf7a"),
     ("fable", "Fable 5.2", "#eb6834"),
+    ("ergo", "Amazon Ergo 1.0", "#b8338f"),
 ]
 SURFACE, INK, MUTED, GRID = "#fcfcfb", "#1f1f1f", "#5f5f5a", "#e6e6e3"
 BAR_W, GROUP_GAP = 0.8, 1.2
@@ -28,6 +29,7 @@ plt.rcParams.update({"font.family": ["Arial", "DejaVu Sans"], "font.size": 12})
 
 rows = [r for r in csv.DictReader(open(REPO / "report" / "data" / "runs.csv"))]
 by_model = {k: sorted((r for r in rows if r["run"].startswith(k + "-")), key=lambda r: r["run"]) for k, _, _ in MODELS}
+MODELS = [m for m in MODELS if by_model[m[0]]]  # only models with runs get a group
 
 
 def rounded_bar(ax, x, h, color, radius_px=4):
@@ -46,7 +48,8 @@ def rounded_bar(ax, x, h, color, radius_px=4):
 
 def panel(ax, field, title, ymax):
     ax.set_facecolor(SURFACE)
-    ax.set_xlim(-0.8, 3 * 3 + 2 * GROUP_GAP - 0.2)
+    n_bars = sum(len(by_model[k]) for k, _, _ in MODELS)
+    ax.set_xlim(-0.8, n_bars + (len(MODELS) - 1) * GROUP_GAP - 0.2)
     ax.set_ylim(0, ymax)
     ax.yaxis.grid(True, color=GRID, linewidth=1)
     ax.set_axisbelow(True)
@@ -70,10 +73,15 @@ def panel(ax, field, title, ymax):
     return bars
 
 
-fig, (a1, a2) = plt.subplots(1, 2, figsize=(12, 5.2), dpi=150)
+def ymax(field, floor, step):
+    top = max(float(r[field]) for k, _, _ in MODELS for r in by_model[k])
+    return max(floor, step * -(-top // step))  # round up to a whole step
+
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(12 + 1.5 * max(0, len(MODELS) - 3), 5.2), dpi=150)
 fig.patch.set_facecolor(SURFACE)
-bars1 = panel(a1, "cost_usd", "Cost per run (USD)", 15)
-bars2 = panel(a2, "active_minutes", "Active minutes per run", 50)
+bars1 = panel(a1, "cost_usd_recomputed", "Cost per run (USD)", ymax("cost_usd_recomputed", 15, 5))
+bars2 = panel(a2, "active_minutes", "Active minutes per run", ymax("active_minutes", 50, 10))
 fig.tight_layout(w_pad=4)  # fix the layout first so the 4 px corner radius is measured on final axes
 for ax, bars in ((a1, bars1), (a2, bars2)):
     for bx, h, color in bars:

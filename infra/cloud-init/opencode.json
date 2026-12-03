@@ -37,6 +37,52 @@
           }
         }
       }
+    },
+    "amazon-bedrock": {
+      "settings": {
+        "baseURL": "http://127.0.0.1:18080",
+        "endpoint": "http://127.0.0.1:18080",
+        "region": "us-east-2"
+      },
+      "models": {
+        "us.amazon.ergo-1.0": {
+          "limit": {
+            "output": 64000
+          },
+          "variants": [
+            {
+              "id": "low",
+              "settings": {
+                "additionalModelRequestFields": {
+                  "reasoning": {
+                    "effort": "low"
+                  }
+                }
+              }
+            },
+            {
+              "id": "medium",
+              "settings": {
+                "additionalModelRequestFields": {
+                  "reasoning": {
+                    "effort": "medium"
+                  }
+                }
+              }
+            },
+            {
+              "id": "high",
+              "settings": {
+                "additionalModelRequestFields": {
+                  "reasoning": {
+                    "effort": "high"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     }
   }
 }

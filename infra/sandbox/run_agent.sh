@@ -12,6 +12,17 @@ cd "$HOME/work" || exit 1
 case "${MODEL%%/*}" in
   google)    export GOOGLE_GENERATIVE_AI_API_KEY="$(cat "$HOME/.chaos/key")" ;;
   anthropic) export ANTHROPIC_API_KEY="$(cat "$HOME/.chaos/key")" ;;
+  amazon-bedrock)
+    # No AWS credentials on the sandbox. OpenCode sends Bedrock requests to 127.0.0.1:18080
+    # (opencode.json), an SSH tunnel to scripts/bedrock_proxy.py, which signs them. The
+    # bearer token is a placeholder that the proxy drops.
+    export AWS_BEARER_TOKEN_BEDROCK=signed-by-proxy
+    unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN AWS_PROFILE
+    # OpenCode's title and summary helpers default to another Bedrock model, which the proxy
+    # refuses. Pin them to the run's model so every call in the run goes to it.
+    CFG="$HOME/.config/opencode/opencode.json"
+    jq --arg m "${MODEL%%#*}" '.agents = ((.agents // {}) + {title: {model: $m}, summary: {model: $m}})' \
+      "$CFG" > "$CFG.tmp" && mv "$CFG.tmp" "$CFG" ;;
 esac
 rm -rf "$HOME/.chaos"
 

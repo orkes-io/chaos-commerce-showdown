@@ -18,7 +18,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 CATEGORIES = ["engineering_quality", "product_ux", "creativity_delight", "conductor_usage"]
 VENDOR = re.compile(r"(?i)gemini[\w.-]*|google|deepmind|anthropic|claude[\w.-]*|fable[\w.-]*|\bneon\b|opencode|"
-                    r"gpt-?[\w.-]*|openai")
+                    r"gpt-?[\w.-]*|openai|amazon|bedrock|\bergo[\w.-]*")
 CODE_EXT = {".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx", ".py", ".json", ".html", ".css", ".md", ".yml", ".yaml",
             ".sh", ".toml", ".sql"}
 SKIP = {"node_modules", ".git", ".opencode", "dist", "build", "package-lock.json", "pnpm-lock.yaml", "yarn.lock"}

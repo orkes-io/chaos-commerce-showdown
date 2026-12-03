@@ -16,7 +16,11 @@ from pathlib import Path
 
 PRICING = json.loads((Path(__file__).resolve().parent.parent / "prereg" / "pricing.json").read_text())
 PROVIDER_ERR = re.compile(r"\b(429|500|502|503|504|529)\b|rate.?limit|overloaded|quota|unauthorized|invalid.*api.?key|"
-                          r"credit balance|billing", re.I)
+                          r"credit balance|billing|"
+                          # Bedrock errors, and the signing proxy or its tunnel failing (scripts/bedrock_proxy.py)
+                          r"throttlingexception|serviceunavailableexception|modelstreamerrorexception|"
+                          r"accessdeniedexception|expiredtoken|unrecognizedclient|bedrock_proxy|ECONNREFUSED 127\.0\.0\.1:18080",
+                          re.I)
 
 
 def request_cost(tok: dict, model: str) -> float:

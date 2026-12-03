@@ -2,13 +2,16 @@
 # Conductor workflows on core run the experiment.
 #
 #   make up        create/update core + sandboxes (infra/terraform.tfvars)
-#   make sync      copy repo, model keys and SSH key to core; install + restart workers
+#   make sync      copy repo, model keys (MODEL_KEYS) and SSH key to core; install + restart workers
 #   make register  load conductor/ definitions into core's Conductor
+#   make proxy     Bedrock signing proxy on this machine (Ergo runs; keep it running)
+#   make bedrock-tunnels  reverse tunnels from each Bedrock sandbox to the proxy
 #   make pilot     toy prompt on the pilot sandboxes
 #   make run       start chaos_runs for every non-pilot sandbox
 #   make status    show running workflows
 #   make tunnel    Conductor UI on http://localhost:8080 (via SSH)
 #   make pull      copy scrubbed runs/ from core into this repo
+#   make site      build the storefronts for another base path (SITE_BASE), into .state/site
 #   make scan      full secret scan (working tree + history)
 #   make push      scan, then push
 #   make down      destroy everything tagged project=chaos-commerce
@@ -22,11 +25,15 @@ KEY_GOOGLE ?= ~/.chaos/keys/google.key
 KEY_ANTHROPIC ?= ~/.chaos/keys/anthropic.key
 SSH_KEY ?= ~/.ssh/chaos_commerce
 KEY_OPENAI ?= ~/.chaos/keys/openai.key
+# Model keys `make sync` copies to core. A round only needs its own providers' keys
+# (Bedrock needs none: its requests are signed on this machine by `make proxy`).
+MODEL_KEYS ?= google anthropic
+PROXY_PORT ?= 18080
 JUDGE_MODEL ?= gpt-6.2-sol
 CAP ?= 90
 IDLE ?= 10
 
-.PHONY: up outputs sync register pilot run status tunnel pull scan push down
+.PHONY: up outputs sync register proxy bedrock-tunnels pilot run status tunnel pull site scan push down
 
 up:
 	cd infra && terraform init -input=false >/dev/null && terraform apply -input=false -auto-approve
@@ -41,8 +48,8 @@ sync: outputs
 	$(RSYNC) --delete --exclude .git --exclude .state --exclude 'infra/.terraform' --exclude '*.tfvars' \
 	  --exclude '*.tfstate*' --exclude runs/ --exclude raw/ ./ chaos-core:/srv/chaos/repo/
 	$(SSH) chaos-core 'mkdir -p /srv/chaos/repo/runs'
-	$(SSH) chaos-core 'umask 077; cat > /srv/chaos/keys/google.key' < $(KEY_GOOGLE)
-	$(SSH) chaos-core 'umask 077; cat > /srv/chaos/keys/anthropic.key' < $(KEY_ANTHROPIC)
+	$(if $(filter google,$(MODEL_KEYS)),$(SSH) chaos-core 'umask 077; cat > /srv/chaos/keys/google.key' < $(KEY_GOOGLE))
+	$(if $(filter anthropic,$(MODEL_KEYS)),$(SSH) chaos-core 'umask 077; cat > /srv/chaos/keys/anthropic.key' < $(KEY_ANTHROPIC))
 	$(SSH) chaos-core 'umask 077; mkdir -p ~/.ssh; cat > ~/.ssh/id_ed25519' < $(SSH_KEY)
 	scp -F .state/ssh_config -q .state/hosts.json chaos-core:/srv/chaos/hosts.json
 	$(SSH) chaos-core 'set -e; test -x /srv/chaos/venv/bin/python || python3 -m venv /srv/chaos/venv; \
@@ -54,13 +61,15 @@ sync: outputs
 register:
 	$(SSH) chaos-core '/srv/chaos/venv/bin/python /srv/chaos/repo/scripts/register.py'
 
-# Builds the chaos_runs input from the sandbox names: neon-* -> Gemini 4 Neon, fable-* -> Fable 5.2
+# Builds the chaos_runs input from the sandbox names: neon-* -> Gemini 4 Neon, fable-* -> Fable 5.2,
+# carbon-* -> Gemini 4 Carbon, ergo-* -> Amazon Ergo 1.0 (Bedrock; no effort setting, so Ergo's own default)
 define RUNS_INPUT
 import json, sys
 names = json.load(open(".state/hosts.json"))["sandboxes"]
 pilot = sys.argv[1] == "pilot"
 only = set(sys.argv[4].split()) if len(sys.argv) > 4 and sys.argv[4].strip() else None
-models = {"neon": "google/gemini-4-neon#high", "fable": "anthropic/claude-fable-5-2#high", "carbon": "google/gemini-4-carbon#medium"}
+models = {"neon": "google/gemini-4-neon#high", "fable": "anthropic/claude-fable-5-2#high", "carbon": "google/gemini-4-carbon#medium",
+          "ergo": "amazon-bedrock/us.amazon.ergo-1.0"}
 runs = []
 for n in sorted(names):
     if n.startswith("pilot-") != pilot or (only and n not in only):
@@ -70,6 +79,31 @@ for n in sorted(names):
 print(json.dumps({"runs": runs, "cap_minutes": int(sys.argv[2]), "idle_minutes": int(sys.argv[3])}))
 endef
 export RUNS_INPUT
+
+# --- Bedrock (Amazon Ergo) -----------------------------------------------------
+# Sandboxes hold no AWS credentials. OpenCode on a Bedrock sandbox talks to
+# 127.0.0.1:$(PROXY_PORT), which `make bedrock-tunnels` forwards (through core) to the
+# signing proxy on this machine. Run both in their own terminals, log in with the AWS
+# CLI first, and keep this machine awake and online until the runs finish.
+BEDROCK_STORES ?= ergo
+CAFFEINATE := $(shell command -v caffeinate >/dev/null 2>&1 && echo caffeinate -is)
+proxy:
+	test -x .state/venv-proxy/bin/python || (python3 -m venv .state/venv-proxy && .state/venv-proxy/bin/pip install -q botocore)
+	$(CAFFEINATE) .state/venv-proxy/bin/python scripts/bedrock_proxy.py $(PROXY_PORT)
+
+bedrock-tunnels:
+	@names=$$(python3 -c 'import json, sys; keep = set(sys.argv[1].split()); \
+	  print(" ".join(n for n in sorted(json.load(open(".state/hosts.json"))["sandboxes"]) \
+	  if (n.split("-")[1] if n.startswith("pilot-") else n.split("-")[0]) in keep))' "$(BEDROCK_STORES)"); \
+	test -n "$$names" || { echo "no Bedrock sandboxes in .state/hosts.json"; exit 1; }; \
+	for n in $$names; do \
+	  ( while true; do \
+	      $(SSH) -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=15 -o ServerAliveCountMax=3 \
+	        -R $(PROXY_PORT):127.0.0.1:$(PROXY_PORT) chaos-$$n; \
+	      echo "$$(date +%T) tunnel to $$n closed, reconnecting"; sleep 10; \
+	    done ) & \
+	done; \
+	echo "reverse tunnels for: $$names (Ctrl-C closes them)"; wait
 
 pilot:
 	python3 -c "$$RUNS_INPUT" pilot 10 3 | $(SSH) chaos-core 'curl -s -X POST -H "Content-Type: application/json" -d @- http://localhost:8080/api/workflow/chaos_runs; echo'
@@ -86,7 +120,15 @@ tunnel:
 
 pull:
 	$(RSYNC) chaos-core:/srv/chaos/repo/runs/ ./runs/
-	python3 scripts/secret_scan.py --paths runs
+	python3 scripts/secret_scan.py --paths runs --aws
+
+# orkes.io serves a copy of the site under /demos/chaos-commerce (prebuilt files in the
+# marketing site). `make site SITE_BASE=/demos/chaos-commerce SITE_STORES=ergo` builds
+# those storefronts into .state/site/<store>, the way pages.yml builds them for Pages.
+SITE_BASE ?= /demos/chaos-commerce
+SITE_STORES ?=
+site:
+	python3 scripts/build_site.py --base $(SITE_BASE) --noindex $(SITE_STORES)
 
 scan:
 	python3 scripts/secret_scan.py --tree --aws --gh

@@ -13,7 +13,8 @@ REPO = Path(__file__).resolve().parent.parent
 RUNS = REPO / "runs"
 OUT = REPO / "report"
 CHAOS = Path("/srv/chaos")
-MODEL_NAME = {"neon": "Gemini 4 Neon", "carbon": "Gemini 4 Carbon", "fable": "Fable 5.2"}
+MODEL_NAME = {"neon": "Gemini 4 Neon", "carbon": "Gemini 4 Carbon", "fable": "Fable 5.2", "ergo": "Amazon Ergo 1.0"}
+MODEL_ORDER = ["Gemini 4 Neon", "Gemini 4 Carbon", "Fable 5.2", "Amazon Ergo 1.0"]
 PRICE_NUM = re.compile(r"-?\d[\d,]*(?:\.\d+)?")
 
 
@@ -120,16 +121,17 @@ def main():
     for r in rows:
         j = "/".join(str(r.get(f"judge_{k}", "–")) for k in ("engineering_quality", "product_ux", "creativity_delight", "conductor_usage"))
         lines.append(f"| {r['run']} | {r['model']} | {r['functional_of_12']} | {j} | {r.get('human_ux') or '–'} / "
-                     f"{r.get('human_creativity') or '–'} | {r['ended_by']} | {r['active_minutes']} | ${r['cost_usd']} |")
+                     f"{r.get('human_creativity') or '–'} | {r['ended_by']} | {r['active_minutes']} | ${r['cost_usd_recomputed']} |")
+    models = [m for m in MODEL_ORDER if any(r["model"] == m for r in rows)]
     lines += ["", "## Per model: median (range) over 3 runs", "",
-              "| Metric | Gemini 4 Neon | Gemini 4 Carbon | Fable 5.2 |", "|---|---|---|---|"]
+              "| Metric | " + " | ".join(models) + " |", "|---|" + "---|" * len(models)]
     for key, name in [("functional_of_12", "Functional score /12"), ("judge_engineering_quality", "Judge: engineering"),
                       ("judge_product_ux", "Judge: product and UX"), ("judge_creativity_delight", "Judge: creativity"),
                       ("judge_conductor_usage", "Judge: Conductor usage"), ("human_ux", "Human: UX"),
                       ("human_creativity", "Human: creativity"), ("active_minutes", "Active minutes"),
-                      ("steps", "Model steps"), ("output_tokens", "Output tokens"), ("cost_usd", "Cost (USD)")]:
-        by = {m: [r.get(key) for r in rows if r["model"] == m] for m in ("Gemini 4 Neon", "Gemini 4 Carbon", "Fable 5.2")}
-        lines.append(f"| {name} | {med_range(by['Gemini 4 Neon'])} | {med_range(by['Gemini 4 Carbon'])} | {med_range(by['Fable 5.2'])} |")
+                      ("steps", "Model steps"), ("output_tokens", "Output tokens"), ("cost_usd_recomputed", "Cost (USD)")]:
+        by = {m: [r.get(key) for r in rows if r["model"] == m] for m in models}
+        lines.append(f"| {name} | " + " | ".join(med_range(by[m]) for m in models) + " |")
     (OUT / "tables.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 

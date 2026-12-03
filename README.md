@@ -47,9 +47,9 @@ Each model built three of these from the same four-sentence brief. Gemini 4 Carb
 | **core**: the pipeline's Conductor OSS, Python workers, Playwright | 1 EC2 instance | [`infra/main.tf`](infra/main.tf), [`infra/cloud-init/core.yaml`](infra/cloud-init/core.yaml) |
 | **sandboxes**: OpenCode + a private Conductor OSS, one per run | 1 EC2 instance per run | [`infra/main.tf`](infra/main.tf), [`infra/cloud-init/sandbox.yaml`](infra/cloud-init/sandbox.yaml) |
 | Hosted store backends (the median store per model) | AWS Lambda + function URLs, each with its own Conductor OSS on core behind an HTTPS proxy | [`infra/hosting.tf`](infra/hosting.tf), [`deploy/stores.json`](deploy/stores.json) |
-| Hosted storefronts | GitHub Pages | [`.github/workflows/pages.yml`](.github/workflows/pages.yml) |
+| Hosted storefronts | GitHub Pages, with a copy at [orkes.io/demos/chaos-commerce](https://orkes.io/demos/chaos-commerce) | [`.github/workflows/pages.yml`](.github/workflows/pages.yml), [`scripts/build_site.py`](scripts/build_site.py) |
 
-Terraform builds the machines from your laptop. Conductor workflows on core run the experiment and need no AWS credentials, so your laptop can sleep while runs are going.
+Terraform builds the machines from your laptop. Conductor workflows on core run the experiment and need no AWS credentials, so your laptop can sleep while runs are going. Amazon Ergo runs are the exception, because their Bedrock requests are signed on your laptop (see below).
 
 ```
 chaos_runs      FORK every run at once
@@ -92,11 +92,25 @@ make down                   # destroy everything tagged project=chaos-commerce
 
 With Claude Code, the same steps are `/showdown-up`, `/showdown-run`, `/showdown-status`, `/showdown-score` and `/showdown-down`.
 
+### Amazon Ergo runs (Bedrock)
+Ergo needs no key file. The sandboxes have no AWS credentials, so their Bedrock requests travel through an SSH tunnel to a small proxy on your machine, which signs them with your AWS CLI login and forwards only Ergo's calls.
+
+```bash
+aws login                         # an account with Bedrock access to us.amazon.ergo-1.0
+make proxy                        # terminal 1: signing proxy on 127.0.0.1:18080
+make bedrock-tunnels              # terminal 2: one reverse tunnel per ergo sandbox
+make sync register MODEL_KEYS=    # copy only the SSH key to core
+make run                          # runs wait until their tunnel answers
+```
+
+Keep the machine awake and online until the runs finish.
+
 ## Secrets
 - Keys, Terraform state, `.env`, tfvars and SSH keys never enter the repo; they're gitignored.
 - Anything copied off a sandbox is scrubbed (`scripts/scrub.py`) before it reaches `runs/`.
 - `scripts/secret_scan.py` checks exact key values, key formats, account IDs, ARNs, IP addresses, EC2 hostnames, emails and home paths. It runs as a pre-commit hook and over the full history before every push (`make push`). Extra local key files to check can be listed outside the repo in `~/.config/chaos-commerce/secret-files.txt`.
 - Model keys reach a sandbox as a 0600 file that is read into the OpenCode process environment and deleted before the agent starts. Every artifact is scrubbed for the exact key value, because an agent could still read its own environment.
+- Bedrock credentials never leave your machine. `scripts/bedrock_proxy.py` listens on 127.0.0.1 only, signs requests with your AWS CLI login, forwards only the allowed model's Converse calls, and logs no headers or bodies. `make pull` checks the results for your live AWS session keys and account ID as exact values.
 
 ## Notes from building it
 - OpenCode 2.4.1's npm package needs its postinstall run explicitly when installed by cloud-init, and its key login needs an interactive terminal, so keys go in through the environment.

@@ -27,8 +27,16 @@ write_files:
     permissions: "0644"
     encoding: b64
     content: ${opencode_config_b64}
+  # Drop dead SSH sessions within about a minute, so a dropped reverse tunnel
+  # (make bedrock-tunnels) frees its port and can reconnect.
+  - path: /etc/ssh/sshd_config.d/60-chaos-keepalive.conf
+    permissions: "0644"
+    content: |
+      ClientAliveInterval 15
+      ClientAliveCountMax 4
 
 runcmd:
+  - systemctl reload ssh || true
   - systemctl enable --now docker
   - usermod -aG docker ubuntu
   - curl -fsSL https://deb.nodesource.com/setup_22.x | bash -

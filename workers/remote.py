@@ -13,7 +13,11 @@ RAW = CHAOS_HOME / "raw"
 SSH_KEY = Path(os.environ.get("CHAOS_SSH_KEY", str(Path.home() / ".ssh" / "id_ed25519")))
 KNOWN = CHAOS_HOME / "known_hosts"
 
-PROVIDER_KEYFILE = {"google": "google.key", "anthropic": "anthropic.key"}
+# Key file pushed to the sandbox for each provider. Bedrock has none: the sandbox sends its
+# requests through an SSH tunnel to scripts/bedrock_proxy.py on the operator's machine,
+# which signs them (make proxy, make bedrock-tunnels).
+PROVIDER_KEYFILE = {"google": "google.key", "anthropic": "anthropic.key", "amazon-bedrock": None}
+PROXY_PORT = 18080
 
 
 def host(sandbox: str) -> str:
@@ -53,5 +57,7 @@ def provider_of(model: str) -> str:
     return model.split("/", 1)[0]
 
 
-def read_key(provider: str) -> str:
-    return (KEYS / PROVIDER_KEYFILE[provider]).read_text().strip()
+def read_key(provider: str) -> str | None:
+    """The provider's API key, or None for a provider that needs no key on the sandbox."""
+    name = PROVIDER_KEYFILE[provider]
+    return (KEYS / name).read_text().strip() if name else None

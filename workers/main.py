@@ -47,9 +47,16 @@ def prepare(sandbox: str, model: str, run_id: str):
     if ready != "yes":
         return TaskInProgress(callback_after_seconds=30, output={"status": "waiting for cloud-init"})
     provider = R.provider_of(model)
-    # The key goes to a 0600 file that run_agent.sh reads into the OpenCode process env and
-    # deletes before the agent starts. (`opencode auth login --method key` needs a TTY in 2.4.1.)
-    R.sh(sandbox, "umask 077; mkdir -p ~/.chaos && cat > ~/.chaos/key", stdin=R.read_key(provider))
+    key = R.read_key(provider)
+    if key is None:
+        # Bedrock: no key on the sandbox. Start only once the tunnel to the signing proxy answers.
+        tunnel = R.sh(sandbox, f"curl -sf -m 5 http://127.0.0.1:{R.PROXY_PORT}/healthz >/dev/null && echo yes || echo no").strip()
+        if tunnel != "yes":
+            return TaskInProgress(callback_after_seconds=30, output={"status": "waiting for the Bedrock tunnel (make bedrock-tunnels)"})
+    else:
+        # The key goes to a 0600 file that run_agent.sh reads into the OpenCode process env and
+        # deletes before the agent starts. (`opencode auth login --method key` needs a TTY in 2.4.1.)
+        R.sh(sandbox, "umask 077; mkdir -p ~/.chaos && cat > ~/.chaos/key", stdin=key)
     R.sh(sandbox, "cat > ~/prompt.txt", stdin=(R.REPO / "prereg" / "prompt.txt").read_text())
     for script in ("run_agent.sh", "watch_agent.sh", "collect.sh"):
         R.put(sandbox, SANDBOX_SCRIPTS / script, f"~/{script}")
@@ -58,7 +65,7 @@ def prepare(sandbox: str, model: str, run_id: str):
                              "echo conductor_image=$(docker inspect --format '{{.Config.Image}}' conductor); "
                              "echo skill=$(ls ~/.agents/skills 2>/dev/null | paste -sd, -)")
     return {"run_id": run_id, "versions": dict(l.split("=", 1) for l in versions.split("\n") if "=" in l),
-            "key_pushed": True}
+            "key_pushed": key is not None}
 
 
 @worker_task(task_definition_name="chaos_start")
