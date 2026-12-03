@@ -102,3 +102,6 @@ With Claude Code, the same steps are `/showdown-up`, `/showdown-run`, `/showdown
 - OpenCode 2.4.1's npm package needs its postinstall run explicitly when installed by cloud-init, and its key login needs an interactive terminal, so keys go in through the environment.
 - `--format json` emits a step only when it finishes, so long model calls are silent. The watchdog therefore stops a run only after the agent has ended its turn and stayed idle.
 - The conductor-python 2.0 SDK reads worker type hints at runtime. Don't use `from __future__ import annotations` in worker modules, and use `TaskInProgress(callback_after_seconds=...)` for long-running tasks.
+
+## License
+Copyright 2026 Orkes, Inc. Licensed under the [Apache License 2.0](LICENSE).
