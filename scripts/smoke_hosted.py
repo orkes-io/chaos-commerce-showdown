@@ -24,6 +24,8 @@ sys.path.insert(0, str(REPO / "eval"))
 from playwright.sync_api import sync_playwright  # noqa: E402
 
 stores = json.loads((REPO / "deploy" / "stores.json").read_text())
+if sys.argv[1:]:  # optional store names
+    stores = {k: v for k, v in stores.items() if k in sys.argv[1:]}
 urls = json.loads(subprocess.run(["terraform", f"-chdir={REPO / 'infra'}", "output", "-json", "function_urls"],
                                  capture_output=True, text=True, check=True).stdout)
 work = REPO / ".state" / "smoke"

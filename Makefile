@@ -187,12 +187,14 @@ rate:
 # `make up` keeps it.
 .PHONY: deploy
 LAMBDA_ROLE ?= lambda-execution-role
+# STORES=ergo builds and sets up only that store; the others keep their deployed code.
+STORES ?=
 deploy:
 	grep -q '^hosting_enabled' infra/terraform.tfvars || printf 'hosting_enabled = true\nlambda_role_name = "%s"\n' "$(LAMBDA_ROLE)" >> infra/terraform.tfvars
-	python3 scripts/build_backends.py
+	python3 scripts/build_backends.py $(STORES)
 	cd infra && terraform apply -input=false -auto-approve
 	$(MAKE) outputs
-	python3 scripts/deploy_core.py
+	python3 scripts/deploy_core.py $(STORES)
 	python3 scripts/pages_trigger.py
 
 # --- Demo walkthroughs (human-paced, for the post and social) ---------------

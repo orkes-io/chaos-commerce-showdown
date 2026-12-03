@@ -16,6 +16,9 @@ from pathlib import Path
 
 repo = Path(__file__).resolve().parent.parent
 stores = json.loads((repo / "deploy" / "stores.json").read_text())
+# Optional store names: build only those, so existing Lambdas keep their deployed zip.
+if sys.argv[1:]:
+    stores = {k: v for k, v in stores.items() if k in sys.argv[1:]}
 build = repo / ".state" / "build"
 build.mkdir(parents=True, exist_ok=True)
 

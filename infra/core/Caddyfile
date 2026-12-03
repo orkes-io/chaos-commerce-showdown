@@ -23,5 +23,8 @@
 	handle_path /{$PROXY_PATH}/carbon/* {
 		reverse_proxy localhost:8083
 	}
+	handle_path /{$PROXY_PATH}/ergo/* {
+		reverse_proxy localhost:8084
+	}
 	respond 404
 }

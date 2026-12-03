@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  :root { --paper: #fff6d6; --dot: #e8d28a; --ink: #1d1d1d; --pink: #ff3d7f; --yellow: #ffe14d; --neon: #2a78d6; --fable: #eb6834; --carbon: #1baf7a; --slip: #fffdf8; }
+  :root { --paper: #fff6d6; --dot: #e8d28a; --ink: #1d1d1d; --pink: #ff3d7f; --yellow: #ffe14d; --neon: #2a78d6; --fable: #eb6834; --carbon: #1baf7a; --ergo: #b8338f; --slip: #fffdf8; }
   * { box-sizing: border-box; }
   body { margin: 0; color: var(--ink); background: var(--paper) radial-gradient(var(--dot) 1.6px, transparent 1.6px) 0 0 / 26px 26px; font: 17px/1.5 "Archivo", system-ui, sans-serif; overflow-x: hidden; }
   header, .stores, footer { max-width: 1120px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
@@ -27,7 +27,7 @@
   .lede { max-width: 620px; margin: 30px 0 0; font-size: 20px; }
   .lede + .lede { margin-top: 6px; font-size: 17px; }
 
-  .stores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 48px; }
+  .stores { display: grid; grid-template-columns: repeat(2, minmax(0, 420px)); justify-content: center; gap: 56px 72px; margin-top: 48px; }
   .store { transform: rotate(var(--tilt)); }
   /* The frame stays put (border, shadow, tag); only the card inside it turns over. */
   .frame { position: relative; aspect-ratio: 4 / 5; border: 4px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); background: #fff; perspective: 1400px; cursor: pointer; transition: box-shadow .15s; }
@@ -90,7 +90,7 @@
 <header>
   <h1>Chaos Commerce</h1>
   <div class="burst">Black Friday<b>0%<br>off</b>everything</div>
-  <p class="lede">We asked three AI models to build the worst online store they could, as long as checkout and returns still worked.</p>
+  <p class="lede">We asked four AI models to build the worst online store they could, as long as checkout and returns still worked.</p>
   <p class="lede">Every order and return runs on a real Conductor workflow.</p>
 </header>
 
@@ -128,6 +128,17 @@
       <p class="name"><i></i>Gemini 4 Carbon</p>
       <a class="btn" href="./carbon/">Visit the store</a>
     </article>
+
+    <article class="store" style="--accent: var(--ergo); --tilt: -1.4deg">
+      <div class="frame" role="button" tabindex="0" aria-pressed="false" aria-label="Flip the Amazon Ergo 1.0 store to see its workflow">
+        <div class="flip">
+          <div class="face front"><img src="assets/ergo-store.jpg" width="720" height="900" alt="The Chaos Commerce store built by Amazon Ergo 1.0"></div>
+          <div class="face back"><img src="assets/ergo-workflow.webp" loading="lazy" alt="Conductor diagram of the Ergo store's returns workflow"><p>Every return faces a tribunal of three pointless checks side by side, then a switch sends it to one of five departments for its verdict.</p></div>
+        </div>
+      </div>
+      <p class="name"><i></i>Amazon Ergo 1.0</p>
+      <a class="btn" href="./ergo/">Visit the store</a>
+    </article>
   </div>
 
   <div class="receipt">
@@ -137,6 +148,7 @@
       <dt>Rubber stamps x3</dt><dd>Approval loop</dd>
       <dt>Manager who never answers</dt><dd>Timed wait</dd>
       <dt>Payment attempts x2</dt><dd>Retries</dd>
+      <dt>Five return departments</dt><dd>Decision switch</dd>
       <dt>Return verdict</dt><dd>Always decided</dd>
     </dl>
     <p class="saved">Black Friday savings: $0.00</p>
